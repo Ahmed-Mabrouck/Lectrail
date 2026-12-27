@@ -1,0 +1,13 @@
+import { APIResource } from "../../../../core/resource.mjs";
+import * as GoogleAPI from "./google/google.mjs";
+import { Google } from "./google/google.mjs";
+export var Providers = /* @__PURE__ */ (() => {
+    class Providers extends APIResource {
+        constructor() {
+            super(...arguments);
+            this.google = new GoogleAPI.Google(this._client);
+        }
+    }
+    Providers.Google = Google;
+    return Providers;
+})();

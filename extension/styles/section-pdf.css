@@ -1,0 +1,105 @@
+/* The pages of a section's PDF for Gemini Notebook (notebook/section-pdf.js): black on white, with
+   the fonts of the computer. What a PDF reader has no letters for is drawn from a copy of this file,
+   away from any page, so nothing here may depend on another file. */
+.pdf-sheet {
+  position: relative;
+  overflow: hidden;
+  background: white;
+  color: black;
+  font:
+    15px/1.6 Helvetica,
+    Arial,
+    sans-serif;
+  overflow-wrap: break-word;
+}
+.pdf-sheet * {
+  box-sizing: border-box;
+}
+.pdf-sheet > section {
+  display: flow-root;
+}
+.pdf-sheet p,
+.pdf-sheet ul,
+.pdf-sheet ol,
+.pdf-sheet pre,
+.pdf-sheet table,
+.pdf-sheet .math-block {
+  margin: 0 0 11px;
+}
+.pdf-sheet ul,
+.pdf-sheet ol {
+  padding: 0;
+  padding-inline-start: 24px;
+}
+.pdf-sheet li {
+  margin: 0 0 3px;
+}
+.pdf-sheet li[data-level='1'] {
+  margin-inline-start: 22px;
+}
+.pdf-sheet li[data-level='2'] {
+  margin-inline-start: 44px;
+}
+.pdf-sheet h4 {
+  margin: 14px 0 7px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.pdf-sheet h4[data-level='1'] {
+  margin-top: 0;
+  font-size: 26px;
+}
+.pdf-sheet h4[data-level='2'] {
+  margin-top: 0;
+  font-size: 23px;
+}
+.pdf-sheet h4[data-level='3'] {
+  font-size: 19px;
+}
+.pdf-sheet h4[data-level='4'] {
+  font-size: 16.5px;
+}
+.pdf-sheet code,
+.pdf-sheet pre {
+  font-family: Menlo, Consolas, monospace;
+}
+.pdf-sheet code {
+  font-size: 0.9em;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.pdf-sheet pre {
+  padding: 11px 14px;
+  background: whitesmoke;
+  font-size: 13px;
+  line-height: 1.55;
+  direction: ltr;
+  text-align: left;
+  white-space: pre-wrap;
+  tab-size: 4;
+}
+.pdf-sheet pre code {
+  font-size: inherit;
+}
+.pdf-sheet table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.pdf-sheet th,
+.pdf-sheet td {
+  padding: 5px 9px;
+  border: 1px solid lightgray;
+  text-align: start;
+  vertical-align: top;
+}
+.pdf-sheet .wide {
+  table-layout: fixed;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.pdf-sheet a {
+  color: inherit;
+}
+.pdf-sheet .math-block {
+  text-align: center;
+}

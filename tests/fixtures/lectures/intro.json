@@ -1,0 +1,409 @@
+{
+  "about": "A course introduction: about two minutes of an instructor talking to camera, with one slide. Written for Lectrail's note-quality tests; the transcript and frames are invented. Each answer is the target a good model should return for that draft, not a recorded model response.",
+  "session": {
+    "id": "lecture-intro",
+    "course": "Python for Data Work",
+    "courseId": "python-for-data-work",
+    "lesson": "Welcome and course overview",
+    "lessonId": "41000001",
+    "platform": "udemy",
+    "order": 1,
+    "url": "https://www.udemy.com/course/python-for-data-work/learn/lecture/41000001#overview",
+    "duration": 127,
+    "subject": "Programming",
+    "updated": "2026-11-30T10:00:00.000Z"
+  },
+  "settings": {
+    "language": "English",
+    "detail": "detailed",
+    "screenshotPolicy": "Keep code, diagrams, equations, worked examples, and informative slides. Ignore talking heads, repeated slides, loading screens, and controls.",
+    "extraInstructions": "Explain each idea clearly with the examples the lecture uses."
+  },
+  "cues": [
+    {
+      "id": "intro-c01",
+      "start": 0,
+      "end": 4,
+      "text": "Hi, and welcome to Python for Data Work.",
+      "source": "player captions"
+    },
+    {
+      "id": "intro-c02",
+      "start": 4,
+      "end": 9,
+      "text": "I'm Maya, and I've spent the last eight years cleaning and analysing data for a living.",
+      "source": "player captions"
+    },
+    {
+      "id": "intro-c03",
+      "start": 9,
+      "end": 14,
+      "text": "This course is for you if you already know basic Python, so variables, loops, functions,",
+      "source": "player captions"
+    },
+    {
+      "id": "intro-c04",
+      "start": 14,
+      "end": 19,
+      "text": "but you freeze up when someone hands you a messy spreadsheet and asks for answers.",
+      "source": "player captions"
+    },
+    {
+      "id": "intro-c05",
+      "start": 19,
+      "end": 25,
+      "text": "We're not going to start with theory. Every section ends with working code you'll actually reuse.",
+      "source": "player captions"
+    },
+    {
+      "id": "intro-c06",
+      "start": 25,
+      "end": 31,
+      "text": "By the end, you'll have built your own small data cleaning toolkit, a set of functions that",
+      "source": "player captions"
+    },
+    {
+      "id": "intro-c07",
+      "start": 31,
+      "end": 36,
+      "text": "read a CSV file, fix the messy text in it, count and group the values, and plot the result.",
+      "source": "player captions"
+    },
+    {
+      "id": "intro-c08",
+      "start": 36,
+      "end": 41,
+      "text": "Let me show you how the course is laid out.",
+      "source": "player captions"
+    },
+    {
+      "id": "intro-c09",
+      "start": 41,
+      "end": 47,
+      "text": "There are six sections. Section one is setup, getting Python and your editor ready.",
+      "source": "player captions"
+    },
+    {
+      "id": "intro-c10",
+      "start": 47,
+      "end": 53,
+      "text": "Section two covers strings and text cleaning, because almost every data set has messy text.",
+      "source": "player captions"
+    },
+    {
+      "id": "intro-c11",
+      "start": 53,
+      "end": 58,
+      "text": "Section three is dictionaries and counting, which is where the toolkit really starts.",
+      "source": "player captions"
+    },
+    {
+      "id": "intro-c12",
+      "start": 58,
+      "end": 64,
+      "text": "Section four is reading and writing CSV files with the standard library's csv module.",
+      "source": "player captions"
+    },
+    {
+      "id": "intro-c13",
+      "start": 64,
+      "end": 70,
+      "text": "Section five brings in pandas, and section six puts everything together in a final project.",
+      "source": "player captions"
+    },
+    {
+      "id": "intro-c14",
+      "start": 70,
+      "end": 75,
+      "text": "For tools, we'll use Python 3.12 and VS Code. Any recent Python 3 version should work,",
+      "source": "player captions"
+    },
+    {
+      "id": "intro-c15",
+      "start": 75,
+      "end": 81,
+      "text": "but if you're on something older than 3.10, a couple of examples won't run as shown.",
+      "source": "player captions"
+    },
+    {
+      "id": "intro-c16",
+      "start": 81,
+      "end": 86,
+      "text": "Jupyter is optional. I'll show both, and you can use whichever you prefer.",
+      "source": "player captions"
+    },
+    {
+      "id": "intro-c17",
+      "start": 86,
+      "end": 91,
+      "text": "Now, how to get the most out of this. Please code along. Don't just watch.",
+      "source": "player captions"
+    },
+    {
+      "id": "intro-c18",
+      "start": 91,
+      "end": 97,
+      "text": "Pause the video, type the code yourself, and break it on purpose to see what the errors look like.",
+      "source": "player captions"
+    },
+    {
+      "id": "intro-c19",
+      "start": 97,
+      "end": 103,
+      "text": "Each section ends with a short exercise. Solutions are in the resources of the last lecture of each section.",
+      "source": "player captions"
+    },
+    {
+      "id": "intro-c20",
+      "start": 103,
+      "end": 109,
+      "text": "If you get stuck, post in the Q and A. I read every question, usually within a day or two.",
+      "source": "player captions"
+    },
+    {
+      "id": "intro-c21",
+      "start": 109,
+      "end": 114,
+      "text": "And if you're enjoying the course, a review really helps other students find it.",
+      "source": "player captions"
+    },
+    {
+      "id": "intro-c22",
+      "start": 114,
+      "end": 120,
+      "text": "Right, that's the plan. In the next lecture we'll install Python and set up VS Code.",
+      "source": "player captions"
+    },
+    {
+      "id": "intro-c23",
+      "start": 120,
+      "end": 127,
+      "text": "See you there.",
+      "source": "player captions"
+    }
+  ],
+  "frames": [
+    {
+      "id": "frame-intro-005",
+      "seconds": 5,
+      "kind": "talking head",
+      "shows": "The instructor at a desk in a grey sweater, a sofa and bookshelf behind her."
+    },
+    {
+      "id": "frame-intro-044",
+      "seconds": 44,
+      "kind": "slide",
+      "shows": "Slide titled 'Course map': 1 Setup, 2 Strings and text cleaning, 3 Dictionaries and counting, 4 CSV files, 5 pandas, 6 Final project."
+    },
+    {
+      "id": "frame-intro-072",
+      "seconds": 72,
+      "kind": "talking head",
+      "shows": "The instructor talking to camera, same room."
+    },
+    {
+      "id": "frame-intro-100",
+      "seconds": 100,
+      "kind": "talking head",
+      "shows": "The instructor smiling and pointing at the camera."
+    }
+  ],
+  "answers": [
+    {
+      "sections": [
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Who the course is for",
+          "body": "- **Prerequisites:** basic Python: variables, loops and functions.\n- **Goal:** handle a messy spreadsheet and get answers from it with confidence.\n- **Approach:** practical rather than theoretical. Every section ends with working code you can reuse.",
+          "evidenceIds": ["c3", "c4", "c5"]
+        },
+        {
+          "action": "new",
+          "id": "n2",
+          "heading": "What you'll build: a data-cleaning toolkit",
+          "body": "A small set of reusable functions that:\n\n1. read a CSV file,\n2. fix the messy text in it,\n3. count and group the values,\n4. plot the result.",
+          "evidenceIds": ["c6", "c7"]
+        },
+        {
+          "action": "new",
+          "id": "n3",
+          "heading": "How the course is organised",
+          "body": "Six sections:\n\n1. **Setup**: getting Python and an editor ready.\n2. **Strings and text cleaning**\n3. **Dictionaries and counting**\n4. **CSV files**\n5. **pandas**\n6. **Final project**",
+          "evidenceIds": ["c8", "c9", "f2"]
+        }
+      ],
+      "screenshots": [{ "id": "f2", "caption": "Course map: the six sections", "sectionId": "n3" }],
+      "skipped": ["c1", "c2"],
+      "summary": "This opening lecture introduces Python for Data Work, a hands-on course for learners who know basic Python and want to turn messy data into answers. Across the course you build a small data-cleaning toolkit that reads CSV files, cleans text, counts and groups values, and plots the results.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s3",
+          "heading": "How the course is organised",
+          "body": "What each section brings:\n\n- **Strings and text cleaning**: almost every data set has messy text.\n- **Dictionaries and counting**: where the toolkit really starts.\n- **CSV files**: reading and writing them with the standard library's `csv` module.\n- **Final project**: everything put together.",
+          "evidenceIds": ["c10", "c11", "c12", "c13"]
+        },
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Tools and versions",
+          "body": "- **Python 3.12** is used throughout; any recent Python 3 works.\n- On versions **older than 3.10**, a couple of examples won't run as shown.\n- **Editor:** VS Code. **Jupyter** is optional; both are shown.",
+          "evidenceIds": ["c14", "c15", "c16"]
+        },
+        {
+          "action": "new",
+          "id": "n2",
+          "heading": "How to study this course",
+          "body": "- **Code along** rather than just watching: pause, type the code yourself, and break it on purpose to see what the errors look like.",
+          "evidenceIds": ["c17", "c18"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": [],
+      "summary": "This opening lecture introduces Python for Data Work, a hands-on course for learners who know basic Python and want to turn messy data into answers. Over six sections (setup, text cleaning, dictionaries and counting, CSV files, pandas and a final project) you build a reusable data-cleaning toolkit that reads CSV files, cleans text, counts and groups values, and plots the results. The course uses Python 3.12 with VS Code and expects you to code along.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s5",
+          "heading": "How to study this course",
+          "body": "- Each section ends with a **short exercise**. Solutions are in the resources of that section's last lecture.\n- When stuck, ask in the course **Q&A**.",
+          "evidenceIds": ["c19", "c20"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": ["c21", "c22", "c23"],
+      "summary": "",
+      "questions": [],
+      "uncertainties": []
+    }
+  ],
+  "rewrite": {
+    "sections": [
+      { "heading": "Who the course is for", "lines": ["s1.1-3"] },
+      { "heading": "What you'll build: a data-cleaning toolkit", "lines": ["s2.1-2"] },
+      { "heading": "The six sections and what each brings", "lines": ["s3.1-7"] },
+      { "heading": "Tools and versions", "lines": ["s4.1-3"] },
+      { "heading": "How to study this course", "lines": ["s5.1-3"] }
+    ],
+    "repeats": [],
+    "summary": "This opening lecture introduces Python for Data Work, a hands-on course for learners who know basic Python and want to turn messy data into answers. Over six sections (setup, text cleaning, dictionaries and counting, CSV files, pandas and a final project) you build a reusable data-cleaning toolkit that reads CSV files, cleans text, counts and groups values, and plots the results. The course uses Python 3.12 with VS Code and expects you to code along.",
+    "questions": [
+      "Which Python version does the course use, and what changes on versions older than 3.10?"
+    ]
+  },
+  "interval": {
+    "answers": [
+      {
+        "sections": [
+          {
+            "action": "new",
+            "id": "n1",
+            "heading": "Who the course is for",
+            "body": "- **Prerequisites:** basic Python: variables, loops and functions.\n- **Goal:** handle a messy spreadsheet and get answers from it with confidence.\n- **Approach:** practical rather than theoretical. Every section ends with working code you can reuse.",
+            "evidenceIds": ["c3", "c4", "c5"]
+          },
+          {
+            "action": "new",
+            "id": "n2",
+            "heading": "What you'll build: a data-cleaning toolkit",
+            "body": "A small set of reusable functions that:\n\n1. read a CSV file,\n2. fix the messy text in it,\n3. count and group the values,\n4. plot the result.",
+            "evidenceIds": ["c6", "c7"]
+          },
+          {
+            "action": "new",
+            "id": "n3",
+            "heading": "How the course is organised",
+            "body": "Six sections:\n\n1. **Setup**: getting Python and an editor ready.\n2. **Strings and text cleaning**\n3. **Dictionaries and counting**\n4. **CSV files**\n5. **pandas**\n6. **Final project**\n\nWhat each section brings:\n\n- **Strings and text cleaning**: almost every data set has messy text.\n- **Dictionaries and counting**: where the toolkit really starts.\n- **CSV files**: reading and writing them with the standard library's `csv` module.\n- **Final project**: everything put together.",
+            "evidenceIds": ["c8", "c9", "f2", "c10", "c11", "c12", "c13"]
+          },
+          {
+            "action": "new",
+            "id": "n4",
+            "heading": "Tools and versions",
+            "body": "- **Python 3.12** is used throughout; any recent Python 3 works.\n- On versions **older than 3.10**, a couple of examples won't run as shown.\n- **Editor:** VS Code. **Jupyter** is optional; both are shown.",
+            "evidenceIds": ["c14", "c15", "c16"]
+          },
+          {
+            "action": "new",
+            "id": "n5",
+            "heading": "How to study this course",
+            "body": "- **Code along** rather than just watching: pause, type the code yourself, and break it on purpose to see what the errors look like.\n- Each section ends with a **short exercise**. Solutions are in the resources of that section's last lecture.\n- When stuck, ask in the course **Q&A**.",
+            "evidenceIds": ["c17", "c18", "c19", "c20"]
+          }
+        ],
+        "screenshots": [
+          { "id": "f2", "caption": "Course map: the six sections", "sectionId": "n3" }
+        ],
+        "skipped": ["c1", "c2", "c21", "c22", "c23"],
+        "summary": "This opening lecture introduces Python for Data Work, a hands-on course for learners who know basic Python and want to turn messy data into answers. Over six sections (setup, text cleaning, dictionaries and counting, CSV files, pandas and a final project) you build a reusable data-cleaning toolkit that reads CSV files, cleans text, counts and groups values, and plots the results. The course uses Python 3.12 with VS Code and expects you to code along.",
+        "questions": [],
+        "uncertainties": []
+      }
+    ]
+  },
+  "cleanup": {
+    "realtime": {
+      "sections": [
+        { "heading": "Who the course is for", "lines": ["s1.1-3"] },
+        { "heading": "What you'll build: a data-cleaning toolkit", "lines": ["s2.1-2"] },
+        { "heading": "The six sections and what each brings", "lines": ["s3.1-7"] },
+        { "heading": "Tools and versions", "lines": ["s4.1-3"] },
+        { "heading": "How to study this course", "lines": ["s5.1-3"] }
+      ],
+      "repeats": [],
+      "terms": [
+        {
+          "term": "Data-cleaning toolkit",
+          "definition": "The reusable functions the course builds: read a CSV file, fix its messy text, count and group the values, and plot the result."
+        },
+        {
+          "term": "Python 3.12",
+          "definition": "The version used throughout; on versions older than 3.10 a couple of examples won't run as shown."
+        },
+        {
+          "term": "Code along",
+          "definition": "Pause, type the code yourself and break it on purpose to see what the errors look like."
+        }
+      ],
+      "tags": ["python", "data-cleaning", "course-overview"],
+      "summary": "This opening lecture introduces Python for Data Work, a hands-on course for learners who know basic Python and want to turn messy data into answers. Over six sections (setup, text cleaning, dictionaries and counting, CSV files, pandas and a final project) you build a reusable data-cleaning toolkit that reads CSV files, cleans text, counts and groups values, and plots the results. The course uses Python 3.12 with VS Code and expects you to code along.",
+      "questions": []
+    },
+    "interval": {
+      "sections": [
+        { "heading": "Who the course is for", "lines": ["s1.1-3"] },
+        { "heading": "What you'll build: a data-cleaning toolkit", "lines": ["s2.1-2"] },
+        { "heading": "The six sections and what each brings", "lines": ["s3.1-7"] },
+        { "heading": "Tools and versions", "lines": ["s4.1-3"] },
+        { "heading": "How to study this course", "lines": ["s5.1-3"] }
+      ],
+      "repeats": [],
+      "terms": [
+        {
+          "term": "Data-cleaning toolkit",
+          "definition": "The reusable functions the course builds: read a CSV file, fix its messy text, count and group the values, and plot the result."
+        },
+        {
+          "term": "Python 3.12",
+          "definition": "The version used throughout; on versions older than 3.10 a couple of examples won't run as shown."
+        },
+        {
+          "term": "Code along",
+          "definition": "Pause, type the code yourself and break it on purpose to see what the errors look like."
+        }
+      ],
+      "tags": ["python", "data-cleaning", "course-overview"],
+      "summary": "This opening lecture introduces Python for Data Work, a hands-on course for learners who know basic Python and want to turn messy data into answers. Over six sections (setup, text cleaning, dictionaries and counting, CSV files, pandas and a final project) you build a reusable data-cleaning toolkit that reads CSV files, cleans text, counts and groups values, and plots the results. The course uses Python 3.12 with VS Code and expects you to code along.",
+      "questions": []
+    }
+  }
+}

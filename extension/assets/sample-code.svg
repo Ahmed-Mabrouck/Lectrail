@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" fill="#16181d">
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="60" y="70" font-size="32" font-weight="600">The loop</text>
+  <rect x="60" y="100" width="840" height="390" rx="8" fill="#e9ebef"/>
+  <rect x="60" y="327" width="840" height="34" fill="#ffd43b"/>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="22"><text x="90" y="146">def find(items, target):</text><text x="143" y="180">low, high = 0, len(items) - 1</text><text x="143" y="214">while low &lt;= high:</text><text x="196" y="248">middle = (low + high) // 2</text><text x="196" y="282">if items[middle] == target: return middle</text><text x="196" y="316">if items[middle] &lt; target:</text><text x="248" y="350">low = middle + 1</text><text x="196" y="384">else:</text><text x="248" y="418">high = middle - 1</text><text x="143" y="452">return -1</text></g>
+</svg>

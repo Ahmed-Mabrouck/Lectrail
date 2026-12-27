@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Modelled on Udemy's course player (course-taking page) markup: the header links the course
+     title back to the course, the course-content sidebar marks the current lecture with
+     aria-current and a hashed "is-current" class, items are data-purpose="curriculum-item-S-I",
+     sections are data-purpose="section-panel-N". Class suffixes are hashed on Udemy. React
+     renders aria-current="false" on the items that are not current. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Gemini Notebook: The Ultimate in AI NoteTaking (2026) | Udemy</title>
+    <style>
+      body { margin: 0; font: 14px sans-serif; }
+      header { height: 56px; }
+      .player { position: absolute; left: 0; top: 56px; width: 960px; height: 700px; background: #000; }
+      video { width: 100%; height: 100%; display: block; }
+      [data-purpose='sidebar'] { position: absolute; left: 960px; top: 56px; width: 280px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/course/gemini-notebook/" class="header--header-link--X0YLd">
+        <h1 class="ud-heading-md header--course-title--Hk2tX">
+          Gemini Notebook: The Ultimate in AI NoteTaking (2026)
+        </h1>
+      </a>
+    </header>
+    <div class="player"><video muted playsinline></video></div>
+    <div data-purpose="sidebar">
+      <h2>Course content</h2>
+      <div data-purpose="curriculum-section-container">
+        <div data-purpose="section-panel-0" class="section--section--BukKG">
+          <div data-purpose="section-heading">
+            <h3 class="ud-accordion-panel-heading">
+              <button type="button">
+                <span class="ud-accordion-panel-title">
+                  <span class="section--section-title--svpHP">Section 1: Introduction</span>
+                </span>
+              </button>
+            </h3>
+            <span>3 / 3 | 9min</span>
+          </div>
+          <ul>
+            <li class="curriculum-item-link--curriculum-item--OVP5S" aria-current="false">
+              <div data-purpose="curriculum-item-0-0" class="item-link" role="link" tabindex="0">
+                <span data-purpose="item-title">1. Introduction</span>
+              </div>
+            </li>
+            <li class="curriculum-item-link--curriculum-item--OVP5S" aria-current="false">
+              <div data-purpose="curriculum-item-0-1" class="item-link" role="link" tabindex="0">
+                <span data-purpose="item-title">2. What Gemini Notebook is</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div data-purpose="section-panel-1" class="section--section--BukKG">
+          <div data-purpose="section-heading">
+            <h3 class="ud-accordion-panel-heading">
+              <button type="button">
+                <span class="ud-accordion-panel-title">
+                  <span class="section--section-title--svpHP">Section 2: Notebook basics</span>
+                </span>
+              </button>
+            </h3>
+            <span>1 / 4 | 21min</span>
+          </div>
+          <ul>
+            <li class="curriculum-item-link--curriculum-item--OVP5S" aria-current="false">
+              <div data-purpose="curriculum-item-1-0" class="item-link" role="link" tabindex="0">
+                <span data-purpose="item-title">4. Creating a notebook</span>
+              </div>
+            </li>
+            <li class="curriculum-item-link--curriculum-item--OVP5S" aria-current="true">
+              <div
+                data-purpose="curriculum-item-1-1"
+                class="item-link curriculum-item-link--is-current--2mKk4"
+                role="link"
+                tabindex="0"
+              >
+                <span data-purpose="item-title">5. Adding sources</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <!-- A collapsed section lists only its heading and its "x / y" count. -->
+        <div data-purpose="section-panel-2" class="section--section--BukKG">
+          <div data-purpose="section-heading">
+            <h3 class="ud-accordion-panel-heading">
+              <button type="button" aria-expanded="false">
+                <span class="ud-accordion-panel-title">
+                  <span class="section--section-title--svpHP">Section 3: Notes in Obsidian</span>
+                </span>
+              </button>
+            </h3>
+            <span>0 / 5 | 32min</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // A 1280×720 picture in a 960×700 element: the player letterboxes it (object-fit: contain).
+      const canvas = Object.assign(document.createElement('canvas'), { width: 1280, height: 720 });
+      const ctx = canvas.getContext('2d');
+      setInterval(() => {
+        ctx.fillStyle = '#2d5b8a';
+        ctx.fillRect(0, 0, 1280, 720);
+      }, 100);
+      const video = document.querySelector('video');
+      video.srcObject = canvas.captureStream(10);
+      video.play();
+    </script>
+  </body>
+</html>

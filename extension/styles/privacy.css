@@ -1,0 +1,42 @@
+/* A page of plain text without the guide's contents list (privacy.html). The rest is guide.css. */
+.plain-page main {
+  margin: 0 auto;
+}
+.plain-page tbody th {
+  width: 38%;
+  font-weight: 600;
+  vertical-align: top;
+}
+.plain-page td {
+  vertical-align: top;
+}
+.plain-page .table-scroll:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .plain-page main {
+    padding: 20px 16px 48px;
+  }
+  .plain-page h1 {
+    font-size: 28px;
+  }
+  /* On a narrow panel each row reads as a heading with its text below, so nothing scrolls aside. */
+  .plain-page thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .plain-page tr,
+  .plain-page tbody th,
+  .plain-page td {
+    display: block;
+    width: auto;
+  }
+  .plain-page td {
+    border-top: 0;
+    margin-bottom: 12px;
+  }
+}

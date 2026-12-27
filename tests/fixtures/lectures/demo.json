@@ -1,0 +1,664 @@
+{
+  "about": "A screen demo: about three and a half minutes introducing a project app. The first minute describes the app in words while the same board screen keeps being captured; the demo follows, with a silent stretch while the assistant works. Written for Lectrail's note-quality tests; the app, transcript and frames are invented. Each answer is the target a good model should return for that draft, not a recorded model response.",
+  "session": {
+    "id": "lecture-demo",
+    "course": "Taskloom for Busy Teams",
+    "courseId": "taskloom-for-busy-teams",
+    "lesson": "What Taskloom is: a quick demo",
+    "lessonId": "61000002",
+    "platform": "udemy",
+    "order": 2,
+    "url": "https://www.udemy.com/course/taskloom-for-busy-teams/learn/lecture/61000002#overview",
+    "duration": 205,
+    "subject": "",
+    "updated": "2026-11-30T12:30:00.000Z"
+  },
+  "settings": {
+    "language": "English",
+    "detail": "detailed",
+    "screenshotPolicy": "Keep code, diagrams, equations, worked examples, and informative slides. Ignore talking heads, repeated slides, loading screens, and controls.",
+    "extraInstructions": "Explain each idea clearly with the examples the lecture uses."
+  },
+  "cues": [
+    {
+      "id": "demo-c01",
+      "start": 0,
+      "end": 5,
+      "text": "Taskloom pulls the scattered pieces of a project into one place.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c02",
+      "start": 5,
+      "end": 10,
+      "text": "You connect your email, your calendar and your team chat, and the messages that matter land on a board.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c03",
+      "start": 10,
+      "end": 16,
+      "text": "Then an assistant that you set up yourself reads all of it and turns it into tasks you can ask about.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c04",
+      "start": 16,
+      "end": 22,
+      "text": "So instead of spending hours every week going through threads to work out what needs doing,",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c05",
+      "start": 22,
+      "end": 27,
+      "text": "the assistant does that sorting for you. All you do is connect the sources.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c06",
+      "start": 27,
+      "end": 33,
+      "text": "From there you can actually have a conversation with the assistant about the project.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c07",
+      "start": 33,
+      "end": 39,
+      "text": "And it will draft plans, checklists and timelines for you from what it has read.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c08",
+      "start": 39,
+      "end": 44,
+      "text": "It works for anything you need to organise.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c09",
+      "start": 44,
+      "end": 50,
+      "text": "That can be work, say running a product launch, or personal, like planning a house move.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c10",
+      "start": 50,
+      "end": 56,
+      "text": "For a move, rather than keeping a spreadsheet by hand, you'd connect the estate agent's emails,",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c11",
+      "start": 56,
+      "end": 61,
+      "text": "the removal company's quotes and your shared family calendar,",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c12",
+      "start": 61,
+      "end": 67,
+      "text": "and let the assistant build the moving plan and remind you what's due each week.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c13",
+      "start": 67,
+      "end": 72,
+      "text": "So let's have a quick look at one.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c14",
+      "start": 72,
+      "end": 78,
+      "text": "This is a board I set up for a product launch.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c15",
+      "start": 78,
+      "end": 84,
+      "text": "It has five columns: Ideas, To do, Doing, Review and Done.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c16",
+      "start": 84,
+      "end": 90,
+      "text": "Each card shows where it came from. This envelope means an email, this one a calendar invite, and this a chat message.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c17",
+      "start": 90,
+      "end": 96,
+      "text": "If I open a card, I get the original message, the people involved and the due date the assistant picked out.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c18",
+      "start": 96,
+      "end": 101,
+      "text": "Down here is the assistant box, and it suggests some questions for me.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c19",
+      "start": 101,
+      "end": 106,
+      "text": "What is blocking the launch? That's a good one, let's try that.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c20",
+      "start": 128,
+      "end": 134,
+      "text": "So it's found three blockers, and each one links back to the message it came from.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c21",
+      "start": 134,
+      "end": 140,
+      "text": "The pricing page is waiting on legal sign-off, the demo video has no voice-over yet,",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c22",
+      "start": 140,
+      "end": 145,
+      "text": "and the press list hasn't been approved by marketing.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c23",
+      "start": 145,
+      "end": 151,
+      "text": "I can take this further with the timeline view, which lays the remaining tasks out week by week.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c24",
+      "start": 151,
+      "end": 157,
+      "text": "Here it's planned six weeks, with the launch in week six and two review points before it.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c25",
+      "start": 157,
+      "end": 163,
+      "text": "There's also a weekly digest, a short audio summary of everything that changed. This one's about eight minutes.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c26",
+      "start": 163,
+      "end": 167,
+      "text": "Let me play a few seconds.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c27",
+      "start": 167,
+      "end": 171,
+      "text": "Morning! Big week for the launch team.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c28",
+      "start": 171,
+      "end": 175,
+      "text": "Three cards moved to Done, and legal is still on pricing.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c29",
+      "start": 175,
+      "end": 181,
+      "text": "So you get the week in a few minutes instead of reading a hundred messages.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c30",
+      "start": 181,
+      "end": 187,
+      "text": "You can go further with focus mode, where you talk the plan through with the assistant out loud. It's still in beta.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c31",
+      "start": 187,
+      "end": 193,
+      "text": "There's a notes panel too, so you can jot down decisions as you go, and they're kept with the board.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c32",
+      "start": 193,
+      "end": 199,
+      "text": "And it can generate a launch checklist, or a one-page status report to send to the team.",
+      "source": "player captions"
+    },
+    {
+      "id": "demo-c33",
+      "start": 199,
+      "end": 204,
+      "text": "There's a lot here, and I'll go through each part in the coming lectures.",
+      "source": "player captions"
+    }
+  ],
+  "frames": [
+    {
+      "id": "frame-demo-015",
+      "seconds": 15,
+      "kind": "screen",
+      "shows": "Launch board: columns Ideas, To do, Doing, Review, Done; cards with an envelope, calendar or speech-bubble icon; an assistant box at the bottom."
+    },
+    {
+      "id": "frame-demo-026",
+      "seconds": 26,
+      "kind": "screen",
+      "shows": "The same launch board, unchanged."
+    },
+    {
+      "id": "frame-demo-037",
+      "seconds": 37,
+      "kind": "screen",
+      "shows": "The same launch board, unchanged."
+    },
+    {
+      "id": "frame-demo-058",
+      "seconds": 58,
+      "kind": "screen",
+      "shows": "The same launch board, unchanged."
+    },
+    {
+      "id": "frame-demo-080",
+      "seconds": 80,
+      "kind": "screen",
+      "shows": "The same launch board, the mouse over the column headings."
+    },
+    {
+      "id": "frame-demo-092",
+      "seconds": 92,
+      "kind": "screen",
+      "shows": "Card detail 'Book the demo studio': the original email from Priya, people Priya and Tom, due 14 March."
+    },
+    {
+      "id": "frame-demo-110",
+      "seconds": 110,
+      "kind": "loading",
+      "shows": "The assistant box with a spinning 'Thinking...' indicator."
+    },
+    {
+      "id": "frame-demo-124",
+      "seconds": 124,
+      "kind": "screen",
+      "shows": "Assistant answer to 'What is blocking the launch?': 1. Pricing page waits on legal sign-off (email icon). 2. Demo video has no voice-over (chat icon). 3. Press list not approved by marketing (calendar icon)."
+    },
+    {
+      "id": "frame-demo-152",
+      "seconds": 152,
+      "kind": "screen",
+      "shows": "Timeline view: weeks 1 to 6, 'Launch' in week 6, 'Review' markers in weeks 3 and 5."
+    },
+    {
+      "id": "frame-demo-165",
+      "seconds": 165,
+      "kind": "screen",
+      "shows": "Weekly digest player: 'Launch team, week 4', length 8:12, a play button."
+    },
+    {
+      "id": "frame-demo-184",
+      "seconds": 184,
+      "kind": "screen",
+      "shows": "A 'Focus mode' button with a 'Beta' badge beside the digest player."
+    },
+    {
+      "id": "frame-demo-196",
+      "seconds": 196,
+      "kind": "screen",
+      "shows": "A 'Generate' menu with two items: Launch checklist, Status report."
+    }
+  ],
+  "answers": [
+    {
+      "sections": [
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "What Taskloom does",
+          "body": "- Connect your **email**, **calendar** and **team chat**; the messages that matter land on one **board**.\n- An **assistant** you set up yourself reads them and turns them into tasks you can ask about.\n- It does the sorting you would otherwise spend hours a week on: going through threads to work out what needs doing. All you do is connect the sources.",
+          "evidenceIds": ["c1", "c2", "c3", "c4", "c5", "f1"]
+        },
+        {
+          "action": "new",
+          "id": "n2",
+          "heading": "Working with the assistant",
+          "body": "- Have a conversation with the assistant about the project.\n- It drafts **plans**, **checklists** and **timelines** from what it has read.\n- It suits anything you need to organise, at work (running a product launch) or at home (planning a house move).",
+          "evidenceIds": ["c6", "c7", "c8", "c9"]
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "f1",
+          "caption": "Launch board: five columns of cards from email, calendar and chat",
+          "sectionId": "n1"
+        }
+      ],
+      "skipped": [],
+      "summary": "Taskloom brings a project's email, calendar and team chat onto one board, where an assistant you set up reads the messages and turns them into tasks you can ask about. You can talk the project through with the assistant, and it drafts plans, checklists and timelines for work or personal projects.",
+      "questions": [
+        "Why does connecting email, calendar and chat to one board save time compared with sorting the threads yourself?"
+      ],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s2",
+          "heading": "Working with the assistant",
+          "body": "**Example, a house move:** instead of keeping a spreadsheet by hand, connect the estate agent's emails, the removal company's quotes and the shared family calendar. The assistant builds the moving plan and reminds you what's due each week.",
+          "evidenceIds": ["c10", "c11", "c12"]
+        },
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "The launch board",
+          "body": "- Five columns: **Ideas**, **To do**, **Doing**, **Review** and **Done**.\n- Each card shows where it came from: an envelope for an email, a calendar invite, or a chat message.\n- Opening a card shows the original message, the people involved and the due date the assistant picked out.",
+          "evidenceIds": ["c14", "c15", "c16", "c17", "f6"]
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "f6",
+          "caption": "Card detail: the original email, the people involved and the due date",
+          "sectionId": "n1"
+        }
+      ],
+      "skipped": ["c13"],
+      "summary": "Taskloom brings a project's email, calendar and team chat onto one board, where an assistant you set up reads the messages and turns them into tasks you can ask about. You can talk the project through with the assistant, and it drafts plans, checklists and timelines for work or personal projects, such as a product launch or a house move. On the board, each card shows its source and opens to the original message, the people involved and a due date.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Asking the assistant what blocks the launch",
+          "body": "The assistant box suggests questions. Asked *What is blocking the launch?*, it lists three blockers, each marked with its source:\n\n1. The pricing page waits on legal sign-off (email).\n2. The demo video has no voice-over (chat).\n3. The press list is not approved by marketing (calendar).",
+          "evidenceIds": ["c18", "c19", "f8"]
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "f8",
+          "caption": "Assistant answer: three launch blockers with their sources",
+          "sectionId": "n1"
+        }
+      ],
+      "skipped": [],
+      "summary": "",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s4",
+          "heading": "Asking the assistant what blocks the launch",
+          "body": "Each blocker links back to the message it came from.",
+          "evidenceIds": ["c20"]
+        },
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Timeline view",
+          "body": "The timeline view lays the remaining tasks out week by week. For the launch it plans six weeks: review points in weeks 3 and 5, and the launch in week 6.",
+          "evidenceIds": ["c23", "c24", "f9"]
+        },
+        {
+          "action": "new",
+          "id": "n2",
+          "heading": "Weekly digest",
+          "body": "A **weekly digest** is a short audio summary of everything that changed; this one runs 8:12. In the sample it reports that three cards moved to Done and legal is still on the pricing page.",
+          "evidenceIds": ["c25", "c28", "f10"]
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "f9",
+          "caption": "Six-week timeline: reviews in weeks 3 and 5, launch in week 6",
+          "sectionId": "n1"
+        }
+      ],
+      "skipped": ["c21", "c22", "c26", "c27"],
+      "summary": "Taskloom brings a project's email, calendar and team chat onto one board, where an assistant you set up reads the messages and turns them into tasks you can ask about. It drafts plans, checklists and timelines for work or personal projects, such as a product launch or a house move. In the demo it lists what blocks a launch with links to the source messages, plans the remaining six weeks on a timeline, and sums up each week in a short audio digest.",
+      "questions": [
+        "Why is it useful that each blocker the assistant reports links back to the message it came from?"
+      ],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s6",
+          "heading": "Weekly digest",
+          "body": "It gives you the week in a few minutes instead of reading a hundred messages.",
+          "evidenceIds": ["c29"]
+        },
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Focus mode, notes and generated documents",
+          "body": "- **Focus mode** (in beta): talk the plan through with the assistant out loud.\n- **Notes panel**: jot down decisions as you go; they are kept with the board.\n- **Generate**: a launch checklist, or a one-page status report to send to the team.",
+          "evidenceIds": ["c30", "c31", "c32", "f11", "f12"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": ["c33"],
+      "summary": "Taskloom brings a project's email, calendar and team chat onto one board, where an assistant you set up reads the messages and turns them into tasks you can ask about. It drafts plans, checklists and timelines for work or personal projects, such as a product launch or a house move. In the demo it lists what blocks a launch with links to the source messages, plans the remaining six weeks on a timeline, and sums up each week in a short audio digest. Focus mode, a notes panel and generated checklists and status reports complete the tour.",
+      "questions": [],
+      "uncertainties": []
+    }
+  ],
+  "rewrite": {
+    "sections": [
+      { "heading": "What Taskloom does", "lines": ["s1.1-3"] },
+      { "heading": "Working with the assistant", "lines": ["s2.1-4"] },
+      { "heading": "The launch board", "lines": ["s3.1-3"] },
+      { "heading": "Asking the assistant what blocks the launch", "lines": ["s4.1-3"] },
+      { "heading": "Timeline view and weekly digest", "lines": ["s5.1", "s6.1-2"] },
+      { "heading": "Focus mode, notes and generated documents", "lines": ["s7.1-3"] }
+    ],
+    "repeats": [],
+    "summary": "Taskloom brings a project's email, calendar and team chat onto one board, where an assistant you set up reads the messages and turns them into tasks you can ask about. It drafts plans, checklists and timelines for work or personal projects, such as a product launch or a house move. In the demo it lists what blocks a launch with links to the source messages, plans the remaining six weeks on a timeline, and sums up each week in a short audio digest. Focus mode, a notes panel and generated checklists and status reports complete the tour.",
+    "questions": []
+  },
+  "interval": {
+    "answers": [
+      {
+        "sections": [
+          {
+            "action": "new",
+            "id": "n1",
+            "heading": "What Taskloom does",
+            "body": "- Connect your **email**, **calendar** and **team chat**; the messages that matter land on one **board**.\n- An **assistant** you set up yourself reads them and turns them into tasks you can ask about.\n- It does the sorting you would otherwise spend hours a week on: going through threads to work out what needs doing. All you do is connect the sources.",
+            "evidenceIds": ["c1", "c2", "c3", "c4", "c5", "f1"]
+          },
+          {
+            "action": "new",
+            "id": "n2",
+            "heading": "Working with the assistant",
+            "body": "- Have a conversation with the assistant about the project.\n- It drafts **plans**, **checklists** and **timelines** from what it has read.\n- It suits anything you need to organise, at work (running a product launch) or at home (planning a house move).\n\n**Example, a house move:** instead of keeping a spreadsheet by hand, connect the estate agent's emails, the removal company's quotes and the shared family calendar. The assistant builds the moving plan and reminds you what's due each week.",
+            "evidenceIds": ["c6", "c7", "c8", "c9", "c10", "c11", "c12"]
+          },
+          {
+            "action": "new",
+            "id": "n3",
+            "heading": "The launch board",
+            "body": "- Five columns: **Ideas**, **To do**, **Doing**, **Review** and **Done**.\n- Each card shows where it came from: an envelope for an email, a calendar invite, or a chat message.\n- Opening a card shows the original message, the people involved and the due date the assistant picked out.",
+            "evidenceIds": ["c14", "c15", "c16", "c17", "f6"]
+          },
+          {
+            "action": "new",
+            "id": "n4",
+            "heading": "Asking the assistant what blocks the launch",
+            "body": "The assistant box suggests questions. Asked *What is blocking the launch?*, it lists three blockers, each marked with its source:\n\n1. The pricing page waits on legal sign-off (email).\n2. The demo video has no voice-over (chat).\n3. The press list is not approved by marketing (calendar).\n\nEach blocker links back to the message it came from.",
+            "evidenceIds": ["c18", "c19", "f8", "c20"]
+          },
+          {
+            "action": "new",
+            "id": "n5",
+            "heading": "Timeline view",
+            "body": "The timeline view lays the remaining tasks out week by week. For the launch it plans six weeks: review points in weeks 3 and 5, and the launch in week 6.",
+            "evidenceIds": ["c23", "c24"]
+          }
+        ],
+        "screenshots": [
+          {
+            "id": "f1",
+            "caption": "Launch board: five columns of cards from email, calendar and chat",
+            "sectionId": "n1"
+          },
+          {
+            "id": "f6",
+            "caption": "Card detail: the original email, the people involved and the due date",
+            "sectionId": "n3"
+          },
+          {
+            "id": "f8",
+            "caption": "Assistant answer: three launch blockers with their sources",
+            "sectionId": "n4"
+          }
+        ],
+        "skipped": ["c13", "c21", "c22"],
+        "summary": "Taskloom brings a project's email, calendar and team chat onto one board, where an assistant you set up reads the messages and turns them into tasks you can ask about. It drafts plans, checklists and timelines for work or personal projects, such as a product launch or a house move. In the demo it lists what blocks a launch with links to the source messages, plans the remaining six weeks on a timeline, and sums up each week in a short audio digest. Focus mode, a notes panel and generated checklists and status reports complete the tour.",
+        "questions": [
+          "Why does connecting email, calendar and chat to one board save time compared with sorting the threads yourself?",
+          "Why is it useful that each blocker the assistant reports links back to the message it came from?"
+        ],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "fix",
+            "id": "s5",
+            "heading": "Timeline view",
+            "body": "The timeline view lays the remaining tasks out week by week. For the launch it plans six weeks: review points in weeks 3 and 5, and the launch in week 6.",
+            "evidenceIds": ["f9"]
+          },
+          {
+            "action": "new",
+            "id": "n2",
+            "heading": "Weekly digest",
+            "body": "A **weekly digest** is a short audio summary of everything that changed; this one runs 8:12. In the sample it reports that three cards moved to Done and legal is still on the pricing page.\n\nIt gives you the week in a few minutes instead of reading a hundred messages.",
+            "evidenceIds": ["c25", "c28", "f10", "c29"]
+          },
+          {
+            "action": "new",
+            "id": "n3",
+            "heading": "Focus mode, notes and generated documents",
+            "body": "- **Focus mode** (in beta): talk the plan through with the assistant out loud.\n- **Notes panel**: jot down decisions as you go; they are kept with the board.\n- **Generate**: a launch checklist, or a one-page status report to send to the team.",
+            "evidenceIds": ["c30", "c31", "c32", "f11", "f12"]
+          }
+        ],
+        "screenshots": [
+          {
+            "id": "f9",
+            "caption": "Six-week timeline: reviews in weeks 3 and 5, launch in week 6",
+            "sectionId": "s5"
+          }
+        ],
+        "skipped": ["c26", "c27", "c33"],
+        "summary": "Taskloom brings a project's email, calendar and team chat onto one board, where an assistant you set up reads the messages and turns them into tasks you can ask about. It drafts plans, checklists and timelines for work or personal projects, such as a product launch or a house move. In the demo it lists what blocks a launch with links to the source messages, plans the remaining six weeks on a timeline, and sums up each week in a short audio digest. Focus mode, a notes panel and generated checklists and status reports complete the tour.",
+        "questions": [],
+        "uncertainties": []
+      }
+    ]
+  },
+  "cleanup": {
+    "realtime": {
+      "sections": [
+        { "heading": "What Taskloom does", "lines": ["s1.1-3"] },
+        { "heading": "Working with the assistant", "lines": ["s2.1-4"] },
+        { "heading": "The launch board", "lines": ["s3.1-3"] },
+        { "heading": "Asking the assistant what blocks the launch", "lines": ["s4.1-3"] },
+        { "heading": "Timeline view and weekly digest", "lines": ["s5.1", "s6.1-2"] },
+        { "heading": "Focus mode, notes and generated documents", "lines": ["s7.1-3"] }
+      ],
+      "repeats": [],
+      "terms": [
+        {
+          "term": "Board",
+          "definition": "Where the messages that matter from email, calendar and team chat land, in five columns from Ideas to Done."
+        },
+        {
+          "term": "Assistant",
+          "definition": "Set up by you, it reads the messages, turns them into tasks and drafts plans, checklists and timelines."
+        },
+        { "term": "Timeline view", "definition": "Lays the remaining tasks out week by week." },
+        {
+          "term": "Weekly digest",
+          "definition": "A short audio summary of everything that changed in the week."
+        },
+        {
+          "term": "Focus mode",
+          "definition": "In beta: talk the plan through with the assistant out loud."
+        }
+      ],
+      "tags": ["taskloom", "project-management", "product-demo"],
+      "summary": "Taskloom brings a project's email, calendar and team chat onto one board, where an assistant you set up reads the messages and turns them into tasks you can ask about. It drafts plans, checklists and timelines for work or personal projects, such as a product launch or a house move. In the demo it lists what blocks a launch with links to the source messages, plans the remaining six weeks on a timeline, and sums up each week in a short audio digest. Focus mode, a notes panel and generated checklists and status reports complete the tour.",
+      "questions": [
+        "Why does connecting email, calendar and chat to one board save time compared with sorting the threads yourself?",
+        "Why is it useful that each blocker the assistant reports links back to the message it came from?"
+      ]
+    },
+    "interval": {
+      "sections": [
+        { "heading": "What Taskloom does", "lines": ["s1.1-3"] },
+        { "heading": "Working with the assistant", "lines": ["s2.1-4"] },
+        { "heading": "The launch board", "lines": ["s3.1-3"] },
+        { "heading": "Asking the assistant what blocks the launch", "lines": ["s4.1-3"] },
+        { "heading": "Timeline view and weekly digest", "lines": ["s5.1", "s6.1-2"] },
+        { "heading": "Focus mode, notes and generated documents", "lines": ["s7.1-3"] }
+      ],
+      "repeats": [],
+      "terms": [
+        {
+          "term": "Board",
+          "definition": "Where the messages that matter from email, calendar and team chat land, in five columns from Ideas to Done."
+        },
+        {
+          "term": "Assistant",
+          "definition": "Set up by you, it reads the messages, turns them into tasks and drafts plans, checklists and timelines."
+        },
+        { "term": "Timeline view", "definition": "Lays the remaining tasks out week by week." },
+        {
+          "term": "Weekly digest",
+          "definition": "A short audio summary of everything that changed in the week."
+        },
+        {
+          "term": "Focus mode",
+          "definition": "In beta: talk the plan through with the assistant out loud."
+        }
+      ],
+      "tags": ["taskloom", "project-management", "product-demo"],
+      "summary": "Taskloom brings a project's email, calendar and team chat onto one board, where an assistant you set up reads the messages and turns them into tasks you can ask about. It drafts plans, checklists and timelines for work or personal projects, such as a product launch or a house move. In the demo it lists what blocks a launch with links to the source messages, plans the remaining six weeks on a timeline, and sums up each week in a short audio digest. Focus mode, a notes panel and generated checklists and status reports complete the tour.",
+      "questions": [
+        "Why does connecting email, calendar and chat to one board save time compared with sorting the threads yourself?",
+        "Why is it useful that each blocker the assistant reports links back to the message it came from?"
+      ]
+    }
+  }
+}

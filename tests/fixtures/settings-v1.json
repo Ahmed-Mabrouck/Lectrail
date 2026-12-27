@@ -1,0 +1,21 @@
+{
+  "root": "Courses",
+  "language": "English",
+  "detail": "detailed",
+  "screenshots": "changes",
+  "autoSave": true,
+  "platforms": ["youtube", "udemy", "coursera"],
+  "screenshotPolicy": "Keep code, diagrams, equations, worked examples, and informative slides. Ignore talking heads, repeated slides, loading screens, and controls.",
+  "extraInstructions": "Keep technical terms accurate. Mark incomplete examples and ambiguous caption text for verification.",
+  "exportFormat": "markdown",
+  "generation": "capture",
+  "bridgeUrl": "http://127.0.0.1:4318",
+  "model": "",
+  "audio": false,
+  "autoAdvance": true,
+  "folderPattern": "{platform}/{course}--{courseId}",
+  "notePattern": "{order} {lesson}--{lessonId}",
+  "exportWords": 80000,
+  "dailyRequestLimit": 0,
+  "semanticModel": ""
+}

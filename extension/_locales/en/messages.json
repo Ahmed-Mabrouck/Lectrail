@@ -1,0 +1,14 @@
+{
+  "extensionDescription": {
+    "message": "Turns course videos into linked notes in Obsidian, written with Claude or OpenAI. Mark the moment. Keep the note."
+  },
+  "openLectrail": {
+    "message": "Open Lectrail for this lesson"
+  },
+  "snipRegion": {
+    "message": "Snip a region of the lesson player"
+  },
+  "guidePage": {
+    "message": "guide.html"
+  }
+}

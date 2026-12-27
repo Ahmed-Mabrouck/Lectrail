@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" fill="#16181d">
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="60" y="70" font-size="32" font-weight="600">Find 31 in eight sorted numbers</text>
+  <g font-size="26" text-anchor="middle">
+    <text x="60" y="140" font-size="22" text-anchor="start" fill="#555c68">First look</text>
+    <g fill="#e9ebef"><rect x="60" y="160" width="96" height="70"/><rect x="164" y="160" width="96" height="70"/><rect x="268" y="160" width="96" height="70"/><rect x="476" y="160" width="96" height="70"/><rect x="580" y="160" width="96" height="70"/><rect x="684" y="160" width="96" height="70"/><rect x="788" y="160" width="96" height="70"/></g>
+    <rect x="372" y="160" width="96" height="70" fill="#ffd43b"/>
+    <text x="108" y="204">3</text><text x="212" y="204">8</text><text x="316" y="204">12</text><text x="420" y="204" font-weight="600">17</text><text x="524" y="204">24</text><text x="628" y="204">31</text><text x="732" y="204">40</text><text x="836" y="204">56</text>
+    <g font-size="20" fill="#555c68"><text x="108" y="262">low 0</text><text x="420" y="262">middle 3</text><text x="836" y="262">high 7</text></g>
+    <text x="60" y="340" font-size="22" text-anchor="start" fill="#555c68">Second look: 31 is bigger than 17, so keep the right half</text>
+    <g fill="none" stroke="#d8dce2" stroke-width="2"><rect x="61" y="361" width="94" height="68"/><rect x="165" y="361" width="94" height="68"/><rect x="269" y="361" width="94" height="68"/><rect x="373" y="361" width="94" height="68"/></g>
+    <g fill="#e9ebef"><rect x="476" y="360" width="96" height="70"/><rect x="684" y="360" width="96" height="70"/><rect x="788" y="360" width="96" height="70"/></g>
+    <rect x="580" y="360" width="96" height="70" fill="#ffd43b"/>
+    <g fill="#555c68"><text x="108" y="404">3</text><text x="212" y="404">8</text><text x="316" y="404">12</text><text x="420" y="404">17</text></g>
+    <text x="524" y="404">24</text><text x="628" y="404" font-weight="600">31</text><text x="732" y="404">40</text><text x="836" y="404">56</text>
+    <g font-size="20" fill="#555c68"><text x="524" y="462">low 4</text><text x="628" y="462">middle 5</text><text x="836" y="462">high 7</text></g>
+  </g>
+</svg>

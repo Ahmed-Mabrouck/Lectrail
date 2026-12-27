@@ -1,0 +1,5 @@
+{
+  "status": 200,
+  "contentType": "application/json",
+  "body": "{\"object\":\"list\",\"data\":[{\"id\":\"gpt-4o-mini-transcribe\",\"object\":\"model\",\"created\":1742000000,\"owned_by\":\"system\"},{\"id\":\"gpt-6-luna\",\"object\":\"model\",\"created\":1790000000,\"owned_by\":\"system\"},{\"id\":\"gpt-6-sol\",\"object\":\"model\",\"created\":1790000000,\"owned_by\":\"system\"}]}"
+}

@@ -1,0 +1,11 @@
+name: An idea
+description: Something Lectrail could do, or do better
+labels: [idea]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: The situation first, then your idea.
+    validations:
+      required: true

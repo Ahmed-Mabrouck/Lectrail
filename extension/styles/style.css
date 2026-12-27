@@ -1,0 +1,2220 @@
+:root {
+  font: 14px/max(var(--leadingMin), 1.55) var(--sans);
+  color: var(--ink);
+  background: var(--bg);
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  /* Chrome gives the body of an extension page its own font at 75%: take the root's instead. */
+  font: inherit;
+  margin: 0;
+}
+a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+input,
+select,
+textarea,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link {
+  position: fixed;
+  top: -60px;
+  inset-inline-start: 15px;
+  z-index: 10;
+  padding: 10px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.skip-link:focus {
+  top: 10px;
+}
+.app-header {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 16px 30px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--line);
+}
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font: 600 24px/max(var(--leadingMin), 1) var(--sans);
+  letter-spacing: -0.4px;
+}
+.brand-promise {
+  flex: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#vaultName {
+  max-width: 135px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: max(var(--typeMin), 11px);
+  color: var(--muted);
+}
+main {
+  display: grid;
+  grid-template-columns: 266px minmax(0, 1fr);
+  max-width: 1600px;
+  min-height: calc(100vh - 77px);
+  margin: auto;
+}
+aside {
+  background: var(--bg);
+  border-inline-end: 1px solid var(--line);
+  padding: 28px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.workspace {
+  padding: 30px clamp(22px, 4vw, 62px) 20px;
+  min-width: 0;
+  max-width: 1200px;
+}
+h1 {
+  font: 600 clamp(26px, 3vw, 36px)/max(var(--leadingMin), 1.2) var(--sans);
+  letter-spacing: -0.6px;
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 17px;
+  line-height: max(var(--leadingMin), 1.4);
+  font-weight: 600;
+  margin: 0;
+}
+h3 {
+  font-size: 18px;
+  line-height: max(var(--leadingMin), 1.4);
+  margin: 0 0 12px;
+}
+h4 {
+  font-size: 15px;
+  margin: 18px 0 8px;
+}
+p {
+  margin: 10px 0;
+}
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+.course-crumb {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+.connection {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+/* The "Transcribing audio" badge beside the recording state: the row's gap spaces it. */
+.connection .badge {
+  margin-inline-start: 0;
+}
+#time {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 9px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  background: var(--muted);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot.recording {
+  background: var(--rec);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--rec) 25%, transparent);
+}
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.section-heading > span,
+#engineLabel {
+  color: var(--muted);
+  font-size: max(var(--typeMin), 11px);
+}
+.section-heading .actions {
+  margin: 0;
+}
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 7px;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 10px 12px;
+}
+textarea {
+  line-height: 1.65;
+  resize: vertical;
+  font-size: 14px;
+  font-weight: 400;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+button,
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: max(var(--leadingMin), 1.4);
+  min-height: 36px;
+  text-decoration: none;
+}
+button:hover {
+  background: var(--surface2);
+  border-color: var(--muted);
+}
+button.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--onPrimary);
+}
+button.primary:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 2px var(--onPrimary);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button[aria-pressed='true'] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--onPrimary);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 14px;
+}
+.help {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+section > p,
+.preview p,
+.preview li {
+  max-width: 78ch;
+}
+summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 12px 0;
+}
+summary span {
+  font-weight: 400;
+  margin-inline-start: 12px;
+  color: var(--muted);
+  font-size: max(var(--typeMin), 11px);
+}
+.getting-started {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 0 18px;
+  margin: 0 0 16px;
+}
+.getting-started > summary {
+  color: var(--ink);
+  font-weight: 600;
+}
+.setup-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  margin: 8px 0 18px;
+  gap: 22px;
+  counter-reset: setup;
+  list-style: none;
+}
+.setup-steps li {
+  counter-increment: setup;
+  font-size: 12px;
+}
+.setup-steps li::before {
+  content: counter(setup);
+  display: block;
+  width: 23px;
+  height: 23px;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--surface2);
+  color: var(--muted);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.setup-steps strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.setup-steps span {
+  display: block;
+  color: var(--muted);
+}
+.setup-steps button {
+  margin-top: 10px;
+  font-size: max(var(--typeMin), 11px);
+}
+#status {
+  border-inline-start: 3px solid var(--muted);
+  background: var(--surface2);
+  color: var(--ink);
+  padding: 9px 13px;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0 0 14px;
+  overflow-wrap: anywhere;
+}
+#status.error,
+.notice {
+  background: var(--warnBg);
+  border-color: var(--warnRule);
+  color: var(--warnInk);
+}
+.notice {
+  border-inline-start: 3px solid var(--warnRule);
+  padding: 14px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+.lesson-control {
+  padding: 0 0 12px;
+}
+#lessonDetails {
+  margin-bottom: 6px;
+}
+#lessonDetails > summary {
+  padding: 7px 0;
+}
+.lesson-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr 72px;
+  gap: 12px;
+  padding-top: 12px;
+}
+.row-actions {
+  margin: 8px 0 5px;
+}
+#captureHint {
+  font-size: max(var(--typeMin), 11px);
+}
+.view-tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+  margin-top: 10px;
+}
+.view-tabs button {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 13px 1px;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+  min-width: 0;
+}
+.view-tabs button[aria-selected='true'] {
+  color: var(--link);
+  border-color: var(--link);
+}
+/* The row scrolls sideways when it is narrow, so a ring outside the tab would be cut off. */
+.view-tabs button:focus-visible {
+  outline-offset: -3px;
+}
+#evidenceCount {
+  font-size: max(var(--typeMin), 10px);
+  padding: 1px 5px;
+  color: var(--muted);
+  background: var(--surface2);
+  border-radius: 4px;
+}
+[role='tabpanel'] > section {
+  padding: 24px 0;
+}
+.save-strip {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -2px 0 12px;
+  color: var(--muted);
+  font-size: max(var(--typeMin), 10px);
+}
+#vaultState {
+  text-align: end;
+  max-width: 55%;
+  overflow-wrap: anywhere;
+}
+.preview {
+  padding: 26px 30px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 24px;
+  min-height: 200px;
+  overflow-wrap: anywhere;
+}
+.preview .note-summary {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 24px;
+  color: var(--ink);
+}
+.note-section {
+  --sectionTop: 26px;
+  position: relative;
+  margin: 0 0 26px;
+  margin-inline-start: 6px;
+  padding: 0 0 6px;
+  padding-inline-start: 24px;
+  border-inline-start: 1px solid var(--line);
+}
+/* A keyframe sits on its line: a diamond on the note timeline. */
+.note-section::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -5px;
+  /* The middle of .section-top's first line. */
+  top: calc((var(--sectionTop) - 9px) / 2);
+  width: 9px;
+  height: 9px;
+  box-sizing: border-box;
+  border: 2px solid var(--primary);
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+/* Timestamp chip (docs/BRAND.md, "Timestamp chips"). */
+.source-time {
+  display: inline-block;
+  font: 600 max(var(--typeMin), 11.5px)/max(var(--leadingMin), 1.5) var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--tsText);
+  text-decoration: none;
+  background: var(--tsBg);
+  border-radius: 3px;
+  padding: 1px 5px;
+  margin: 0 0 8px;
+}
+.note-section h3 {
+  letter-spacing: -0.3px;
+}
+.note-section p {
+  white-space: pre-wrap;
+}
+.source-details {
+  font-size: 12px;
+  margin-top: 8px;
+}
+.source-details summary {
+  font-size: max(var(--typeMin), 11px);
+  padding: 5px 0;
+}
+.source-details blockquote {
+  border-inline-start: 2px solid var(--line);
+  margin: 8px 0;
+  padding: 2px 12px;
+  color: var(--muted);
+}
+.edited-label {
+  margin-inline-start: 8px;
+  font-size: max(var(--typeMin), 10px);
+  color: var(--muted);
+}
+/* Hybrid: a section the next rewrite hasn't covered yet. Wraps, so it never widens the panel. */
+.draft-label {
+  display: inline-block;
+  margin-inline-start: 8px;
+  padding: 0 6px;
+  font-size: max(var(--typeMin), 10px);
+  line-height: 16px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+/* A section's first row: its time, labels and buttons, all centered on one line with the diamond. */
+.section-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-bottom: 8px;
+}
+.section-top > * {
+  margin: 0;
+}
+/* Keeps the first line as tall as a button, also when the buttons wrap below it. */
+.section-top::before {
+  content: '';
+  height: var(--sectionTop);
+  margin-inline-end: -8px;
+}
+.review-questions,
+.final-code {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.final-code > p {
+  margin: 14px 0 6px;
+}
+.review-questions li {
+  margin: 8px 0;
+}
+.empty-notes {
+  text-align: center;
+  max-width: 430px;
+  margin: 8px auto;
+  padding: 18px 0;
+}
+.empty-notes img {
+  margin-bottom: 15px;
+}
+.empty-notes h3 {
+  font: 600 22px/max(var(--leadingMin), 1.3) var(--sans);
+  letter-spacing: -0.3px;
+}
+.empty-notes p {
+  color: var(--muted);
+  font-size: 13px;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 13px/1.65 var(--sans);
+  max-height: 400px;
+  overflow: auto;
+}
+.code-block {
+  white-space: pre;
+  overflow-wrap: normal;
+  max-height: none;
+  font-family: var(--mono);
+  padding: 15px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+code,
+kbd {
+  font: 12px/1.6 var(--mono);
+}
+:not(pre) > code {
+  background: var(--surface2);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+.personal-editor {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.personal-editor .section-heading {
+  margin-bottom: 0;
+}
+.personal-editor label {
+  font-size: 15px;
+  margin: 0;
+}
+#draftState {
+  text-align: end;
+  font-size: max(var(--typeMin), 10px);
+  max-width: 60%;
+}
+.personal-editor .help {
+  font-size: max(var(--typeMin), 10px);
+}
+.frames {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+}
+figure {
+  margin: 16px 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--surface);
+}
+figure img {
+  display: block;
+  width: 100%;
+  max-height: 450px;
+  object-fit: contain;
+  background: var(--surface2);
+}
+.image-missing {
+  margin: 0;
+  padding: 24px 10px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--surface2);
+}
+.frames img {
+  aspect-ratio: 16/9;
+}
+figcaption {
+  font-size: max(var(--typeMin), 11px);
+  padding: 10px;
+}
+.frames button {
+  font-size: max(var(--typeMin), 11px);
+  padding: 6px 8px;
+}
+.frames .actions {
+  padding: 0 10px;
+}
+.search-label {
+  margin-top: 6px;
+}
+#librarySearch {
+  font-size: 12px;
+  font-weight: 400;
+  padding: 10px;
+}
+.session-list {
+  flex: 1;
+}
+.course-group {
+  margin: 10px 0 22px;
+}
+.course-group h3 {
+  font-size: 12px;
+  font-weight: 650;
+  margin: 0 8px 10px;
+}
+.course-group small {
+  display: block;
+  color: var(--muted);
+  font-size: max(var(--typeMin), 10px);
+  font-weight: 400;
+  margin-top: 2px;
+}
+.lesson-item {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 7px;
+  width: 100%;
+  text-align: start;
+  background: none;
+  border: 1px solid transparent;
+  padding: 10px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  margin: 3px 0;
+  overflow-wrap: anywhere;
+}
+.lesson-item .lesson-number {
+  font-size: max(var(--typeMin), 11px);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  align-self: start;
+}
+.lesson-item[aria-current='page'] {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: inset 3px 0 var(--link);
+}
+[dir='rtl'] .lesson-item[aria-current='page'] {
+  box-shadow: inset -3px 0 var(--link);
+}
+.empty-library {
+  color: var(--muted);
+  padding: 12px 6px;
+  font-size: 12px;
+}
+.library-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 6px 0;
+  color: var(--muted);
+}
+.library-footer img {
+  opacity: 0.75;
+}
+.library-footer p {
+  font-size: max(var(--typeMin), 10px);
+  line-height: 1.7;
+}
+.processing {
+  border-top: 1px solid var(--line);
+  padding: 0 0 18px;
+}
+.processing > summary {
+  color: var(--ink);
+}
+#jobList p {
+  font-size: 12px;
+  padding: 10px;
+  background: var(--surface2);
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+#jobList small {
+  display: block;
+  color: var(--muted);
+}
+#jobList button {
+  margin: 8px 0 0;
+}
+footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: max(var(--typeMin), 10px);
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+footer > span {
+  color: var(--ink);
+  font-weight: 600;
+}
+footer > .version {
+  color: var(--muted);
+  font: max(var(--typeMin), 11.5px)/max(var(--leadingMin), 1.4) var(--mono);
+}
+footer > button {
+  padding: 0;
+  border: 0;
+  min-height: 28px;
+  background: transparent;
+  font-size: max(var(--typeMin), 10px);
+}
+.export-path {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  padding: 18px;
+  border-inline-start: 3px solid var(--link);
+  font-size: 12px;
+}
+[dir='rtl'] .export-path [aria-hidden] {
+  transform: scaleX(-1);
+}
+#exportLessons {
+  max-height: 240px;
+  overflow: auto;
+  margin: 12px 0;
+}
+#exportLessons p {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+  font-size: 13px;
+}
+.setup-notice {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 18px 24px;
+  border-inline-start: 4px solid var(--warnRule);
+  color: var(--warnInk);
+  background: var(--warnBg);
+}
+dialog {
+  --dialog-pad: 26px;
+  padding: var(--dialog-pad);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  width: min(680px, calc(100vw - 32px));
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  color: var(--ink);
+  background: var(--bg);
+}
+.vault-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin: 0 0 14px;
+  padding: 14px;
+  border-inline-start: 3px solid var(--warnRule);
+  border-radius: 5px;
+  font-size: 13px;
+  color: var(--warnInk);
+  background: var(--warnBg);
+}
+.vault-banner[hidden] {
+  display: none;
+}
+.vault-banner > div {
+  flex: 1;
+  min-width: 220px;
+}
+.vault-banner p {
+  margin: 4px 0 0;
+}
+.dialog-footer {
+  position: sticky;
+  bottom: calc(var(--dialog-pad) * -1);
+  margin: 18px calc(var(--dialog-pad) * -1) calc(var(--dialog-pad) * -1);
+  padding: 12px var(--dialog-pad) 14px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+.dialog-footer .actions {
+  margin-bottom: 6px;
+}
+.dialog-footer .notice {
+  margin-bottom: 10px;
+}
+#noteCost {
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+.dialog-footer .notice p {
+  margin: 0;
+}
+.dialog-footer p[role='status'] {
+  margin: 0;
+  font-size: 13px;
+}
+dialog::backdrop {
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(2px);
+}
+.dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 16px;
+}
+.dialog-heading h2 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+#settings {
+  margin-top: 22px;
+}
+#automaticSettings {
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+#automaticSettings .help {
+  margin-top: 0;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.6;
+}
+.check input {
+  width: auto;
+  margin: 3px 0 0;
+  accent-color: var(--primary);
+}
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  margin: 0 0 15px;
+}
+legend {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+fieldset label {
+  margin: 0;
+}
+.advanced {
+  border-top: 1px solid var(--line);
+  padding: 0 0 12px;
+  margin-bottom: 10px;
+}
+.advanced > summary {
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+#preferencesStatus {
+  font-size: 12px;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+/* Inline editing: one part of the notes at a time, in its own place (workbench.js). */
+.edit-help {
+  margin: 0 0 16px;
+}
+.section-edit {
+  min-height: 26px;
+  padding: 2px 8px;
+  font-size: max(var(--typeMin), 11px);
+}
+.note-summary .section-edit {
+  margin: 8px 0 0;
+}
+.section-editor {
+  margin: 0 0 26px;
+  padding: 12px 14px 2px;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--primary);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.section-editor > .help {
+  margin: 0 0 12px;
+}
+.section-editor > .help .source-time {
+  margin: 0;
+}
+.section-editor .actions {
+  margin: 4px 0 10px;
+}
+.editor-status {
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+.editor-status:empty {
+  display: none;
+}
+.shortcuts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  font-size: 13px;
+}
+.shortcuts dd {
+  margin: 0;
+}
+kbd {
+  border: 1px solid var(--line);
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: var(--surface);
+}
+body.focus-mode main {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1080px;
+}
+body.focus-mode aside {
+  display: none;
+}
+body.focus-mode .workspace {
+  width: 100%;
+}
+@media (max-width: 1100px) {
+  .brand-promise {
+    display: none;
+  }
+  .wordmark {
+    flex: 1;
+  }
+  main {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+  .workspace {
+    padding: 25px;
+  }
+  .intro {
+    display: block;
+  }
+  .connection {
+    margin-top: 14px;
+  }
+  .notebook > .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (max-width: 760px) {
+  main {
+    display: flex;
+    flex-direction: column;
+  }
+  .workspace {
+    order: -1;
+    padding: 22px 18px;
+  }
+  aside {
+    border-inline-end: 0;
+    border-top: 1px solid var(--line);
+  }
+  .app-header {
+    padding: 14px 18px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .wordmark {
+    font-size: 22px;
+  }
+  .header-actions {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  #vaultName {
+    display: none;
+  }
+  .header-actions button {
+    font-size: max(var(--typeMin), 11px);
+    padding: 8px 10px;
+  }
+  .setup-steps {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .setup-steps li {
+    padding-inline-start: 34px;
+    position: relative;
+  }
+  .setup-steps li::before {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+  }
+  .lesson-fields {
+    grid-template-columns: 1fr 70px;
+  }
+  .lesson-fields label:first-child {
+    grid-column: 1/-1;
+  }
+  .preview {
+    padding: 22px 17px;
+  }
+  .note-section {
+    padding-inline-start: 18px;
+  }
+  .view-tabs {
+    gap: 22px;
+  }
+  .save-strip {
+    flex-wrap: wrap;
+  }
+  #vaultState {
+    max-width: none;
+    text-align: start;
+  }
+  .section-heading {
+    align-items: flex-start;
+  }
+  .section-heading > span {
+    text-align: end;
+  }
+  .personal-editor .section-heading {
+    display: block;
+  }
+  #draftState {
+    max-width: none;
+    text-align: start;
+    display: block;
+    margin: 5px 0;
+  }
+  .getting-started > summary span {
+    display: block;
+    margin-inline-start: 0;
+  }
+  dialog {
+    --dialog-pad: 20px;
+  }
+  .dialog-heading h2 {
+    font-size: 20px;
+  }
+  .pair {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+/* The learning journey. Color tokens only (tokens.css). */
+.library-filters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.library-filters label {
+  font-size: 12px;
+}
+.library-filters select {
+  padding: 7px;
+}
+.journey {
+  border-inline-start: 4px solid var(--link);
+  padding: 24px;
+  background: var(--surface);
+  margin-bottom: 24px;
+  border-start-end-radius: 8px;
+  border-end-end-radius: 8px;
+}
+.journey h2 {
+  font-size: 25px;
+}
+.journey-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.journey-row > span {
+  flex: 1;
+  min-width: 100px;
+  font-size: 12px;
+  color: var(--muted);
+}
+#goalForm {
+  margin: 24px 0;
+}
+.search-result,
+.tutor-answer {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.search-result p,
+.tutor-answer blockquote p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.search-result small {
+  display: block;
+  color: var(--muted);
+}
+.search-result > a,
+.tutor-answer details > a {
+  margin-inline-end: 18px;
+}
+#organization,
+#profileForm {
+  margin: 16px 0;
+}
+#relatedLessons {
+  display: grid;
+  gap: 8px;
+}
+#relatedLessons button {
+  text-align: start;
+}
+#reviewCard {
+  border-inline-start: 3px solid var(--link);
+  padding-inline-start: 18px;
+}
+#tutorAnswers blockquote {
+  margin-inline: 0;
+  font-size: 13px;
+  border-inline-start: 2px solid var(--line);
+  padding-inline-start: 12px;
+}
+.table-scroll,
+.math-block {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 20px 0;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+th,
+td {
+  padding: 10px 12px;
+  text-align: start;
+  border: 1px solid var(--line);
+}
+th {
+  background: var(--surface2);
+}
+.katex-display {
+  overflow: auto hidden;
+  padding: 4px;
+}
+#knowledgeResults,
+#historyList {
+  max-height: 62vh;
+  overflow: auto;
+}
+.view-tabs {
+  overflow-x: auto;
+}
+.view-tabs button {
+  flex-shrink: 0;
+}
+.docked main {
+  display: flex;
+  flex-direction: column;
+}
+.docked .workspace {
+  order: -1;
+  padding: 16px;
+}
+.docked aside {
+  border-top: 1px solid var(--line);
+  border-inline-end: 0;
+}
+.docked .brand-promise,
+.docked #vaultName {
+  display: none;
+}
+/* Docked side panel (360 px): a compact header, no horizontal scroll. */
+.docked .app-header {
+  min-height: 0;
+  padding: 10px 12px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.docked .wordmark {
+  gap: 8px;
+  font-size: 18px;
+}
+.docked .wordmark img {
+  width: 26px;
+  height: 26px;
+}
+.docked .header-actions {
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+}
+.docked .header-actions button,
+.docked #undockPanel {
+  min-height: 28px;
+  padding: 4px 7px;
+  font-size: max(var(--typeMin), 11px);
+}
+/* Open in a window sits on the wordmark's row, so the docked header keeps two rows. */
+.docked #undockPanel {
+  margin-inline-start: auto;
+}
+.docked main {
+  min-height: 0;
+}
+.docked .intro {
+  display: block;
+}
+@media (max-width: 760px) {
+  .journey {
+    padding: 16px;
+  }
+  .journey-row {
+    align-items: flex-start;
+  }
+  .journey-row > span {
+    width: 100%;
+  }
+  .header-actions {
+    width: 100%;
+  }
+  .view-tabs {
+    gap: 18px;
+  }
+}
+#tutorScope {
+  width: auto;
+  min-width: 145px;
+  max-width: 230px;
+  margin: 0;
+}
+.tutor-answer,
+.search-result {
+  overflow-wrap: anywhere;
+}
+
+/* AI provider settings in Preferences. Color tokens only. */
+.ai-settings {
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+  padding-top: 18px;
+}
+.ai-settings h3 {
+  font-size: 16px;
+  margin: 0 0 6px;
+}
+.ai-settings h4 {
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+.provider-choice {
+  margin-top: 14px;
+}
+/* Gemini Notebook in Preferences: the redirect URI wraps instead of widening the dialog. */
+.redirect-row {
+  margin: 10px 0 0;
+  font-size: 13px;
+}
+.redirect-row code {
+  overflow-wrap: anywhere;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: var(--surface2);
+}
+.redirect-row button {
+  margin-inline-start: 6px;
+}
+.provider-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px 16px 4px;
+  margin-bottom: 14px;
+}
+.badge {
+  display: inline-block;
+  margin-inline-start: 8px;
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  background: var(--surface2);
+  font-size: max(var(--typeMin), 11px);
+  font-weight: 600;
+}
+.key-row .actions {
+  margin: 0 0 6px;
+}
+.key-status,
+.meter-text {
+  margin: 4px 0 12px;
+  font-size: 12px;
+}
+.key-status.notice {
+  padding: 8px 12px;
+}
+.budget {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 14px;
+  padding-top: 4px;
+}
+.budget legend,
+.budget .meter-row,
+.budget > .help {
+  grid-column: 1 / -1;
+}
+/* Budget meter: one fill color on its track (docs/BRAND.md). The state is in the sentence
+   beside it, and a warning fill marks Near the cap and Paused. */
+.meter-row meter {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--meterTrack);
+}
+.meter-row meter::-webkit-meter-bar {
+  height: 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--meterTrack);
+}
+.meter-row meter::-webkit-meter-optimum-value,
+.meter-row meter::-webkit-meter-suboptimum-value,
+.meter-row meter::-webkit-meter-even-less-good-value {
+  border-radius: 6px;
+  background: var(--meter);
+}
+.meter-row meter::-moz-meter-bar {
+  border-radius: 6px;
+  background: var(--meter);
+}
+.meter-text[data-state='warn'],
+.meter-text[data-state='paused'] {
+  padding: 8px 12px;
+  border-inline-start: 3px solid var(--warnRule);
+  color: var(--warnInk);
+  background: var(--warnBg);
+}
+.meter-row meter[hidden] + .meter-text {
+  margin-top: 0;
+}
+.models {
+  border-top: 1px solid var(--line);
+  margin-top: 6px;
+}
+.model-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.model-row > label,
+.model-row > .model-label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+.model-row select,
+.model-row input {
+  margin-top: 0;
+}
+.table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.data-table {
+  border-collapse: collapse;
+  font-size: 12px;
+  width: 100%;
+}
+.data-table th,
+.data-table td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: middle;
+}
+.data-table td input {
+  min-width: 72px;
+  margin: 0;
+}
+.data-table tbody th {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  min-width: 140px;
+}
+.usage-panel {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 14px;
+}
+.usage-panel .section-heading {
+  margin-bottom: 4px;
+}
+.usage-provider {
+  margin-bottom: 12px;
+}
+.usage-line {
+  margin: 0 0 2px;
+  font-weight: 600;
+}
+.breakdown > summary {
+  padding: 6px 0;
+}
+@media (min-width: 560px) {
+  .model-row {
+    grid-template-columns: minmax(150px, 1fr) minmax(0, 2fr);
+    align-items: center;
+  }
+  .model-row > .help,
+  .model-row > input {
+    grid-column: 2;
+  }
+}
+@media (max-width: 480px) {
+  .budget {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Course & export → Gemini Notebook: one entry per section with notes. Everything wraps, so the
+   360 px side panel never scrolls sideways. */
+.notebook-uploads .section-heading {
+  flex-wrap: wrap;
+}
+.notebook-uploads .notice p {
+  margin: 0 0 8px;
+}
+.upload-sections {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+.upload-section {
+  min-width: 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.upload-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.upload-head h3 {
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.upload-head .upload-state {
+  margin-inline-start: 0;
+}
+.upload-section[data-state='active'] .upload-state {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.upload-section[data-state='failed'] .upload-state,
+.upload-section[data-state='changed'] .upload-state,
+.upload-section[data-state='paused'] .upload-state,
+.upload-section[data-state='stopped'] .upload-state {
+  color: var(--warnInk);
+  background: var(--warnBg);
+  border-color: var(--warnRule);
+}
+.upload-section > p {
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+.upload-section .upload-error {
+  padding: 8px 12px;
+}
+.upload-lectures,
+.upload-old ul {
+  margin: 6px 0;
+  padding-inline-start: 18px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.upload-lecture-status {
+  color: var(--muted);
+  font-size: 12px;
+}
+.upload-section .actions {
+  margin: 8px 0 4px;
+}
+.upload-section button {
+  max-width: 100%;
+  white-space: normal;
+  text-align: start;
+}
+.upload-old {
+  margin-top: 6px;
+}
+.upload-old p {
+  margin: 0;
+}
+/* The upload's steps in its row (Queued → Uploading → Processing → Active), the current one
+   marked; the reason a lecture's notes are still a draft, with its button. */
+.upload-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  list-style: none;
+  margin: 6px 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.upload-steps li + li::before {
+  content: '→ ';
+}
+[dir='rtl'] .upload-steps li + li::before {
+  content: '← ';
+}
+.upload-steps .done {
+  color: var(--ink);
+}
+.upload-steps .current {
+  color: var(--ink);
+  font-weight: 700;
+}
+.upload-lectures .upload-reason {
+  margin: 2px 0 6px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.upload-reason button {
+  min-height: 30px;
+  padding: 4px 10px;
+  margin-top: 4px;
+}
+.upload-section .actions .button-link {
+  min-height: 36px;
+}
+/* The Notes header's Gemini Notebook line for the open lecture's section: one compact button
+   that wraps inside the 360 px side panel and opens Course & export at its section. */
+.notebook-status {
+  display: block;
+  max-width: 100%;
+  min-height: 0;
+  margin: -6px 0 12px;
+  padding: 3px 9px;
+  border-radius: 10px;
+  background: var(--surface2);
+  color: var(--muted);
+  font-size: max(var(--typeMin), 11px);
+  font-weight: 600;
+  line-height: max(var(--leadingMin), 1.5);
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.notebook-status[data-state='active'] {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.notebook-status[data-state='failed'],
+.notebook-status[data-state='changed'],
+.notebook-status[data-state='paused'],
+.notebook-status[data-state='stopped'],
+.notebook-status[data-state='notConnected'] {
+  color: var(--warnInk);
+  background: var(--warnBg);
+  border-color: var(--warnRule);
+}
+
+/* The Courses view. Color tokens only (tokens.css). */
+.courses h2 {
+  font-size: 25px;
+}
+.course-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.course-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 14px;
+  min-width: 0;
+}
+.course-card h3 {
+  margin: 0 0 2px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.course-facts {
+  margin: 10px 0 8px;
+  display: grid;
+  gap: 4px;
+}
+.course-facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  justify-content: space-between;
+}
+.course-facts dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+.course-facts dd {
+  margin: 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.course-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--meterTrack);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.course-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--meter);
+}
+.course-sections {
+  margin: 0 0 10px;
+  padding-inline-start: 18px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.course-sections .upload-error {
+  margin: 6px 0;
+  padding: 8px 12px;
+}
+.course-sections .upload-error p {
+  margin: 0 0 8px;
+}
+.course-card .actions {
+  margin-top: 4px;
+}
+
+/* The lesson controls' row: start or pause, screenshot, snip, the time and More,
+   then what the notes are doing and what the lecture cost. Docked, it is one sticky row with the
+   notes filling the rest, and More shows the other controls in place; in the window everything
+   shows and More is hidden. Color tokens only (tokens.css). */
+.row-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+}
+.row-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+#rowDot,
+.more-button {
+  display: none;
+}
+.row-extra:not(:has(button:not([hidden]))) {
+  display: none;
+}
+.more-actions {
+  margin: 0;
+}
+.more-actions:not(:has(button:not([hidden]))) {
+  display: none;
+}
+.live-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 2px 0 6px;
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.live-line span:empty {
+  display: none;
+}
+#nextUpdate[data-state='writing'] {
+  color: var(--ink);
+  font-weight: 600;
+}
+#nextUpdate[data-state='waiting'] {
+  color: var(--warnInk);
+  background: var(--warnBg);
+  border-inline-start: 3px solid var(--warnRule);
+  padding: 2px 8px;
+}
+.docked .lesson-control {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 -16px;
+  padding: 6px 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.docked .row-main {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+.docked .row-actions {
+  flex-wrap: nowrap;
+  gap: 4px;
+  margin: 0;
+  min-width: 0;
+}
+.docked .row-main button {
+  min-height: 32px;
+  padding: 5px 6px;
+  white-space: nowrap;
+}
+.docked .row-clock {
+  gap: 4px;
+  margin-inline-start: auto;
+}
+.docked #rowDot {
+  display: block;
+}
+.docked #time {
+  border-inline-start: 0;
+  padding-inline-start: 0;
+}
+.docked .more-button {
+  display: inline-flex;
+}
+.more-button::after {
+  content: '▾';
+  font-size: max(var(--typeMin), 10px);
+}
+.more-button[aria-expanded='true']::after {
+  content: '▴';
+}
+.docked .more-menu:not(.open) {
+  display: none;
+}
+.docked .more-menu {
+  max-height: 60vh;
+  overflow: auto;
+  margin-top: 6px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+.docked .more-menu .actions {
+  margin: 6px 0;
+}
+.docked .more-menu #lessonDetails {
+  margin: 0;
+}
+.docked .live-line {
+  margin: 4px 0 0;
+}
+.docked .row-extra .actions,
+.docked .row-extra button {
+  margin-top: 6px;
+}
+/* Docked: the title, the status line, the tabs and the notes' heading kept short, so the notes
+   start near the top. */
+.docked .intro {
+  margin-bottom: 8px;
+}
+.docked h1 {
+  font-size: 19px;
+  letter-spacing: -0.2px;
+  margin-top: 2px;
+}
+.docked .connection {
+  margin-top: 4px;
+}
+.docked #status {
+  padding: 6px 10px;
+  margin-bottom: 8px;
+}
+.docked .view-tabs {
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+  scrollbar-width: none;
+}
+.docked .view-tabs button {
+  padding: 9px 1px;
+  font-size: max(var(--typeMin), 11.5px);
+}
+.docked [role='tabpanel'] > section {
+  padding: 12px 0;
+}
+.docked .notebook > .section-heading {
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.docked #notesHeading {
+  display: inline;
+  margin-inline-end: 8px;
+  font-size: 15px;
+}
+.docked .preview {
+  padding: 14px 16px;
+}
+.docked .vault-banner {
+  padding: 10px 12px;
+}
+.docked .note-section {
+  scroll-margin-top: 120px;
+}
+/* A failed or held task of the open lecture, as a banner on Notes. */
+.task-banner .actions {
+  margin: 0;
+}
+/* Reading: a Copy button on each section, and Code only for a lecture with code. */
+.section-copy {
+  min-height: 26px;
+  padding: 2px 8px;
+  font-size: max(var(--typeMin), 11px);
+}
+.reading-bar {
+  display: flex;
+  margin: 0;
+}
+.reading-bar button {
+  min-height: 30px;
+  padding: 4px 10px;
+}
+.preview.code-only > :not(.note-section),
+.preview.code-only > .note-section:not(.has-code),
+.preview.code-only .note-body > :not(pre),
+.preview.code-only .note-section > :is(.source-details, .notice) {
+  display: none;
+}
+/* Jump to latest: shown when new notes arrived below while you read further up. */
+.jump-latest {
+  position: fixed;
+  inset-inline-end: 16px;
+  bottom: 16px;
+  z-index: 6;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--ink) 30%, transparent);
+}
+/* Gemini Notebook without setup first: the optional setup steps, each with its
+   check, in Course & export and Preferences; and where a section's _notebook file is. */
+.upload-setup {
+  margin: 0 0 12px;
+}
+.upload-setup summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+.upload-setup summary .help {
+  font-weight: 400;
+}
+.check-steps {
+  list-style: none;
+  margin: 8px 0 12px;
+  padding: 0;
+  font-size: 13px;
+}
+.check-step {
+  position: relative;
+  padding: 4px 0;
+  padding-inline-start: 28px;
+  overflow-wrap: anywhere;
+}
+.check-step .help {
+  display: block;
+}
+.check-mark {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 5px;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}
+.check-step[data-done='true'] .check-mark {
+  color: var(--surface);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.upload-file {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.upload-file code {
+  display: block;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.upload-file p {
+  margin: 4px 0;
+}
+/* Direction (docs/BRAND.md, "Arabic"). The page's own dir mirrors the layout, through the logical
+   properties above. Never mirrored: code, timestamps, key names, addresses, file paths and model
+   ids, which read left to right wherever they stand. */
+.code-block,
+code,
+kbd,
+.katex,
+.source-time,
+.shortcuts dd:has(kbd) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+/* The clock keeps the page's direction for the rule beside it; its digits read left to right, and
+   so do a course's counts and prices ("< $0.01"). */
+#time,
+.course-facts dd {
+  unicode-bidi: plaintext;
+}
+/* Titles, captions and excerpts read in the direction of their own text, line by line. A title
+   stays on the interface's side; an excerpt starts on the side its text does. */
+#activeTitle,
+.course-group h3,
+.lesson-item > span,
+.course-card h3,
+.upload-head h3,
+#trashList .journey-row > span,
+.search-result h3,
+.tutor-answer h3,
+#reviewCard h3,
+#exportLessons p,
+#outlinePreview,
+.tutor-answer blockquote,
+figcaption {
+  unicode-bidi: plaintext;
+  text-align: -webkit-match-parent;
+}
+.search-result > p {
+  unicode-bidi: plaintext;
+}
+/* A line in the other direction than the text around it starts on its own side: a paragraph
+   narrower than its column, and a list item with its marker. */
+:dir(rtl) > p:dir(ltr),
+:dir(ltr) > p:dir(rtl) {
+  margin-inline: 0 auto;
+}
+:is(ul, ol):dir(rtl) > li:dir(ltr),
+:is(ul, ol):dir(ltr) > li:dir(rtl) {
+  margin-inline: 40px auto;
+}
+/* Fields in a right-to-left page: what you type reads in its own direction, on the page's side,
+   and an empty field's hint reads as the page does. Paths, addresses, ids and keys stay left to
+   right. */
+[dir='rtl'] :is(input:not([type='file']), textarea) {
+  unicode-bidi: plaintext;
+}
+[dir='rtl'] input,
+[dir='rtl'] .shortcuts dd {
+  text-align: right;
+}
+[dir='rtl'] :is(input, textarea):placeholder-shown {
+  direction: rtl;
+}
+[dir='rtl']
+  :is([name='root'], [name$='Pattern'], [name='googleClientId'], [type='url'], [type='password']),
+[dir='rtl'] .model-row input {
+  direction: ltr;
+}
+/* Browsers draw small one step under its parent, which can be under the Arabic minimum. */
+:lang(ar) small {
+  font-size: max(var(--typeMin), 0.83em);
+}
+/* All four tabs stay in view: a long Arabic label wraps instead of scrolling the bar. */
+[dir='rtl'] .view-tabs button {
+  flex-shrink: 1;
+  min-width: min-content;
+}
+/* First-run setup (welcome.js): five steps in the workspace, each one opened by
+   its own title. A part of the page, not a dialog. */
+.welcome {
+  margin: 0 0 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.welcome .section-heading {
+  margin-bottom: 6px;
+}
+.welcome .check-steps {
+  margin-bottom: 0;
+}
+.welcome .check-step {
+  padding-block: 6px;
+}
+.welcome .check-mark {
+  top: 10px;
+}
+.welcome h3 {
+  margin: 0;
+  font-size: 14px;
+}
+.welcome .step-title {
+  justify-content: flex-start;
+  min-height: 28px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  text-align: start;
+}
+.welcome .step-title:hover {
+  text-decoration: underline;
+}
+.welcome .step-state {
+  display: inline;
+  margin-inline-start: 6px;
+  font-weight: 400;
+}
+.welcome .step-body {
+  max-width: 68ch;
+  padding: 2px 0 10px;
+}
+.welcome .step-body p {
+  margin: 4px 0 8px;
+}
+.welcome fieldset {
+  margin: 4px 0 8px;
+}
+.key-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+/* These steps say what Get ready to learn says, so only one of them shows. */
+.welcome:not([hidden]) ~ .getting-started {
+  display: none;
+}
+/* The sample lecture's card, shown only while the library is empty: under its first line. */
+.session-list:has(+ .sample-library:not([hidden])) {
+  flex: none;
+}
+.sample-library {
+  margin: 0 0 16px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.sample-library p {
+  margin: 0 0 6px;
+}
+.lecture-estimate {
+  margin: 6px 0 0;
+}
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+}
+/* Help, at the bottom of the window beside the usage guide. */
+.help-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 6px 0 4px;
+  font-size: 12px;
+}
+.help-links button,
+.text-button {
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font-size: 12px;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Quiet lines under the banners: an update, a page that changed, a model that is gone. */
+.notices:empty {
+  display: none;
+}
+.notice-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 13px;
+}
+.notice-line p {
+  flex: 1 1 240px;
+  margin: 0;
+}
+/* Backup & storage: how full it is, and making room. */
+#storageMeter {
+  display: block;
+  width: 100%;
+  height: 12px;
+  margin: 0 0 12px;
+}
+#storageMeter[hidden] {
+  display: none;
+}
+#recoveryDialog h3 {
+  margin-top: 20px;
+}
+.backup-reminder {
+  margin: 0 0 12px;
+}
+/* Keyboard and zoom. A checkbox keeps its size beside a long label. */
+.check input {
+  flex: none;
+}
+/* In a short window (200% zoom, a small screen) a row that stays in view would leave no room for
+   what you tab to, so it scrolls with the rest. */
+@media (max-height: 480px) {
+  .docked .lesson-control,
+  .dialog-footer {
+    position: static;
+  }
+}
+.help-links a,
+.notice-line a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}

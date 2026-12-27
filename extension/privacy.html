@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>What leaves your computer · Lectrail</title>
+  <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="styles/tokens.css"><link rel="stylesheet" href="styles/guide.css"><link rel="stylesheet" href="styles/privacy.css">
+</head>
+<body class="plain-page">
+  <header><a href="workbench.html"><img src="assets/mark.svg" width="36" height="36" alt="">Lectrail</a><span>Mark the moment. Keep the note.</span></header>
+  <main>
+    <h1>What leaves your computer</h1>
+    <p>Lectrail has no server. It works in your browser, and it talks to three services only: Claude, OpenAI and Google. Each one is used only after you connect it with your own key or sign-in, and only for what is listed here.</p>
+    <p>With Note mode Off, no key and no Google sign-in, nothing leaves your computer.</p>
+
+    <h2>To Claude or OpenAI</h2>
+    <p>Only the service you chose gets these, straight from this browser, with your own key.</p>
+    <div class="table-scroll" role="region" aria-label="What goes to Claude or OpenAI" tabindex="0"><table>
+      <thead><tr><th scope="col">When</th><th scope="col">What is sent</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">AI notes are on while a lecture records, or you choose Update notes now or Redraft notes</th><td>The captions in pieces with their times, where you skipped in the video, the screenshots taken for the notes, the course and lecture titles, and the notes written so far for that lecture. From Preferences: the note language, the detail, what deserves an image, and your additional note preferences.</td></tr>
+        <tr><th scope="row">Notes are tidied: Hybrid every few minutes, or the cleanup pass after a lecture</th><td>That lecture’s notes, with the course and lecture titles and the note language. No screenshots.</td></tr>
+        <tr><th scope="row">A course gets its first AI notes and has no subject or learning path</th><td>Once for each course: the platform, the course, section and lecture titles, and the names of the subjects and learning paths you already use.</td></tr>
+        <tr><th scope="row">You ask a question in Ask &amp; review</th><td>Your question, up to three earlier questions with their answers, and up to 16 excerpts that match it. Excerpts come from your notes, captions and own thoughts, with their course, lecture, subject, learning path, tags and address.</td></tr>
+        <tr><th scope="row">You search by meaning with only a Claude key</th><td>Your search and up to 30 excerpts of your notes, captions and own thoughts, to Claude.</td></tr>
+        <tr><th scope="row">You test a key or load the model list, or a model you use is no longer offered</th><td>Nothing but the key: the service answers with the list of its models.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Your own thoughts are never sent for notes. They are sent only in the excerpts of a question or a search by meaning.</p>
+
+    <h2>To OpenAI only</h2>
+    <ul>
+      <li><strong>The lecture’s sound,</strong> in pieces of about 30 seconds, when a lecture has no captions and you turned on audio transcription or chose Transcribe this lecture. It stops when captions arrive. Nothing else goes with it.</li>
+      <li><strong>The text of your library,</strong> when you search by meaning and an OpenAI key is saved. Your notes, captions and own thoughts in the subjects you are searching are sent in short excerpts, each one once, and your search each time.</li>
+    </ul>
+
+    <h2>To Google</h2>
+    <p>Only if you set up Gemini Notebook upload with your own Google Cloud client and connect your account. Copy section source, and the files in your vault, need none of it.</p>
+    <ul>
+      <li><strong>Each section you upload,</strong> as one source: the course, platform, category, learning path, section and lecture names, the notes, the image descriptions in words, and your own thoughts, marked as yours. No captions are in it.</li>
+      <li><strong>The screenshots in those notes,</strong> unless you turn off Upload the notes’ screenshots too, which is on by default. A section with screenshots goes as a PDF, with the same text. Screenshots you left out of the notes are not sent.</li>
+      <li><strong>The name of the course’s notebook.</strong> Lectrail also reads the list of your notebooks and their sources, to find its own and to see when a source is ready.</li>
+      <li><strong>Send a test source</strong> adds one short text to a notebook named Lectrail test.</li>
+      <li><strong>Your sign-in</strong> happens on Google’s own page, so Lectrail never sees your password. Disconnect asks Google to cancel the access.</li>
+    </ul>
+
+    <h2>What never leaves</h2>
+    <ul>
+      <li>No analytics, no usage reports, no crash reports and no advertising. Lectrail’s maker receives nothing.</li>
+      <li>Nothing is sent to the course site. Lectrail reads the lecture page and, when you choose a time in a note, moves its player.</li>
+      <li>Your keys go only to the service they belong to. They are never in settings files, backups, exports or reports.</li>
+      <li>Your review history, your usage and your vault folder stay here.</li>
+      <li>Copy diagnostics and Copy capture report put text on your clipboard. Nobody gets it unless you paste it somewhere.</li>
+    </ul>
+
+    <h2>What is kept on your computer</h2>
+    <p>In this browser: your lessons with their captions, screenshots, notes and history, imported files, settings, usage, and your keys. The keys are in the extension’s own storage, not encrypted by Lectrail, so protect your computer account. In your Obsidian vault, if you connect one: the notes, their screenshots and transcripts, and each course’s pages.</p>
+
+    <h2>If you remove Lectrail</h2>
+    <p>Chrome deletes everything Lectrail keeps in the browser, your library and keys included. Download a full backup first, from Your journey, then Backup &amp; storage. These stay:</p>
+    <ul>
+      <li>the files in your vault and your downloads;</li>
+      <li>your notebooks and sources in Gemini Notebook, and Lectrail’s access in your Google account. Choose Disconnect in Preferences before you remove Lectrail to cancel it;</li>
+      <li>what Claude, OpenAI and Google keep under their own policies.</li>
+    </ul>
+  </main>
+  <script type="module" src="ui/page.js"></script>
+</body>
+</html>

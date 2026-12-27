@@ -1,0 +1,933 @@
+{
+  "about": "A coding lecture: about five minutes on counting words with dictionaries, with code shown in an editor and a terminal. Written for Lectrail's note-quality tests; the transcript and frames are invented. Each answer is the target a good model should return for that draft, not a recorded model response.",
+  "session": {
+    "id": "lecture-dicts",
+    "course": "Python for Data Work",
+    "courseId": "python-for-data-work",
+    "lesson": "Counting words with dictionaries",
+    "lessonId": "41000014",
+    "platform": "udemy",
+    "order": 14,
+    "url": "https://www.udemy.com/course/python-for-data-work/learn/lecture/41000014#overview",
+    "duration": 285,
+    "subject": "Programming",
+    "updated": "2026-11-30T10:30:00.000Z"
+  },
+  "settings": {
+    "language": "English",
+    "detail": "detailed",
+    "screenshotPolicy": "Keep code, diagrams, equations, worked examples, and informative slides. Ignore talking heads, repeated slides, loading screens, and controls.",
+    "extraInstructions": "Preserve exact code, language and library versions when stated. Explain inputs, outputs, errors, edge cases and debugging steps. Never silently repair source code."
+  },
+  "cues": [
+    {
+      "id": "dict-c01",
+      "start": 0,
+      "end": 5,
+      "text": "In this lecture we're going to count how often each word appears in a piece of text.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c02",
+      "start": 5,
+      "end": 11,
+      "text": "It sounds simple, but it's the pattern behind word clouds, log analysis and a lot of data cleaning.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c03",
+      "start": 11,
+      "end": 14,
+      "text": "And it's the perfect job for a dictionary.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c04",
+      "start": 14,
+      "end": 19,
+      "text": "Here's our text. It's just a short string so we can check the answer by eye.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c05",
+      "start": 19,
+      "end": 25,
+      "text": "text equals the cat sat on the mat the cat slept, all lowercase and no punctuation for now.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c06",
+      "start": 25,
+      "end": 31,
+      "text": "First we split it into words. text dot split with no arguments splits on any whitespace.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c07",
+      "start": 31,
+      "end": 36,
+      "text": "So words is now a list: the, cat, sat, on, the, mat, and so on.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c08",
+      "start": 36,
+      "end": 40,
+      "text": "Now the counting. We make an empty dictionary called counts,",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c09",
+      "start": 40,
+      "end": 45,
+      "text": "loop over the words, and for each word we check: is it already a key?",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c10",
+      "start": 45,
+      "end": 50,
+      "text": "If it is, we add one to its count. If it isn't, we set it to one.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c11",
+      "start": 50,
+      "end": 53,
+      "text": "Let's run that and print counts.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c12",
+      "start": 53,
+      "end": 59,
+      "text": "And there it is. the, three. cat, two. sat, on, mat and slept, one each.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c13",
+      "start": 59,
+      "end": 64,
+      "text": "Notice the keys come out in the order the words first appeared.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c14",
+      "start": 64,
+      "end": 70,
+      "text": "Dictionaries have kept insertion order since Python 3.6, so you can rely on that.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c15",
+      "start": 70,
+      "end": 75,
+      "text": "This if else works, but there's a shorter way that you'll see everywhere.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c16",
+      "start": 75,
+      "end": 80,
+      "text": "The get method. counts dot get, word, comma zero, returns the current count,",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c17",
+      "start": 80,
+      "end": 83,
+      "text": "or zero if the word isn't in the dictionary yet.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c18",
+      "start": 83,
+      "end": 90,
+      "text": "So the whole loop body becomes one line: counts word equals counts dot get word zero, plus one.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c19",
+      "start": 90,
+      "end": 95,
+      "text": "Same result, no if statement, and no key error if the word is new.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c20",
+      "start": 95,
+      "end": 102,
+      "text": "That key error is exactly what you'd get if you wrote counts word plus equals one on a key that doesn't exist yet.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c21",
+      "start": 102,
+      "end": 106,
+      "text": "Let me show you. I'll swap the get version for that and run it.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c22",
+      "start": 106,
+      "end": 111,
+      "text": "And there's the key error: the. The very first word wasn't in the dictionary.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c23",
+      "start": 111,
+      "end": 116,
+      "text": "Now, counting is so common that Python ships a tool just for it.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c24",
+      "start": 116,
+      "end": 120,
+      "text": "From collections import Counter. With a capital C.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c25",
+      "start": 120,
+      "end": 125,
+      "text": "Counter of words gives you the counts in one call. No loop at all.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c26",
+      "start": 125,
+      "end": 131,
+      "text": "And a Counter is a dictionary underneath, so everything you know about dicts still works.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c27",
+      "start": 131,
+      "end": 136,
+      "text": "Its best feature is most common. counts dot most underscore common, two,",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c28",
+      "start": 136,
+      "end": 141,
+      "text": "gives you the two most frequent words with their counts, as a list of tuples.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c29",
+      "start": 141,
+      "end": 144,
+      "text": "Here that's the, three, and cat, two.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c30",
+      "start": 144,
+      "end": 149,
+      "text": "If you leave out the number, you get every word, sorted from most to least common.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c31",
+      "start": 149,
+      "end": 153,
+      "text": "Okay, real text is never this clean. Let's make it messier.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c32",
+      "start": 153,
+      "end": 157,
+      "text": "New text: The cat sat on the mat. The cat slept!",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c33",
+      "start": 157,
+      "end": 162,
+      "text": "Capital letters and punctuation. Run Counter on that and look what happens.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c34",
+      "start": 162,
+      "end": 167,
+      "text": "We get The with a capital T, and the lowercase, as two different words.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c35",
+      "start": 167,
+      "end": 172,
+      "text": "And mat with a full stop is a different key from mat without one.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c36",
+      "start": 172,
+      "end": 176,
+      "text": "So before counting, we normalise. Two steps.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c37",
+      "start": 176,
+      "end": 180,
+      "text": "First, lowercase everything with text dot lower.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c38",
+      "start": 180,
+      "end": 184,
+      "text": "Second, pull out just the words with a regular expression.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c39",
+      "start": 184,
+      "end": 191,
+      "text": "import re, then re dot find all, with the pattern open square bracket a dash z close bracket plus,",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c40",
+      "start": 191,
+      "end": 197,
+      "text": "applied to the lowercase text. That finds runs of letters and drops everything else.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c41",
+      "start": 197,
+      "end": 203,
+      "text": "Now Counter gives us the, three, cat, two, and mat, one, just like the clean version.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c42",
+      "start": 203,
+      "end": 207,
+      "text": "One thing to watch: that pattern only matches the letters a to z.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c43",
+      "start": 207,
+      "end": 214,
+      "text": "So a word like don't gets split into don and t, and an accented word like café loses its last letter.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c44",
+      "start": 214,
+      "end": 219,
+      "text": "For English text with apostrophes you can add the apostrophe inside the brackets.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c45",
+      "start": 219,
+      "end": 224,
+      "text": "We'll deal with proper Unicode text in the strings section's bonus lecture.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c46",
+      "start": 224,
+      "end": 229,
+      "text": "Last thing. Sometimes you want your own sort order rather than most common.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c47",
+      "start": 229,
+      "end": 235,
+      "text": "sorted, counts dot items, key equals lambda pair, pair index one, reverse equals true.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c48",
+      "start": 235,
+      "end": 242,
+      "text": "items gives you key value pairs, and the lambda tells sorted to compare the counts, which are at index one.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c49",
+      "start": 242,
+      "end": 245,
+      "text": "reverse equals true puts the biggest first.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c50",
+      "start": 245,
+      "end": 251,
+      "text": "And if you want ties broken alphabetically, sort by a tuple instead: minus the count, then the word.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c51",
+      "start": 251,
+      "end": 258,
+      "text": "key equals lambda pair, open bracket, minus pair one, comma, pair zero, close bracket. No reverse needed.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c52",
+      "start": 258,
+      "end": 264,
+      "text": "So, to recap. A plain dict with get works anywhere and shows you exactly what's happening.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c53",
+      "start": 264,
+      "end": 268,
+      "text": "Counter does the same in one line and adds most common.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c54",
+      "start": 268,
+      "end": 274,
+      "text": "And whichever you use, clean the text first, or you'll be counting capital letters and full stops.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c55",
+      "start": 274,
+      "end": 280,
+      "text": "In the exercise, you'll count the words in a real book chapter and find the ten most common ones.",
+      "source": "player captions"
+    },
+    {
+      "id": "dict-c56",
+      "start": 280,
+      "end": 285,
+      "text": "See you in the next lecture, where we group values instead of just counting them.",
+      "source": "player captions"
+    }
+  ],
+  "frames": [
+    {
+      "id": "frame-dict-012",
+      "seconds": 12,
+      "kind": "talking head",
+      "shows": "The instructor talking to camera in a living room."
+    },
+    {
+      "id": "frame-dict-042",
+      "seconds": 42,
+      "kind": "code",
+      "shows": "Editor:\ntext = \"the cat sat on the mat the cat slept\"\nwords = text.split()\n\ncounts = {}\nfor word in words:\n    if word in counts:\n        counts[word] += 1\n    else:\n        counts[word] = 1\n\nprint(counts)"
+    },
+    {
+      "id": "frame-dict-058",
+      "seconds": 58,
+      "kind": "terminal",
+      "shows": "Terminal: {'the': 3, 'cat': 2, 'sat': 1, 'on': 1, 'mat': 1, 'slept': 1}"
+    },
+    {
+      "id": "frame-dict-088",
+      "seconds": 88,
+      "kind": "code",
+      "shows": "Editor:\ncounts = {}\nfor word in words:\n    counts[word] = counts.get(word, 0) + 1"
+    },
+    {
+      "id": "frame-dict-108",
+      "seconds": 108,
+      "kind": "terminal",
+      "shows": "Terminal: Traceback (most recent call last): File \"count_words.py\", line 6, in <module> counts[word] += 1 KeyError: 'the'"
+    },
+    {
+      "id": "frame-dict-134",
+      "seconds": 134,
+      "kind": "code",
+      "shows": "Editor:\nfrom collections import Counter\n\ncounts = Counter(words)\nprint(counts.most_common(2))\nTerminal: [('the', 3), ('cat', 2)]"
+    },
+    {
+      "id": "frame-dict-160",
+      "seconds": 160,
+      "kind": "code",
+      "shows": "Editor: text = \"The cat sat on the mat. The cat slept!\" / print(Counter(text.split()))\nTerminal: Counter({'The': 2, 'cat': 2, 'sat': 1, 'on': 1, 'the': 1, 'mat.': 1, 'slept!': 1})"
+    },
+    {
+      "id": "frame-dict-195",
+      "seconds": 195,
+      "kind": "code",
+      "shows": "Editor:\nimport re\nfrom collections import Counter\n\ntext = \"The cat sat on the mat. The cat slept!\"\nwords = re.findall(r\"[a-z]+\", text.lower())\ncounts = Counter(words)\nprint(counts)\nTerminal: Counter({'the': 3, 'cat': 2, 'sat': 1, 'on': 1, 'mat': 1, 'slept': 1})"
+    },
+    {
+      "id": "frame-dict-240",
+      "seconds": 240,
+      "kind": "code",
+      "shows": "Editor:\nby_count = sorted(counts.items(), key=lambda pair: pair[1], reverse=True)"
+    },
+    {
+      "id": "frame-dict-255",
+      "seconds": 255,
+      "kind": "code",
+      "shows": "Editor:\nby_count = sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))"
+    },
+    {
+      "id": "frame-dict-270",
+      "seconds": 270,
+      "kind": "talking head",
+      "shows": "The instructor talking to camera."
+    }
+  ],
+  "answers": [
+    {
+      "sections": [
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Why count words with a dictionary",
+          "body": "Counting how often each word appears in a text is the pattern behind word clouds, log analysis and a lot of data cleaning. A **dictionary** is the natural tool for the job.",
+          "evidenceIds": ["c1", "c2", "c3"]
+        },
+        {
+          "action": "new",
+          "id": "n2",
+          "heading": "Splitting text into words",
+          "body": "Start with a short, clean string (lowercase, no punctuation) so the result can be checked by eye:\n\n```python\ntext = \"the cat sat on the mat the cat slept\"\nwords = text.split()\n```\n\n`str.split()` with no arguments splits on any whitespace, so `words` is a list: `['the', 'cat', 'sat', 'on', 'the', 'mat', ...]`.",
+          "evidenceIds": ["c4", "c5", "c6", "c7", "f2"]
+        },
+        {
+          "action": "new",
+          "id": "n3",
+          "heading": "Counting with a plain dictionary",
+          "body": "Make an empty dict and loop over the words, checking whether each word is already a key:\n\n```python\ncounts = {}\nfor word in words:\n    if word in counts:\n        counts[word] += 1\n    else:\n        counts[word] = 1\n\nprint(counts)\n```",
+          "evidenceIds": ["c8", "c9", "f2"]
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "f2",
+          "caption": "Code: splitting the text and counting with a plain dictionary",
+          "sectionId": "n3"
+        }
+      ],
+      "skipped": [],
+      "summary": "Counting how often each word appears in a text is a core data-cleaning pattern, and a dictionary is the natural tool for it. The lecture splits a short string into words with `str.split()` and counts them into a plain dict, checking whether each word is already a key.",
+      "questions": [
+        "What does `text.split()` with no arguments return, and where does it split the text?"
+      ],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s3",
+          "heading": "Counting with a plain dictionary",
+          "body": "If a word is already a key, add one to its count; otherwise set its count to 1. Running it prints:\n\n```text\n{'the': 3, 'cat': 2, 'sat': 1, 'on': 1, 'mat': 1, 'slept': 1}\n```\n\nThe keys come out in the order each word first appeared: dictionaries keep **insertion order**, so you can rely on it.",
+          "evidenceIds": ["c10", "c11", "c12", "c13", "c14", "f3"]
+        },
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Shorter counting with `dict.get`",
+          "body": "`counts.get(word, 0)` returns the word's current count, or `0` if the word isn't a key yet. That turns the loop body into one line, the idiom you'll see everywhere:\n\n```python\ncounts = {}\nfor word in words:\n    counts[word] = counts.get(word, 0) + 1\n```",
+          "evidenceIds": ["c15", "c16", "c17", "c18", "f4"]
+        }
+      ],
+      "screenshots": [
+        { "id": "f4", "caption": "Code: counting with counts.get(word, 0)", "sectionId": "n1" }
+      ],
+      "skipped": [],
+      "summary": "Counting how often each word appears in a text is a core data-cleaning pattern, and a dictionary is the natural tool for it. The lecture splits a short string into words, counts them into a plain dict with an `if`/`else`, then shortens the loop with the `counts.get(word, 0) + 1` idiom.",
+      "questions": [],
+      "uncertainties": [
+        "Insertion order is described as guaranteed since Python 3.6. The language guarantees it from Python 3.7; in 3.6 it was a CPython implementation detail."
+      ]
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s4",
+          "heading": "Shorter counting with `dict.get`",
+          "body": "Same result, no `if`, and no error for a new word.\n\n**Why not just `counts[word] += 1`?** On a key that doesn't exist yet it raises a `KeyError`, so the very first word fails:\n\n```text\n    counts[word] += 1\nKeyError: 'the'\n```",
+          "evidenceIds": ["c19", "c20", "c21", "c22", "f5"]
+        },
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Counting in one call with `collections.Counter`",
+          "body": "Counting is common enough that the standard library has a tool for it (note the capital C):\n\n```python\nfrom collections import Counter\n\ncounts = Counter(words)\nprint(counts.most_common(2))\n```\n\n- `Counter(words)` counts the whole list in one call, with no loop.\n- A `Counter` is a dictionary underneath, so everything you know about dicts still works.\n- `counts.most_common(2)` prints `[('the', 3), ('cat', 2)]`.",
+          "evidenceIds": ["c23", "c24", "c25", "c26", "f6"]
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "f6",
+          "caption": "Code: Counter and most_common(2), with its output",
+          "sectionId": "n1"
+        }
+      ],
+      "skipped": [],
+      "summary": "Counting how often each word appears in a text is a core data-cleaning pattern, and a dictionary is the natural tool for it. The lecture builds it three ways: a plain dict with an `if`/`else`, the `counts.get(word, 0) + 1` idiom that avoids a `KeyError`, and `collections.Counter`, which counts in one call and adds `most_common`.",
+      "questions": [
+        "What does `counts.get(word, 0)` return for a word that isn't in the dictionary yet, and why does that make the `if` unnecessary?"
+      ],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s5",
+          "heading": "Counting in one call with `collections.Counter`",
+          "body": "- `most_common(n)` returns the `n` most frequent words with their counts, as a list of tuples.\n- `most_common()` with no argument returns every word, from most to least common.",
+          "evidenceIds": ["c27", "c30"]
+        },
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Why real text needs cleaning first",
+          "body": "Real text has capitals and punctuation. Counting it as it is:\n\n```python\ntext = \"The cat sat on the mat. The cat slept!\"\nprint(Counter(text.split()))\n```\n\n```text\nCounter({'The': 2, 'cat': 2, 'sat': 1, 'on': 1, 'the': 1, 'mat.': 1, 'slept!': 1})\n```\n\n- `The` and `the` are counted as different words.\n- `mat.` (with its full stop) is a different key from `mat`.",
+          "evidenceIds": ["c31", "c32", "c33", "c34", "c35", "f7"]
+        },
+        {
+          "action": "new",
+          "id": "n2",
+          "heading": "Normalising text before counting",
+          "body": "Two steps before counting:",
+          "evidenceIds": ["c36"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": ["c29"],
+      "summary": "",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s7",
+          "heading": "Normalising: lowercase, then extract the words",
+          "body": "1. **Lowercase** everything with `text.lower()`.\n2. **Extract only the words** with a regular expression.\n\n`re.findall` with the pattern `[a-z]+` finds runs of letters and drops everything else:\n\n```python\nimport re\nfrom collections import Counter\n\ntext = \"The cat sat on the mat. The cat slept!\"\nwords = re.findall(r\"[a-z]+\", text.lower())\ncounts = Counter(words)\nprint(counts)\n```\n\n```text\nCounter({'the': 3, 'cat': 2, 'sat': 1, 'on': 1, 'mat': 1, 'slept': 1})\n```\n\nThe counts now match the clean example.\n\n**Limits of `[a-z]+`:** it matches only the letters a to z.\n- `don't` is split into `don` and `t`. For English text with apostrophes, add the apostrophe inside the brackets.\n- Accented words lose letters: `café` becomes `caf`.",
+          "evidenceIds": ["c37", "c38", "c39", "c40", "c41", "c42", "c43", "c44", "f8"]
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "f8",
+          "caption": "Code: lowercasing and re.findall before Counter, with its output",
+          "sectionId": "s7"
+        }
+      ],
+      "skipped": ["c45"],
+      "summary": "Counting how often each word appears in a text is a core data-cleaning pattern, and a dictionary is the natural tool for it. The lecture builds it three ways: a plain dict with an `if`/`else`, the `counts.get(word, 0) + 1` idiom that avoids a `KeyError`, and `collections.Counter`, which counts in one call and adds `most_common`. Before counting real text, lowercase it and extract the words with `re.findall(r\"[a-z]+\", ...)` so capitals and punctuation don't split the counts.",
+      "questions": [
+        "What does `re.findall(r\"[a-z]+\", \"Don't stop!\".lower())` return, and why?"
+      ],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Custom sort orders with `sorted`",
+          "body": "For an order other than `most_common`, sort the dictionary's items yourself.\n\n```python\nby_count = sorted(counts.items(), key=lambda pair: pair[1], reverse=True)\n```\n\n- `counts.items()` gives `(word, count)` pairs.\n- `key=lambda pair: pair[1]` makes `sorted` compare the counts, at index 1.\n- `reverse=True` puts the biggest counts first.\n\nTo break ties alphabetically, sort by a tuple: the negated count, then the word. No `reverse` is needed:\n\n```python\nby_count = sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))\n```",
+          "evidenceIds": ["c46", "c47", "c48", "c49", "c50", "c51", "f9", "f10"]
+        },
+        {
+          "action": "new",
+          "id": "n2",
+          "heading": "Choosing an approach",
+          "body": "- **Plain dict with `get`:** works anywhere and shows exactly what's happening.\n- **`Counter`:** the same in one line, plus `most_common`.\n- Either way, **clean the text first**, or capital letters and full stops become separate words.",
+          "evidenceIds": ["c52", "c53", "c54"]
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "f10",
+          "caption": "Code: sorting by count, with ties broken alphabetically",
+          "sectionId": "n1"
+        }
+      ],
+      "skipped": [],
+      "summary": "Counting how often each word appears in a text is a core data-cleaning pattern, and a dictionary is the natural tool for it. The lecture builds it three ways: a plain dict with an `if`/`else`, the `counts.get(word, 0) + 1` idiom that avoids a `KeyError`, and `collections.Counter`, which counts in one call and adds `most_common`. Before counting real text, lowercase it and extract the words with `re.findall(r\"[a-z]+\", ...)` so capitals and punctuation don't split the counts. `sorted` with a `key` function gives custom orders, such as by count with alphabetical tie-breaks.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s9",
+          "heading": "Choosing an approach",
+          "body": "**Exercise:** count the words in a real book chapter and find the ten most common.",
+          "evidenceIds": ["c55"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": ["c56"],
+      "summary": "",
+      "questions": [],
+      "uncertainties": []
+    }
+  ],
+  "rewrite": {
+    "sections": [
+      { "heading": "Why count words with a dictionary", "lines": ["s1.1"] },
+      { "heading": "Splitting text into words", "lines": ["s2.1-2"] },
+      { "heading": "Counting with a plain dictionary", "lines": ["s3.1-3"] },
+      { "heading": "Shorter counting with `dict.get`, and why not `+= 1`", "lines": ["s4.1-3"] },
+      { "heading": "Counting in one call with `collections.Counter`", "lines": ["s5.1-6"] },
+      { "heading": "Why real text needs cleaning first", "lines": ["s6.1-4"] },
+      { "heading": "Normalising: lowercase, then extract the words", "lines": ["s7.1-5"] },
+      { "heading": "Limits of the `[a-z]+` pattern", "lines": ["s7.6-8"] },
+      { "heading": "Custom sort orders with `sorted`", "lines": ["s8.1-6"] },
+      { "heading": "Choosing an approach", "lines": ["s9.1-4"] }
+    ],
+    "repeats": [],
+    "summary": "Counting how often each word appears in a text is a core data-cleaning pattern, and a dictionary is the natural tool for it. The lecture builds it three ways: a plain dict with an `if`/`else`, the `counts.get(word, 0) + 1` idiom that avoids a `KeyError`, and `collections.Counter`, which counts in one call and adds `most_common`. Before counting real text, lowercase it and extract the words with `re.findall(r\"[a-z]+\", ...)` so capitals and punctuation don't split the counts. `sorted` with a `key` function gives custom orders, such as by count with alphabetical tie-breaks.",
+    "questions": []
+  },
+  "interval": {
+    "answers": [
+      {
+        "sections": [
+          {
+            "action": "new",
+            "id": "n1",
+            "heading": "Why count words with a dictionary",
+            "body": "Counting how often each word appears in a text is the pattern behind word clouds, log analysis and a lot of data cleaning. A **dictionary** is the natural tool for the job.",
+            "evidenceIds": ["c1", "c2", "c3"]
+          },
+          {
+            "action": "new",
+            "id": "n2",
+            "heading": "Splitting text into words",
+            "body": "Start with a short, clean string (lowercase, no punctuation) so the result can be checked by eye:\n\n```python\ntext = \"the cat sat on the mat the cat slept\"\nwords = text.split()\n```\n\n`str.split()` with no arguments splits on any whitespace, so `words` is a list: `['the', 'cat', 'sat', 'on', 'the', 'mat', ...]`.",
+            "evidenceIds": ["c4", "c5", "c6", "c7", "f2"]
+          },
+          {
+            "action": "new",
+            "id": "n3",
+            "heading": "Counting with a plain dictionary",
+            "body": "Make an empty dict and loop over the words, checking whether each word is already a key:\n\n```python\ncounts = {}\nfor word in words:\n    if word in counts:\n        counts[word] += 1\n    else:\n        counts[word] = 1\n\nprint(counts)\n```\n\nIf a word is already a key, add one to its count; otherwise set its count to 1. Running it prints:\n\n```text\n{'the': 3, 'cat': 2, 'sat': 1, 'on': 1, 'mat': 1, 'slept': 1}\n```\n\nThe keys come out in the order each word first appeared: dictionaries keep **insertion order**, so you can rely on it.",
+            "evidenceIds": ["c8", "c9", "f2", "c10", "c11", "c12", "c13", "c14", "f3"]
+          },
+          {
+            "action": "new",
+            "id": "n4",
+            "heading": "Shorter counting with `dict.get`",
+            "body": "`counts.get(word, 0)` returns the word's current count, or `0` if the word isn't a key yet. That turns the loop body into one line, the idiom you'll see everywhere:\n\n```python\ncounts = {}\nfor word in words:\n    counts[word] = counts.get(word, 0) + 1\n```\n\nSame result, no `if`, and no error for a new word.\n\n**Why not just `counts[word] += 1`?** On a key that doesn't exist yet it raises a `KeyError`, so the very first word fails:\n\n```text\n    counts[word] += 1\nKeyError: 'the'\n```",
+            "evidenceIds": ["c15", "c16", "c17", "c18", "f4", "c19", "c20", "c21", "c22", "f5"]
+          },
+          {
+            "action": "new",
+            "id": "n5",
+            "heading": "Counting in one call with `collections.Counter`",
+            "body": "Counting is common enough that the standard library has a tool for it (note the capital C):\n\n```python\nfrom collections import Counter\n\ncounts = Counter(words)\nprint(counts.most_common(2))\n```\n\n- `Counter(words)` counts the whole list in one call, with no loop.\n- A `Counter` is a dictionary underneath, so everything you know about dicts still works.\n- `counts.most_common(2)` prints `[('the', 3), ('cat', 2)]`.\n- `most_common(n)` returns the `n` most frequent words with their counts, as a list of tuples.\n- `most_common()` with no argument returns every word, from most to least common.",
+            "evidenceIds": ["c23", "c24", "c25", "c26", "c27", "f6", "c28", "c30"]
+          },
+          {
+            "action": "new",
+            "id": "n6",
+            "heading": "Why real text needs cleaning first",
+            "body": "Real text has capitals and punctuation. Counting it as it is:\n\n```python\ntext = \"The cat sat on the mat. The cat slept!\"\nprint(Counter(text.split()))\n```\n\n```text\nCounter({'The': 2, 'cat': 2, 'sat': 1, 'on': 1, 'the': 1, 'mat.': 1, 'slept!': 1})\n```\n\n- `The` and `the` are counted as different words.\n- `mat.` (with its full stop) is a different key from `mat`.",
+            "evidenceIds": ["c31", "c32", "c33", "c34", "c35", "f7"]
+          },
+          {
+            "action": "new",
+            "id": "n7",
+            "heading": "Normalising: lowercase, then extract the words",
+            "body": "Two steps before counting:\n\n1. **Lowercase** everything with `text.lower()`.\n2. **Extract only the words** with a regular expression.\n\n`re.findall` with the pattern `[a-z]+` finds runs of letters and drops everything else:\n\n```python\nimport re\nfrom collections import Counter\n\ntext = \"The cat sat on the mat. The cat slept!\"\nwords = re.findall(r\"[a-z]+\", text.lower())\ncounts = Counter(words)\nprint(counts)\n```\n\n```text\nCounter({'the': 3, 'cat': 2, 'sat': 1, 'on': 1, 'mat': 1, 'slept': 1})\n```\n\nThe counts now match the clean example.\n\n**Limits of `[a-z]+`:** it matches only the letters a to z.\n- `don't` is split into `don` and `t`. For English text with apostrophes, add the apostrophe inside the brackets.\n- Accented words lose letters: `café` becomes `caf`.",
+            "evidenceIds": ["c36", "c37", "c38", "c39", "c40", "c41", "c42", "c43", "c44", "f8"]
+          },
+          {
+            "action": "new",
+            "id": "n8",
+            "heading": "Custom sort orders with `sorted`",
+            "body": "For an order other than `most_common`, sort the dictionary's items yourself.\n\n```python\nby_count = sorted(counts.items(), key=lambda pair: pair[1], reverse=True)\n```\n\n- `counts.items()` gives `(word, count)` pairs.\n- `key=lambda pair: pair[1]` makes `sorted` compare the counts, at index 1.",
+            "evidenceIds": ["c46", "c47", "c48"]
+          }
+        ],
+        "screenshots": [
+          {
+            "id": "f2",
+            "caption": "Code: splitting the text and counting with a plain dictionary",
+            "sectionId": "n3"
+          },
+          { "id": "f4", "caption": "Code: counting with counts.get(word, 0)", "sectionId": "n4" },
+          {
+            "id": "f6",
+            "caption": "Code: Counter and most_common(2), with its output",
+            "sectionId": "n5"
+          },
+          {
+            "id": "f8",
+            "caption": "Code: lowercasing and re.findall before Counter, with its output",
+            "sectionId": "n7"
+          }
+        ],
+        "skipped": ["c29", "c45"],
+        "summary": "Counting how often each word appears in a text is a core data-cleaning pattern, and a dictionary is the natural tool for it. The lecture builds it three ways: a plain dict with an `if`/`else`, the `counts.get(word, 0) + 1` idiom that avoids a `KeyError`, and `collections.Counter`, which counts in one call and adds `most_common`. Before counting real text, lowercase it and extract the words with `re.findall(r\"[a-z]+\", ...)` so capitals and punctuation don't split the counts. `sorted` with a `key` function gives custom orders, such as by count with alphabetical tie-breaks.",
+        "questions": [
+          "What does `text.split()` with no arguments return, and where does it split the text?",
+          "What does `counts.get(word, 0)` return for a word that isn't in the dictionary yet, and why does that make the `if` unnecessary?",
+          "What does `re.findall(r\"[a-z]+\", \"Don't stop!\".lower())` return, and why?"
+        ],
+        "uncertainties": [
+          "Insertion order is described as guaranteed since Python 3.6. The language guarantees it from Python 3.7; in 3.6 it was a CPython implementation detail."
+        ]
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s8",
+            "heading": "Custom sort orders with `sorted`",
+            "body": "- `reverse=True` puts the biggest counts first.\n\nTo break ties alphabetically, sort by a tuple: the negated count, then the word. No `reverse` is needed:\n\n```python\nby_count = sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))\n```",
+            "evidenceIds": ["c49", "c50", "c51", "f9", "f10"]
+          },
+          {
+            "action": "new",
+            "id": "n2",
+            "heading": "Choosing an approach",
+            "body": "- **Plain dict with `get`:** works anywhere and shows exactly what's happening.\n- **`Counter`:** the same in one line, plus `most_common`.\n- Either way, **clean the text first**, or capital letters and full stops become separate words.\n\n**Exercise:** count the words in a real book chapter and find the ten most common.",
+            "evidenceIds": ["c52", "c53", "c54", "c55"]
+          }
+        ],
+        "screenshots": [
+          {
+            "id": "f10",
+            "caption": "Code: sorting by count, with ties broken alphabetically",
+            "sectionId": "s8"
+          }
+        ],
+        "skipped": ["c56"],
+        "summary": "Counting how often each word appears in a text is a core data-cleaning pattern, and a dictionary is the natural tool for it. The lecture builds it three ways: a plain dict with an `if`/`else`, the `counts.get(word, 0) + 1` idiom that avoids a `KeyError`, and `collections.Counter`, which counts in one call and adds `most_common`. Before counting real text, lowercase it and extract the words with `re.findall(r\"[a-z]+\", ...)` so capitals and punctuation don't split the counts. `sorted` with a `key` function gives custom orders, such as by count with alphabetical tie-breaks.",
+        "questions": [],
+        "uncertainties": []
+      }
+    ]
+  },
+  "cleanup": {
+    "realtime": {
+      "sections": [
+        { "heading": "Why count words with a dictionary", "lines": ["s1.1"] },
+        { "heading": "Splitting text into words", "lines": ["s2.1-2"] },
+        { "heading": "Counting with a plain dictionary", "lines": ["s3.1-3"] },
+        { "heading": "Shorter counting with `dict.get`, and why not `+= 1`", "lines": ["s4.1-3"] },
+        { "heading": "Counting in one call with `collections.Counter`", "lines": ["s5.1-6"] },
+        { "heading": "Why real text needs cleaning first", "lines": ["s6.1-4"] },
+        { "heading": "Normalising: lowercase, then extract the words", "lines": ["s7.1-5"] },
+        { "heading": "Limits of the `[a-z]+` pattern", "lines": ["s7.6-8"] },
+        { "heading": "Custom sort orders with `sorted`", "lines": ["s8.1-6"] },
+        { "heading": "Choosing an approach", "lines": ["s9.1-4"] }
+      ],
+      "repeats": [],
+      "terms": [
+        {
+          "term": "`str.split()`",
+          "definition": "With no arguments, splits a string on any whitespace into a list."
+        },
+        {
+          "term": "Insertion order",
+          "definition": "Dictionaries keep their keys in the order they were first added, so you can rely on it."
+        },
+        {
+          "term": "`dict.get`",
+          "definition": "`counts.get(word, 0)` returns the current count, or `0` for a word that is not a key yet."
+        },
+        {
+          "term": "`KeyError`",
+          "definition": "Raised by `counts[word] += 1` on a key that doesn't exist yet."
+        },
+        {
+          "term": "`collections.Counter`",
+          "definition": "A dictionary that counts a whole list in one call and adds `most_common`."
+        },
+        {
+          "term": "`most_common(n)`",
+          "definition": "Returns the `n` most frequent words with their counts, as a list of tuples."
+        },
+        {
+          "term": "`re.findall`",
+          "definition": "With the pattern `[a-z]+`, returns the runs of letters and drops everything else."
+        },
+        {
+          "term": "`sorted` with a `key`",
+          "definition": "Sorts by what the key function returns, such as each pair’s count; a tuple key breaks ties."
+        }
+      ],
+      "tags": ["python", "dictionaries", "counting", "regular-expressions", "sorting"],
+      "summary": "Counting how often each word appears in a text is a core data-cleaning pattern, and a dictionary is the natural tool for it. The lecture builds it three ways: a plain dict with an `if`/`else`, the `counts.get(word, 0) + 1` idiom that avoids a `KeyError`, and `collections.Counter`, which counts in one call and adds `most_common`. Before counting real text, lowercase it and extract the words with `re.findall(r\"[a-z]+\", ...)` so capitals and punctuation don't split the counts. `sorted` with a `key` function gives custom orders, such as by count with alphabetical tie-breaks.",
+      "questions": [
+        "What does `text.split()` with no arguments return, and where does it split the text?",
+        "What does `counts.get(word, 0)` return for a word that isn't in the dictionary yet, and why does that make the `if` unnecessary?",
+        "What does `re.findall(r\"[a-z]+\", \"Don't stop!\".lower())` return, and why?"
+      ]
+    },
+    "interval": {
+      "sections": [
+        { "heading": "Why count words with a dictionary", "lines": ["s1.1"] },
+        { "heading": "Splitting text into words", "lines": ["s2.1-2"] },
+        { "heading": "Counting with a plain dictionary", "lines": ["s3.1-3"] },
+        { "heading": "Shorter counting with `dict.get`, and why not `+= 1`", "lines": ["s4.1-3"] },
+        { "heading": "Counting in one call with `collections.Counter`", "lines": ["s5.1-6"] },
+        { "heading": "Why real text needs cleaning first", "lines": ["s6.1-4"] },
+        { "heading": "Normalising: lowercase, then extract the words", "lines": ["s7.1-5"] },
+        { "heading": "Limits of the `[a-z]+` pattern", "lines": ["s7.6-8"] },
+        { "heading": "Custom sort orders with `sorted`", "lines": ["s8.1-6"] },
+        { "heading": "Choosing an approach", "lines": ["s9.1-4"] }
+      ],
+      "repeats": [],
+      "terms": [
+        {
+          "term": "`str.split()`",
+          "definition": "With no arguments, splits a string on any whitespace into a list."
+        },
+        {
+          "term": "Insertion order",
+          "definition": "Dictionaries keep their keys in the order they were first added, so you can rely on it."
+        },
+        {
+          "term": "`dict.get`",
+          "definition": "`counts.get(word, 0)` returns the current count, or `0` for a word that is not a key yet."
+        },
+        {
+          "term": "`KeyError`",
+          "definition": "Raised by `counts[word] += 1` on a key that doesn't exist yet."
+        },
+        {
+          "term": "`collections.Counter`",
+          "definition": "A dictionary that counts a whole list in one call and adds `most_common`."
+        },
+        {
+          "term": "`most_common(n)`",
+          "definition": "Returns the `n` most frequent words with their counts, as a list of tuples."
+        },
+        {
+          "term": "`re.findall`",
+          "definition": "With the pattern `[a-z]+`, returns the runs of letters and drops everything else."
+        },
+        {
+          "term": "`sorted` with a `key`",
+          "definition": "Sorts by what the key function returns, such as each pair’s count; a tuple key breaks ties."
+        }
+      ],
+      "tags": ["python", "dictionaries", "counting", "regular-expressions", "sorting"],
+      "summary": "Counting how often each word appears in a text is a core data-cleaning pattern, and a dictionary is the natural tool for it. The lecture builds it three ways: a plain dict with an `if`/`else`, the `counts.get(word, 0) + 1` idiom that avoids a `KeyError`, and `collections.Counter`, which counts in one call and adds `most_common`. Before counting real text, lowercase it and extract the words with `re.findall(r\"[a-z]+\", ...)` so capitals and punctuation don't split the counts. `sorted` with a `key` function gives custom orders, such as by count with alphabetical tie-breaks.",
+      "questions": [
+        "What does `text.split()` with no arguments return, and where does it split the text?",
+        "What does `counts.get(word, 0)` return for a word that isn't in the dictionary yet, and why does that make the `if` unnecessary?",
+        "What does `re.findall(r\"[a-z]+\", \"Don't stop!\".lower())` return, and why?"
+      ]
+    }
+  }
+}

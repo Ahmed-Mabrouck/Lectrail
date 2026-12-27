@@ -1,0 +1,40 @@
+name: Something doesn't work
+description: A lecture that isn't captured, notes that stop, a save that fails, a wrong label
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        [
+          YouTube,
+          Udemy,
+          Coursera,
+          LinkedIn Learning,
+          Another site,
+          A PDF or local file,
+          Not on a lecture
+        ]
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: In Lectrail, open Activity and choose Copy diagnostics, then paste here. It holds no notes, captions, course names or keys. Never paste an API key.
+      render: json
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before you send
+      options:
+        - label: There is no API key, sign-in or paid course material in this report.
+          required: true

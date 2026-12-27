@@ -1,0 +1,68 @@
+/* Lectrail color tokens: direction C, Keyframe (docs/BRAND.md, "Palette").
+   The one place hex colors live in CSS. The same names in both themes: dark values swap in under
+   prefers-color-scheme, never new names. Every stylesheet and the HTML export read these tokens.
+   The export inlines the first :root block (the light theme) from this file, so keep the light
+   block first and the dark block after it. */
+:root {
+  color-scheme: light dark;
+  --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --surface2: #e9ebef;
+  --ink: #16181d;
+  --muted: #555c68;
+  --line: #d8dce2;
+  --primary: #16181d;
+  --onPrimary: #ffd43b;
+  --link: #16181d;
+  --accent: #ffd43b;
+  --tsText: #16181d;
+  --tsBg: #ffe372;
+  --focus: #16181d;
+  --rec: #d0312d;
+  --meter: #16181d;
+  --meterTrack: #e1e4e9;
+  --warnBg: #fff4c2;
+  --warnInk: #4d3b00;
+  --warnRule: #a88000;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1114;
+    --surface: #16191e;
+    --surface2: #1e2228;
+    --ink: #e8eaed;
+    --muted: #9aa1ac;
+    --line: #2a2f37;
+    --primary: #ffd43b;
+    --onPrimary: #16181d;
+    --link: #ffd43b;
+    --accent: #ffd43b;
+    --tsText: #ffe07a;
+    --tsBg: #332d10;
+    --focus: #ffd43b;
+    --rec: #ff6b6b;
+    --meter: #ffd43b;
+    --meterTrack: #2a2f37;
+    --warnBg: #2b260f;
+    --warnInk: #ffe07a;
+    --warnRule: #ffd43b;
+  }
+}
+/* Type in Arabic (docs/BRAND.md, "Arabic"): the system's own Arabic face, no letter-spacing since
+   it breaks joined letters, no text under 12px and a line height of at least 1.6. A rule with a
+   smaller size or a tighter line writes it as max(var(--typeMin), 11px), which changes nothing in
+   English. */
+:root {
+  --typeMin: 0px;
+  --leadingMin: 0;
+}
+:root:lang(ar) {
+  --sans: system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic', 'Geeza Pro', Tahoma, sans-serif;
+  --typeMin: 12px;
+  --leadingMin: 1.6;
+}
+:root:lang(ar) * {
+  letter-spacing: normal;
+}

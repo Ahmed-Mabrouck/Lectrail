@@ -1,0 +1,113 @@
+/**
+ * @file Copies the three libraries Lectrail ships into `extension/vendor/` (`npm run vendor`), from
+ * `node_modules`, with their licenses: PDF.js, KaTeX and the Anthropic SDK. A Manifest V3 extension
+ * may load no remote code, and there is no bundler, so the copies are plain ES modules.
+ */
+import { mkdirSync, copyFileSync, cpSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { dirname, relative, resolve } from 'node:path';
+import { moduleSpecifiers, isRelative } from './esm-imports.mjs';
+const root = new URL('../', import.meta.url).pathname;
+for (const folder of ['pdfjs', 'katex'])
+  mkdirSync(root + 'extension/vendor/' + folder, { recursive: true });
+for (const file of ['pdf.mjs', 'pdf.worker.mjs'])
+  copyFileSync(
+    root + 'node_modules/pdfjs-dist/build/' + file,
+    root + 'extension/vendor/pdfjs/' + file
+  );
+copyFileSync(root + 'node_modules/pdfjs-dist/LICENSE', root + 'extension/vendor/pdfjs/LICENSE');
+// Only text is read from a PDF (imports.js), so of its data only the character maps are needed: not
+// its fonts, its image decoders or its script interpreter.
+for (const folder of ['cmaps'])
+  cpSync(root + 'node_modules/pdfjs-dist/' + folder, root + 'extension/vendor/pdfjs/' + folder, {
+    recursive: true
+  });
+for (const file of ['katex.mjs', 'katex.min.css'])
+  copyFileSync(root + 'node_modules/katex/dist/' + file, root + 'extension/vendor/katex/' + file);
+cpSync(root + 'node_modules/katex/dist/fonts', root + 'extension/vendor/katex/fonts', {
+  recursive: true
+});
+copyFileSync(root + 'node_modules/katex/LICENSE', root + 'extension/vendor/katex/LICENSE');
+
+// Anthropic SDK: copy only the ESM files reachable from its entry point, with no bundler.
+// The package's `browser` field swaps its Node-only modules for browser stubs; that swap is
+// applied here by copying the stub's content under the original name. The two bare imports
+// the SDK makes are rewritten to relative paths: @opentelemetry/api (pure ESM, vendored with
+// its license) and standardwebhooks (CommonJS, used only for server-side webhook signature
+// checks, so it is replaced by a stub that throws if called).
+const sdkRoot = root + 'node_modules/@anthropic-ai/sdk/';
+const sdkOut = root + 'extension/vendor/anthropic-sdk/';
+const sdkPackage = JSON.parse(readFileSync(sdkRoot + 'package.json', 'utf8'));
+const browserSwap = new Map(
+  Object.entries(sdkPackage.browser || {})
+    .filter(([from]) => from.endsWith('.mjs'))
+    .map(([from, to]) => [resolve(sdkRoot, from), resolve(sdkRoot, to)])
+);
+const otelRoot = root + 'node_modules/@opentelemetry/api/';
+const otelOut = sdkOut + '_deps/opentelemetry-api/';
+const webhooksStub = sdkOut + '_deps/standardwebhooks.mjs';
+const bareTargets = {
+  '@opentelemetry/api': otelOut + 'dist/index.mjs',
+  standardwebhooks: webhooksStub
+};
+/**
+ * Copies an ES module and every module it reaches, keeping their folders.
+ *
+ * @param {string} sourceRoot The package's folder.
+ * @param {string} outRoot Where the copies go.
+ * @param {string} entry The first module, inside the package.
+ * @param {Map<string, string>} [swap] Files whose content comes from another file.
+ * @param {Record<string, string>} [bare] The file each bare import becomes.
+ * @returns {number} How many modules were copied.
+ * @throws {Error} At a bare import that isn't in `bare`, or an `import()` with a computed path.
+ */
+function copyGraph(sourceRoot, outRoot, entry, swap = new Map(), bare = {}) {
+  const seen = new Set();
+  const queue = [resolve(sourceRoot, entry)];
+  while (queue.length) {
+    const file = queue.pop();
+    if (seen.has(file)) continue;
+    seen.add(file);
+    let source = readFileSync(swap.get(file) || file, 'utf8');
+    const edits = [];
+    for (const { specifier, start, end } of moduleSpecifiers(source)) {
+      if (specifier === null) throw Error('Non-literal import() in ' + file);
+      if (isRelative(specifier)) queue.push(resolve(dirname(file), specifier));
+      else if (bare[specifier]) {
+        const target = resolve(outRoot, relative(sourceRoot, file));
+        let path = relative(dirname(target), bare[specifier]).split('\\').join('/');
+        if (!path.startsWith('.')) path = './' + path;
+        edits.push({ start, end, text: JSON.stringify(path) });
+      } else throw Error(`Unvendored import ${specifier} in ${file}`);
+    }
+    for (const edit of edits.sort((a, b) => b.start - a.start))
+      source = source.slice(0, edit.start) + edit.text + source.slice(edit.end);
+    source = source.replace(/\n\/\/# sourceMappingURL=\S+\s*$/, '\n');
+    const target = resolve(outRoot, relative(sourceRoot, file));
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, source);
+  }
+  return seen.size;
+}
+rmSync(sdkOut, { recursive: true, force: true });
+const sdkFiles = copyGraph(sdkRoot, sdkOut, 'index.mjs', browserSwap, bareTargets);
+const otelFiles = copyGraph(otelRoot, otelOut, 'dist/index.mjs');
+writeFileSync(
+  webhooksStub,
+  `// Generated by scripts/vendor.mjs in place of the CommonJS standardwebhooks package.
+// Webhook signature verification runs on servers; Lectrail never calls it.
+export class Webhook {
+  constructor() {
+    throw new Error('Webhook verification is not available in this build.');
+  }
+}
+`
+);
+for (const file of ['LICENSE', 'LICENSE-MIT']) copyFileSync(sdkRoot + file, sdkOut + file);
+copyFileSync(otelRoot + 'LICENSE', otelOut + 'LICENSE');
+writeFileSync(
+  sdkOut + 'VERSION',
+  `@anthropic-ai/sdk ${sdkPackage.version}\n@opentelemetry/api ${JSON.parse(readFileSync(otelRoot + 'package.json', 'utf8')).version}\n`
+);
+console.log(
+  `Bundled PDF.js, KaTeX and the Anthropic SDK ${sdkPackage.version} (${sdkFiles} + ${otelFiles} ES modules) with their licenses.`
+);

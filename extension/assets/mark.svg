@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Lectrail">
+  <!-- Seam, master art. 32-unit grid; see docs/BRAND.md (Mark).
+       Frame 1 unit, seam at x 18, every line 2 units, play 6,5 to 23,15 to 6,25. -->
+  <defs>
+    <linearGradient id="video" x1="0" y1="1" x2="0" y2="31" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#343B47"/>
+      <stop offset="1" stop-color="#14171C"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="1" x2="0" y2="31" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBFAF6"/>
+      <stop offset="1" stop-color="#F3F1EA"/>
+    </linearGradient>
+    <linearGradient id="play" x1="0" y1="5" x2="0" y2="25" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D9DEE5"/>
+    </linearGradient>
+    <linearGradient id="highlight" x1="0" y1="12" x2="0" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFEB8A"/>
+      <stop offset=".5" stop-color="#FFD43B"/>
+      <stop offset="1" stop-color="#F2B200"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="11" cy="15" r="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <path id="tri" d="M6,6.6Q6,5 7.38,5.81L22.31,14.59Q23,15 22.31,15.41L7.38,24.19Q6,25 6,23.4Z"/>
+    <clipPath id="videoPane"><path d="M7,1H18V31H7A6,6 0 0 1 1,25V7A6,6 0 0 1 7,1Z"/></clipPath>
+    <clipPath id="paperPane"><path d="M18,1H25A6,6 0 0 1 31,7V25A6,6 0 0 1 25,31H18Z"/></clipPath>
+  </defs>
+  <!-- Frame: mid slate, 3:1 against light and dark toolbars and headers. -->
+  <rect width="32" height="32" rx="7" fill="#828C9B"/>
+  <!-- Video pane, left. -->
+  <path d="M7,1H18V31H7A6,6 0 0 1 1,25V7A6,6 0 0 1 7,1Z" fill="url(#video)"/>
+  <rect x="1" y="1" width="17" height="30" fill="url(#glow)" clip-path="url(#videoPane)"/>
+  <!-- Notes pane, right: earlier notes, then the highlighted line. -->
+  <path d="M18,1H25A6,6 0 0 1 31,7V25A6,6 0 0 1 25,31H18Z" fill="url(#paper)"/>
+  <g fill="#A6ADB8">
+    <rect x="20" y="4" width="8" height="2" rx="1"/>
+    <rect x="20" y="8" width="5" height="2" rx="1"/>
+    <rect x="20" y="20" width="9" height="2" rx="1"/>
+    <rect x="20" y="24" width="6" height="2" rx="1"/>
+  </g>
+  <path d="M18,12H27.5A1.5,1.5 0 0 1 29,13.5V16.5A1.5,1.5 0 0 1 27.5,18H18Z" fill="url(#highlight)"/>
+  <!-- The play: white over the video, ink once it crosses the seam, running on as the line. -->
+  <use href="#tri" fill="url(#play)" clip-path="url(#videoPane)"/>
+  <g fill="#1B1F26" clip-path="url(#paperPane)">
+    <use href="#tri"/>
+    <path d="M18,14H26A1,1 0 0 1 26,16H18Z"/>
+  </g>
+</svg>

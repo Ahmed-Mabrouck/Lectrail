@@ -1,0 +1,8 @@
+node_modules
+dist
+artifacts
+extension/vendor/
+docs/
+*.md
+*.html
+package-lock.json

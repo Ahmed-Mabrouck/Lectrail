@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sample lecture · Lectrail</title>
+  <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="styles/tokens.css"><link rel="stylesheet" href="styles/style.css"><link rel="stylesheet" href="styles/sample.css">
+</head>
+<body class="sample-page">
+  <header class="app-header"><a class="wordmark" href="workbench.html"><img src="assets/mark.svg" width="32" height="32" alt="">Lectrail</a><span class="badge">Sample</span></header>
+  <main id="sampleMain">
+    <div class="sample-title"><h1 id="sampleTitle" translate="no"></h1><p id="sampleMeta" class="help"></p></div>
+    <p class="notice">This is a sample. Its lecture, captions and drawings were made for Lectrail and come with it. Opening it records nothing, sends nothing and costs nothing, and it is never part of your courses, your vault, your uploads or your usage.</p>
+    <div class="sample-columns">
+      <div>
+        <section aria-labelledby="samplePlayerTitle">
+          <h2 id="samplePlayerTitle">The lecture</h2>
+          <div id="sampleScreen" class="sample-screen"><img id="sampleSlide" alt="" hidden><p id="sampleCard" class="sample-card" lang="en" dir="ltr"></p></div>
+          <p id="sampleCaption" class="sample-caption" lang="en" dir="ltr"></p>
+          <div class="sample-controls"><button type="button" id="sampleReplay" class="primary" title="Plays the three-minute recording in 30 seconds and shows captions, screenshots and notes arriving. Nothing is captured or sent.">Replay the recording</button><button type="button" id="sampleFinish" disabled title="Stops the replay and shows everything the recording holds.">Show the finished note</button><span id="sampleTime" class="sample-time"></span></div>
+          <p id="sampleStatus" class="help" role="status"></p>
+        </section>
+        <section aria-labelledby="sampleEvidenceTitle">
+          <h2 id="sampleEvidenceTitle">What Lectrail collected</h2>
+          <p class="help">With Note mode Off, this is all Lectrail does: it collects the captions and keeps a screenshot when the screen changes. No key is needed.</p>
+          <p id="sampleCounts" class="help"></p>
+          <div id="sampleFrames" class="frames"></div>
+          <details><summary>Captions with their times</summary><ol id="sampleCues" class="sample-cues" lang="en" dir="ltr"></ol></details>
+        </section>
+      </div>
+      <section aria-labelledby="sampleNoteTitle">
+        <div class="section-heading"><h2 id="sampleNoteTitle">The note</h2><div class="actions"><button type="button" id="sampleMarkdown" aria-pressed="false" aria-controls="sampleNote" title="Shows the note as the Markdown file Lectrail saves to an Obsidian vault.">Markdown file</button></div></div>
+        <p class="help">With an AI service set up, Lectrail writes notes like this from the captions and screenshots. This one was written in advance. Choose a time to see that moment of the lecture.</p>
+        <div id="sampleNote" class="preview" tabindex="-1" lang="en" dir="ltr"></div>
+      </section>
+    </div>
+    <section class="sample-end" aria-labelledby="sampleEndTitle">
+      <h2 id="sampleEndTitle">Done looking?</h2>
+      <p class="help">Remove the sample to take its card out of your library. You can always open it again from the bottom of Lectrail.</p>
+      <div class="actions"><button type="button" id="sampleRemove">Remove the sample</button><a class="button-link" href="workbench.html">Open Lectrail</a></div>
+      <p id="sampleRemoved" class="help" role="status"></p>
+    </section>
+  </main>
+  <script type="module" src="ui/sample.js"></script>
+</body>
+</html>

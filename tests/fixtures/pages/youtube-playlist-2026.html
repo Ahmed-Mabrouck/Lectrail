@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- A YouTube playlist page as the site made it on 2026-12-25: its elements, ids and classes, with
+     an invented playlist and words. The playlist has a hidden video, so YouTube's address counts
+     one more than the panel does: it says 4, and the panel 3 / 3. The transcript panel is open. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Beans, five ways - YouTube</title>
+  </head>
+  <body>
+    <div id="movie_player" class="html5-video-player">
+      <video muted playsinline width="854" height="480"></video>
+      <div class="ytp-caption-window-container" id="ytp-caption-window-container"></div>
+    </div>
+    <h1 class="ytd-watch-metadata"><yt-formatted-string>Beans, five ways</yt-formatted-string></h1>
+    <ytd-playlist-panel-renderer id="playlist">
+      <div id="container">
+        <div class="header">
+          <div id="header-contents">
+            <div id="header-description">
+              <h3>
+                <yt-attributed-string>
+                  <span class="ytAttributedStringHost"><a class="ytAttributedStringLink" href="/playlist?list=PL9">Cooking on a small budget</a></span>
+                </yt-attributed-string>
+              </h3>
+              <div id="publisher-container">
+                <yt-formatted-string class="byline-title"><a href="/playlist?list=PL9">Cooking on a small budget</a></yt-formatted-string>
+                <a href="/@sample">A sample kitchen</a> <span>3 / 3</span>
+              </div>
+              <h3 id="next-video-title">Next: Rice that never sticks</h3>
+            </div>
+          </div>
+        </div>
+        <div id="items" class="playlist-items">
+          <ytd-playlist-panel-video-renderer id="playlist-items">
+            <a id="wc-endpoint" href="/watch?v=a1&amp;list=PL9&amp;index=1&amp;pp=iAQB">
+              <div id="index-container"><span id="index">1</span></div>
+              <div id="thumbnail-container">
+                <span id="thumbnail"><span>12:40</span><span>12:40</span><span>Now playing</span></span>
+              </div>
+              <div id="meta">
+                <h4><span id="video-title">
+                  Soup from almost nothing
+                </span></h4>
+              </div>
+            </a>
+          </ytd-playlist-panel-video-renderer>
+          <ytd-playlist-panel-video-renderer id="playlist-items">
+            <a id="wc-endpoint" href="/watch?v=a2&amp;list=PL9&amp;index=2&amp;pp=iAQB">
+              <div id="index-container"><span id="index">2</span></div>
+              <div id="thumbnail-container">
+                <span id="thumbnail"><span>9:05</span><span>9:05</span><span>Now playing</span></span>
+              </div>
+              <div id="meta">
+                <h4><span id="video-title">
+                  Bread without a mixer
+                </span></h4>
+              </div>
+            </a>
+          </ytd-playlist-panel-video-renderer>
+          <ytd-playlist-panel-video-renderer id="playlist-items" selected>
+            <a id="wc-endpoint" href="/watch?v=abc&amp;list=PL9&amp;index=3&amp;pp=iAQB">
+              <div id="index-container"><span id="index">▶</span></div>
+              <div id="thumbnail-container">
+                <span id="thumbnail"><span>15:20</span><span>15:20</span><span>Now playing</span></span>
+              </div>
+              <div id="meta">
+                <h4><span id="video-title">
+                  Beans, five ways
+                </span></h4>
+              </div>
+            </a>
+          </ytd-playlist-panel-video-renderer>
+        </div>
+      </div>
+    </ytd-playlist-panel-renderer>
+    <div id="segments-container">
+      <transcript-segment-view-model class="ytwTranscriptSegmentViewModelHost">
+        <div aria-hidden="true" class="ytwTranscriptSegmentViewModelTimestamp">0:04</div>
+        <div class="ytwTranscriptSegmentViewModelTimestampA11yLabel">4 seconds</div>
+        <span class="ytAttributedStringHost ytAttributedStringLinkInheritColor" role="text">Soak the beans the night before.</span>
+      </transcript-segment-view-model>
+      <transcript-segment-view-model class="ytwTranscriptSegmentViewModelHost ytwTranscriptSegmentViewModelHostActive">
+        <div aria-hidden="true" class="ytwTranscriptSegmentViewModelTimestamp ytwTranscriptSegmentViewModelTimestampActive">1:09</div>
+        <div class="ytwTranscriptSegmentViewModelTimestampA11yLabel">1 minute, 9 seconds</div>
+        <span class="ytAttributedStringHost ytAttributedStringLinkInheritColor" role="text">Then salt the water, not the beans.</span>
+      </transcript-segment-view-model>
+    </div>
+  </body>
+</html>

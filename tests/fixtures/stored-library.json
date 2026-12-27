@@ -1,0 +1,1701 @@
+{
+  "version": "0.7.0",
+  "records": [
+    [
+      "settings",
+      {
+        "schemaVersion": 6,
+        "root": "Learning",
+        "language": "Arabic",
+        "detail": "concise",
+        "screenshots": "manual",
+        "screenshotGap": 12,
+        "screenshotCap": 3,
+        "autoSave": false,
+        "dailyRequestLimit": 400,
+        "platforms": ["udemy", "coursera"],
+        "screenshotPolicy": "Keep diagrams only.",
+        "extraInstructions": "Explain every formula.",
+        "exportFormat": "html",
+        "noteMode": "hybrid",
+        "noteInterval": 9,
+        "realtimeSeconds": 60,
+        "audio": true,
+        "autoAdvance": false,
+        "folderPattern": "{platform}/{course}",
+        "sectionPattern": "",
+        "notePattern": "{lectureInSection} - {lesson}",
+        "exportWords": 60000,
+        "provider": "openai",
+        "models": {
+          "claude": {
+            "draft": "claude-haiku-5-5",
+            "interval": "claude-haiku-5-5",
+            "cleanup": "claude-haiku-5-5",
+            "escalation": "claude-sonnet-5-5",
+            "tutor": "claude-haiku-5-5",
+            "search": "claude-haiku-5-5"
+          },
+          "openai": {
+            "draft": "gpt-6-sol",
+            "interval": "gpt-6-luna",
+            "cleanup": "gpt-6-sol",
+            "escalation": "gpt-6-sol",
+            "tutor": "gpt-6-luna",
+            "search": "text-embedding-3-small",
+            "transcription": "gpt-4o-mini-transcribe"
+          }
+        },
+        "budgets": {
+          "claude": { "credit": 25, "capPercent": 80, "resetDay": 5 },
+          "openai": { "credit": 40, "capPercent": 90, "resetDay": 14 }
+        },
+        "prices": {
+          "claude-haiku-5-5": {
+            "input": 0.1,
+            "output": 0.5,
+            "cacheRead": 0.01,
+            "cacheWrite": 0.125,
+            "longInputThreshold": 100000,
+            "longInput": 0.5,
+            "longOutput": 2.5
+          },
+          "claude-sonnet-5-5": { "input": 2, "output": 10, "cacheRead": 0.1, "cacheWrite": 2.5 },
+          "gpt-6-luna": { "input": 0.1, "output": 0.5, "cacheRead": 0.01, "cacheWrite": 0 },
+          "gpt-6-sol": { "input": 2, "output": 10, "cacheRead": 0.2, "cacheWrite": 0 },
+          "text-embedding-3-small": { "input": 0.02 },
+          "gpt-4o-mini-transcribe": { "perMinute": 0.003 },
+          "my-own-model": { "input": 2, "output": 8 }
+        },
+        "saveTranscripts": false,
+        "evidenceLines": true,
+        "cleanupPass": true,
+        "notebookUpload": true,
+        "googleClientId": "123456789012-abcdefghijklmnop.apps.googleusercontent.com",
+        "uploadUpdates": "auto"
+      }
+    ],
+    [
+      "session:lesson-1",
+      {
+        "id": "lesson-1",
+        "platform": "udemy",
+        "courseId": "signals-101",
+        "course": "Signals from scratch",
+        "url": "https://www.udemy.com/course/signals-101/learn/lecture/101",
+        "lessonId": "101",
+        "lesson": "Sampling a wave",
+        "module": "1. Waves",
+        "order": 1,
+        "sectionNumber": 1,
+        "lectureInSection": 1,
+        "duration": 300,
+        "lastSeconds": 290,
+        "playClock": 300,
+        "noteMode": "realtime",
+        "subject": "Engineering",
+        "learningPath": "Audio",
+        "tags": ["signals", "audio"],
+        "concepts": ["Sampling"],
+        "cues": [
+          {
+            "id": "lesson-1-c0",
+            "h": "c1",
+            "start": 0,
+            "end": 50,
+            "text": "Point 1 of lecture 1: samples are taken at even steps.",
+            "source": "caption track"
+          },
+          {
+            "id": "lesson-1-c1",
+            "h": "c2",
+            "start": 60,
+            "end": 110,
+            "text": "Point 2 of lecture 1: samples are taken at even steps.",
+            "source": "caption track"
+          },
+          {
+            "id": "lesson-1-c2",
+            "h": "c3",
+            "start": 120,
+            "end": 170,
+            "text": "Point 3 of lecture 1: samples are taken at even steps.",
+            "source": "caption track"
+          },
+          {
+            "id": "lesson-1-c3",
+            "h": "c4",
+            "start": 180,
+            "end": 230,
+            "text": "Point 4 of lecture 1: samples are taken at even steps.",
+            "source": "caption track"
+          }
+        ],
+        "frames": [
+          {
+            "id": "lesson-1-f1",
+            "h": "f1",
+            "seconds": 62,
+            "reason": "scene change",
+            "assetKey": "lesson-1:lesson-1-f1"
+          },
+          {
+            "id": "lesson-1-f2",
+            "h": "f2",
+            "seconds": 121,
+            "reason": "manual",
+            "assetKey": "lesson-1:lesson-1-f2"
+          }
+        ],
+        "events": ["Seek from 0:10 to 0:40"],
+        "left": true,
+        "processedCueIds": ["lesson-1-c0", "lesson-1-c1", "lesson-1-c2", "lesson-1-c3"],
+        "processedFrameIds": ["lesson-1-f1", "lesson-1-f2"],
+        "cleanedAt": 1797789600000,
+        "cleanupFor": "4/2",
+        "result": {
+          "sessionId": "lesson-1",
+          "summary": "Sampling keeps a wave as numbers taken at even steps.",
+          "sections": [
+            {
+              "id": "lesson-1-s1",
+              "heading": "Even steps",
+              "body": "- Samples are taken at even steps.\n- The step is the period.\n\n```python\nrate = 1 / period\n```",
+              "seconds": 0,
+              "evidenceIds": ["lesson-1-c0", "lesson-1-c1"]
+            },
+            {
+              "id": "lesson-1-s2",
+              "heading": "Half the rate",
+              "body": "- $f < f_s / 2$ keeps the wave.",
+              "seconds": 120,
+              "evidenceIds": ["lesson-1-c2", "lesson-1-f2"]
+            }
+          ],
+          "screenshots": [
+            {
+              "id": "lesson-1-f1",
+              "caption": "A wave with its samples",
+              "sectionId": "lesson-1-s1"
+            }
+          ],
+          "terms": [{ "term": "Period", "definition": "The time between two samples." }],
+          "questions": ["What is lost above half the rate?"],
+          "uncertainties": ["The exact rate on the slide."]
+        },
+        "sectionHandles": { "lesson-1-s1": "s1", "lesson-1-s2": "s2" },
+        "updated": "2026-12-20T18:03:00.000Z",
+        "resultRevision": 2,
+        "noteUpdated": "2026-12-20T18:02:00.000Z",
+        "noteFingerprint": "[{\"sessionId\":\"lesson-1\",\"summary\":\"Sampling keeps a wave as numbers taken at even steps.\",\"sections\":[{\"id\":\"lesson-1-s1\",\"heading\":\"Even steps\",\"body\":\"- Samples are taken at even steps.\\n- The step is the period.\\n\\n```python\\nrate = 1 / period\\n```\",\"seconds\":0,\"evidenceIds\":[\"lesson-1-c0\",\"lesson-1-c1\"]},{\"id\":\"lesson-1-s2\",\"heading\":\"Half the rate\",\"body\":\"- $f < f_s / 2$ keeps the wave.\",\"seconds\":120,\"evidenceIds\":[\"lesson-1-c2\",\"lesson-1-f2\"]}],\"screenshots\":[{\"id\":\"lesson-1-f1\",\"caption\":\"A wave with its samples\",\"sectionId\":\"lesson-1-s1\"}],\"terms\":[{\"term\":\"Period\",\"definition\":\"The time between two samples.\"}],\"questions\":[\"What is lost above half the rate?\"],\"uncertainties\":[\"The exact rate on the slide.\"]},\"My own line, with a [[Link]] and **bold**.\",\"Signals from scratch\",\"Sampling a wave\"]",
+        "noteRevision": 3,
+        "personalNotes": "My own line, with a [[Link]] and **bold**.",
+        "watched": true,
+        "reviewed": true,
+        "userEditedSectionIds": ["lesson-1-s2"],
+        "userEditedSummary": true,
+        "savedMarkdown": "---\ncourse: \"Signals from scratch\"\ncategory: \"Engineering\"\nplatform: \"udemy\"\nsection: \"01 1. Waves\"\nlecture: \"01 Sampling a wave\"\nurl: \"https://www.udemy.com/course/signals-101/learn/lecture/101\"\nduration: \"5:00\"\ntags: [\"course/signals-from-scratch\",\"signals\",\"audio\"]\nstatus: \"final\"\nlesson: \"Sampling a wave\"\nsource: \"https://www.udemy.com/course/signals-101/learn/lecture/101\"\nsession_id: \"lesson-1\"\nsubject: \"Engineering\"\nlearning_path: \"Audio\"\nconcepts: [\"Sampling\"]\nwatched: true\nreviewed: true\nrevision: 3\ncoverage: 75\nseek_needs_lectrail: true\nupdated: \"2026-12-20T18:02:00.000Z\"\n---\n\n# Sampling a wave\n\n## Summary\n\nSampling keeps a wave as numbers taken at even steps.\n\n## Key ideas\n\n### Even steps [\\[0:00\\]](https://www.udemy.com/course/signals-101/learn/lecture/101#lt=0)\n\n- Samples are taken at even steps.\n\n![[lesson-1-f1.jpg|A wave with its samples]]\n\n[\\[1:02\\]](https://www.udemy.com/course/signals-101/learn/lecture/101#lt=62) *A wave with its samples*\n\n- The step is the period.\n\n```python\nrate = 1 / period\n```\n\nEvidence: lesson-1-c0, lesson-1-c1\n\n### Half the rate [\\[2:00\\]](https://www.udemy.com/course/signals-101/learn/lecture/101#lt=120)\n\n- $f < f_s / 2$ keeps the wave.\n\n_Edited by the learner; source references retained._\n\nEvidence: lesson-1-c2, lesson-1-f2\n\n## Key terms\n\n- **Period:** The time between two samples.\n\n## My notes\n\n<!-- lectrail:personal:start -->\nMy own line, with a [[Link]] and **bold**.\n<!-- lectrail:personal:end -->\n",
+        "savedNoteName": "01 - Sampling a wave.md",
+        "savedRoot": "Learning/udemy/Signals from scratch",
+        "savedPath": "Learning/udemy/Signals from scratch/01 - Sampling a wave.md",
+        "savedPlace": "Learning/udemy/Signals from scratch/01 - Sampling a wave",
+        "savedVaultId": "vault-one"
+      }
+    ],
+    [
+      "search:lesson-1",
+      [
+        {
+          "sessionId": "lesson-1",
+          "lesson": "Sampling a wave",
+          "course": "Signals from scratch",
+          "subject": "Engineering",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.udemy.com/course/signals-101/learn/lecture/101",
+          "sourceKind": "video",
+          "id": "lesson-1:lesson-1-s1:0",
+          "text": "Even steps\n- Samples are taken at even steps.\n- The step is the period.\n\n```python\nrate = 1 / period\n```",
+          "seconds": 0,
+          "evidenceIds": ["lesson-1-c0", "lesson-1-c1"],
+          "kind": "note"
+        },
+        {
+          "sessionId": "lesson-1",
+          "lesson": "Sampling a wave",
+          "course": "Signals from scratch",
+          "subject": "Engineering",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.udemy.com/course/signals-101/learn/lecture/101",
+          "sourceKind": "video",
+          "id": "lesson-1:lesson-1-s2:0",
+          "text": "Half the rate\n- $f < f_s / 2$ keeps the wave.",
+          "seconds": 120,
+          "evidenceIds": ["lesson-1-c2", "lesson-1-f2"],
+          "kind": "note"
+        },
+        {
+          "sessionId": "lesson-1",
+          "lesson": "Sampling a wave",
+          "course": "Signals from scratch",
+          "subject": "Engineering",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.udemy.com/course/signals-101/learn/lecture/101",
+          "sourceKind": "video",
+          "id": "lesson-1:summary:0",
+          "text": "Sampling keeps a wave as numbers taken at even steps.",
+          "seconds": 0,
+          "evidenceIds": [],
+          "kind": "note"
+        },
+        {
+          "sessionId": "lesson-1",
+          "lesson": "Sampling a wave",
+          "course": "Signals from scratch",
+          "subject": "Engineering",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.udemy.com/course/signals-101/learn/lecture/101",
+          "sourceKind": "video",
+          "id": "lesson-1:personal:0",
+          "text": "My own line, with a [[Link]] and **bold**.",
+          "seconds": 290,
+          "evidenceIds": [],
+          "kind": "personal"
+        },
+        {
+          "sessionId": "lesson-1",
+          "lesson": "Sampling a wave",
+          "course": "Signals from scratch",
+          "subject": "Engineering",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.udemy.com/course/signals-101/learn/lecture/101",
+          "sourceKind": "video",
+          "id": "lesson-1:lesson-1-c0:0",
+          "text": "Point 1 of lecture 1: samples are taken at even steps.",
+          "seconds": 0,
+          "evidenceIds": ["lesson-1-c0"],
+          "kind": "transcript"
+        },
+        {
+          "sessionId": "lesson-1",
+          "lesson": "Sampling a wave",
+          "course": "Signals from scratch",
+          "subject": "Engineering",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.udemy.com/course/signals-101/learn/lecture/101",
+          "sourceKind": "video",
+          "id": "lesson-1:lesson-1-c1:0",
+          "text": "Point 2 of lecture 1: samples are taken at even steps.",
+          "seconds": 60,
+          "evidenceIds": ["lesson-1-c1"],
+          "kind": "transcript"
+        },
+        {
+          "sessionId": "lesson-1",
+          "lesson": "Sampling a wave",
+          "course": "Signals from scratch",
+          "subject": "Engineering",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.udemy.com/course/signals-101/learn/lecture/101",
+          "sourceKind": "video",
+          "id": "lesson-1:lesson-1-c2:0",
+          "text": "Point 3 of lecture 1: samples are taken at even steps.",
+          "seconds": 120,
+          "evidenceIds": ["lesson-1-c2"],
+          "kind": "transcript"
+        },
+        {
+          "sessionId": "lesson-1",
+          "lesson": "Sampling a wave",
+          "course": "Signals from scratch",
+          "subject": "Engineering",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.udemy.com/course/signals-101/learn/lecture/101",
+          "sourceKind": "video",
+          "id": "lesson-1:lesson-1-c3:0",
+          "text": "Point 4 of lecture 1: samples are taken at even steps.",
+          "seconds": 180,
+          "evidenceIds": ["lesson-1-c3"],
+          "kind": "transcript"
+        },
+        {
+          "sessionId": "lesson-1",
+          "lesson": "Sampling a wave",
+          "course": "Signals from scratch",
+          "subject": "Engineering",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.udemy.com/course/signals-101/learn/lecture/101",
+          "sourceKind": "video",
+          "id": "lesson-1:lesson-1-f1:0",
+          "text": "A wave with its samples",
+          "seconds": 62,
+          "evidenceIds": ["lesson-1-f1"],
+          "kind": "visual"
+        }
+      ]
+    ],
+    [
+      "session-index",
+      [
+        {
+          "id": "lesson-2",
+          "course": "Signals from scratch",
+          "courseId": "signals-101",
+          "lesson": "Reading a spectrum",
+          "lessonId": "102",
+          "platform": "udemy",
+          "order": 2,
+          "module": "1. Waves",
+          "updated": "2026-12-20T18:03:00.000Z",
+          "subject": "Engineering",
+          "learningPath": "Audio",
+          "tags": ["signals", "audio"],
+          "concepts": ["Sampling"],
+          "watched": false,
+          "reviewed": false,
+          "lastSeconds": 290,
+          "playClock": 300,
+          "noteMode": "realtime",
+          "sourceKind": "video",
+          "result": true,
+          "personal": false
+        },
+        {
+          "id": "lesson-1",
+          "course": "Signals from scratch",
+          "courseId": "signals-101",
+          "lesson": "Sampling a wave",
+          "lessonId": "101",
+          "platform": "udemy",
+          "order": 1,
+          "module": "1. Waves",
+          "updated": "2026-12-20T18:03:00.000Z",
+          "subject": "Engineering",
+          "learningPath": "Audio",
+          "tags": ["signals", "audio"],
+          "concepts": ["Sampling"],
+          "watched": true,
+          "reviewed": true,
+          "lastSeconds": 290,
+          "playClock": 300,
+          "noteMode": "realtime",
+          "sourceKind": "video",
+          "result": true,
+          "personal": true
+        },
+        {
+          "id": "doc-1",
+          "course": "Independent learning",
+          "courseId": "Independent learning",
+          "lesson": "Handout",
+          "lessonId": "doc-1",
+          "platform": "local",
+          "order": 1,
+          "module": "Lectures",
+          "updated": "2026-12-20T18:03:00.000Z",
+          "subject": "",
+          "learningPath": "",
+          "tags": [],
+          "concepts": [],
+          "watched": false,
+          "reviewed": false,
+          "lastSeconds": 0,
+          "playClock": 0,
+          "noteMode": "",
+          "sourceKind": "pdf",
+          "result": false,
+          "personal": false
+        },
+        {
+          "id": "video-1",
+          "course": "A standalone video",
+          "courseId": "abc123DEF45",
+          "lesson": "A standalone video",
+          "lessonId": "abc123DEF45",
+          "platform": "youtube",
+          "order": 1,
+          "module": "1. Waves",
+          "updated": "2026-12-20T18:03:00.000Z",
+          "subject": "",
+          "learningPath": "Audio",
+          "tags": ["signals", "audio"],
+          "concepts": ["Sampling"],
+          "watched": false,
+          "reviewed": false,
+          "lastSeconds": 290,
+          "playClock": 300,
+          "noteMode": "realtime",
+          "deletedAt": "2026-12-20T18:03:00.000Z",
+          "sourceKind": "video",
+          "result": false,
+          "personal": false
+        },
+        {
+          "id": "lesson-3",
+          "course": "Signals from scratch",
+          "courseId": "signals-101",
+          "lesson": "Aliasing",
+          "lessonId": "103",
+          "platform": "udemy",
+          "order": 3,
+          "module": "2. Errors",
+          "updated": "2026-12-20T18:03:00.000Z",
+          "subject": "Engineering",
+          "learningPath": "Audio",
+          "tags": ["signals", "audio"],
+          "concepts": ["Sampling"],
+          "watched": false,
+          "reviewed": false,
+          "lastSeconds": 290,
+          "playClock": 300,
+          "noteMode": "realtime",
+          "sourceKind": "video",
+          "result": false,
+          "personal": false
+        }
+      ]
+    ],
+    [
+      "revision:lesson-1:1",
+      {
+        "reason": "generated",
+        "result": {
+          "sessionId": "lesson-1",
+          "summary": "Sampling keeps a wave as numbers.",
+          "sections": [
+            {
+              "id": "lesson-1-s1",
+              "heading": "Even steps",
+              "body": "- Samples are taken at even steps.\n- The step is the period.\n\n```python\nrate = 1 / period\n```",
+              "seconds": 0,
+              "evidenceIds": ["lesson-1-c0", "lesson-1-c1"]
+            },
+            {
+              "id": "lesson-1-s2",
+              "heading": "Half the rate",
+              "body": "- $f < f_s / 2$ keeps the wave.",
+              "seconds": 120,
+              "evidenceIds": ["lesson-1-c2", "lesson-1-f2"]
+            }
+          ],
+          "screenshots": [
+            {
+              "id": "lesson-1-f1",
+              "caption": "A wave with its samples",
+              "sectionId": "lesson-1-s1"
+            }
+          ],
+          "terms": [{ "term": "Period", "definition": "The time between two samples." }],
+          "questions": ["What is lost above half the rate?"],
+          "uncertainties": ["The exact rate on the slide."]
+        },
+        "revision": 1,
+        "updated": "2026-12-20T18:00:00.000Z"
+      }
+    ],
+    [
+      "revision:lesson-1:2",
+      {
+        "result": {
+          "sessionId": "lesson-1",
+          "summary": "Sampling keeps a wave as numbers taken at even steps.",
+          "sections": [
+            {
+              "id": "lesson-1-s1",
+              "heading": "Even steps",
+              "body": "- Samples are taken at even steps.\n- The step is the period.\n\n```python\nrate = 1 / period\n```",
+              "seconds": 0,
+              "evidenceIds": ["lesson-1-c0", "lesson-1-c1"]
+            },
+            {
+              "id": "lesson-1-s2",
+              "heading": "Half the rate",
+              "body": "- $f < f_s / 2$ keeps the wave.",
+              "seconds": 120,
+              "evidenceIds": ["lesson-1-c2", "lesson-1-f2"]
+            }
+          ],
+          "screenshots": [
+            {
+              "id": "lesson-1-f1",
+              "caption": "A wave with its samples",
+              "sectionId": "lesson-1-s1"
+            }
+          ],
+          "terms": [{ "term": "Period", "definition": "The time between two samples." }],
+          "questions": ["What is lost above half the rate?"],
+          "uncertainties": ["The exact rate on the slide."]
+        },
+        "revision": 2,
+        "updated": "2026-12-20T18:01:00.000Z"
+      }
+    ],
+    ["draft:lesson-1", { "text": "A thought not saved yet", "at": 1797789780000 }],
+    [
+      "chat:lesson-1:lesson",
+      [
+        {
+          "id": "answer-1",
+          "question": "Why half?",
+          "sources": [
+            {
+              "sessionId": "lesson-1",
+              "lesson": "Sampling a wave",
+              "course": "Signals from scratch",
+              "subject": "Engineering",
+              "path": "Audio",
+              "tags": ["signals", "audio"],
+              "url": "https://www.udemy.com/course/signals-101/learn/lecture/101",
+              "sourceKind": "video",
+              "id": "lesson-1:lesson-1-s1:0",
+              "text": "Even steps\n- Samples are taken at even steps.\n- The step is the period.\n\n```python\nrate = 1 / period\n```",
+              "seconds": 0,
+              "evidenceIds": ["lesson-1-c0", "lesson-1-c1"],
+              "kind": "note"
+            },
+            {
+              "sessionId": "lesson-1",
+              "lesson": "Sampling a wave",
+              "course": "Signals from scratch",
+              "subject": "Engineering",
+              "path": "Audio",
+              "tags": ["signals", "audio"],
+              "url": "https://www.udemy.com/course/signals-101/learn/lecture/101",
+              "sourceKind": "video",
+              "id": "lesson-1:lesson-1-s2:0",
+              "text": "Half the rate\n- $f < f_s / 2$ keeps the wave.",
+              "seconds": 120,
+              "evidenceIds": ["lesson-1-c2", "lesson-1-f2"],
+              "kind": "note"
+            }
+          ],
+          "result": { "answer": "Because two samples hold one cycle [S1].", "citations": ["S1"] },
+          "created": 1797789780000
+        }
+      ]
+    ],
+    [
+      "review:lesson-1:lesson-1-s1",
+      {
+        "id": "lesson-1:lesson-1-s1",
+        "sessionId": "lesson-1",
+        "question": "Explain Even steps in your own words. Give an example and one limitation.",
+        "answer": "- Samples are taken at even steps.\n- The step is the period.\n\n```python\nrate = 1 / period\n```",
+        "seconds": 0,
+        "evidenceIds": ["lesson-1-c0", "lesson-1-c1"],
+        "title": "Even steps",
+        "interval": 1,
+        "due": 1797876180000,
+        "reviewed": 1797789780000,
+        "repetitions": 1,
+        "grade": "good"
+      }
+    ],
+    [
+      "review:lesson-1:custom",
+      [
+        {
+          "id": "card-1",
+          "custom": true,
+          "sessionId": "lesson-1",
+          "question": "Mine?",
+          "answer": "Yes.",
+          "due": 0
+        }
+      ]
+    ],
+    [
+      "session:lesson-2",
+      {
+        "id": "lesson-2",
+        "platform": "udemy",
+        "courseId": "signals-101",
+        "course": "Signals from scratch",
+        "url": "https://www.udemy.com/course/signals-101/learn/lecture/102",
+        "lessonId": "102",
+        "lesson": "Reading a spectrum",
+        "module": "1. Waves",
+        "order": 2,
+        "sectionNumber": 1,
+        "lectureInSection": 2,
+        "duration": 300,
+        "lastSeconds": 290,
+        "playClock": 300,
+        "noteMode": "realtime",
+        "subject": "Engineering",
+        "learningPath": "Audio",
+        "tags": ["signals", "audio"],
+        "concepts": ["Sampling"],
+        "cues": [
+          {
+            "id": "lesson-2-c0",
+            "h": "c1",
+            "start": 0,
+            "end": 50,
+            "text": "Point 1 of lecture 2: samples are taken at even steps.",
+            "source": "caption track"
+          },
+          {
+            "id": "lesson-2-c1",
+            "h": "c2",
+            "start": 60,
+            "end": 110,
+            "text": "Point 2 of lecture 2: samples are taken at even steps.",
+            "source": "caption track"
+          },
+          {
+            "id": "lesson-2-c2",
+            "h": "c3",
+            "start": 120,
+            "end": 170,
+            "text": "Point 3 of lecture 2: samples are taken at even steps.",
+            "source": "caption track"
+          },
+          {
+            "id": "lesson-2-c3",
+            "h": "c4",
+            "start": 180,
+            "end": 230,
+            "text": "Point 4 of lecture 2: samples are taken at even steps.",
+            "source": "caption track"
+          }
+        ],
+        "frames": [
+          {
+            "id": "lesson-2-f1",
+            "h": "f1",
+            "seconds": 62,
+            "reason": "scene change",
+            "assetKey": "lesson-2:lesson-2-f1"
+          },
+          {
+            "id": "lesson-2-f2",
+            "h": "f2",
+            "seconds": 121,
+            "reason": "manual",
+            "assetKey": "lesson-2:lesson-2-f2"
+          }
+        ],
+        "events": ["Seek from 0:10 to 0:40"],
+        "left": true,
+        "processedCueIds": ["lesson-2-c0", "lesson-2-c1", "lesson-2-c2", "lesson-2-c3"],
+        "processedFrameIds": ["lesson-2-f1", "lesson-2-f2"],
+        "cleanedAt": 1797789780000,
+        "cleanupFor": "4/2",
+        "result": {
+          "sessionId": "lesson-2",
+          "summary": "A spectrum shows which tones a sound holds.",
+          "sections": [
+            {
+              "id": "lesson-2-s1",
+              "heading": "Even steps",
+              "body": "- Samples are taken at even steps.\n- The step is the period.\n\n```python\nrate = 1 / period\n```",
+              "seconds": 0,
+              "evidenceIds": ["lesson-2-c0", "lesson-2-c1"]
+            },
+            {
+              "id": "lesson-2-s2",
+              "heading": "Half the rate",
+              "body": "- $f < f_s / 2$ keeps the wave.",
+              "seconds": 120,
+              "evidenceIds": ["lesson-2-c2", "lesson-2-f2"]
+            }
+          ],
+          "screenshots": [
+            {
+              "id": "lesson-2-f1",
+              "caption": "A wave with its samples",
+              "sectionId": "lesson-2-s1"
+            }
+          ],
+          "terms": [{ "term": "Period", "definition": "The time between two samples." }],
+          "questions": ["What is lost above half the rate?"],
+          "uncertainties": ["The exact rate on the slide."]
+        },
+        "sectionHandles": { "lesson-2-s1": "s1", "lesson-2-s2": "s2" },
+        "updated": "2026-12-20T18:03:00.000Z",
+        "resultRevision": 1,
+        "noteUpdated": "2026-12-20T18:03:00.000Z",
+        "noteFingerprint": "[{\"sessionId\":\"lesson-2\",\"summary\":\"A spectrum shows which tones a sound holds.\",\"sections\":[{\"id\":\"lesson-2-s1\",\"heading\":\"Even steps\",\"body\":\"- Samples are taken at even steps.\\n- The step is the period.\\n\\n```python\\nrate = 1 / period\\n```\",\"seconds\":0,\"evidenceIds\":[\"lesson-2-c0\",\"lesson-2-c1\"]},{\"id\":\"lesson-2-s2\",\"heading\":\"Half the rate\",\"body\":\"- $f < f_s / 2$ keeps the wave.\",\"seconds\":120,\"evidenceIds\":[\"lesson-2-c2\",\"lesson-2-f2\"]}],\"screenshots\":[{\"id\":\"lesson-2-f1\",\"caption\":\"A wave with its samples\",\"sectionId\":\"lesson-2-s1\"}],\"terms\":[{\"term\":\"Period\",\"definition\":\"The time between two samples.\"}],\"questions\":[\"What is lost above half the rate?\"],\"uncertainties\":[\"The exact rate on the slide.\"]},\"\",\"Signals from scratch\",\"Reading a spectrum\"]",
+        "noteRevision": 1,
+        "savedMarkdown": "---\ncourse: \"Signals from scratch\"\ncategory: \"Engineering\"\nplatform: \"udemy\"\nsection: \"01 1. Waves\"\nlecture: \"02 Reading a spectrum\"\nurl: \"https://www.udemy.com/course/signals-101/learn/lecture/102\"\nduration: \"5:00\"\ntags: [\"course/signals-from-scratch\",\"signals\",\"audio\"]\nstatus: \"final\"\nlesson: \"Reading a spectrum\"\nsource: \"https://www.udemy.com/course/signals-101/learn/lecture/102\"\nsession_id: \"lesson-2\"\nsubject: \"Engineering\"\nlearning_path: \"Audio\"\nconcepts: [\"Sampling\"]\nwatched: false\nreviewed: false\nrevision: 1\ncoverage: 75\nseek_needs_lectrail: true\nupdated: \"2026-12-20T18:03:00.000Z\"\n---\n\n# Reading a spectrum\n\n## Summary\n\nA spectrum shows which tones a sound holds.\n\n## Key ideas\n\n### Even steps [\\[0:00\\]](https://www.udemy.com/course/signals-101/learn/lecture/102#lt=0)\n\n- Samples are taken at even steps.\n\n![[lesson-2-f1.jpg|A wave with its samples]]\n\n[\\[1:02\\]](https://www.udemy.com/course/signals-101/learn/lecture/102#lt=62) *A wave with its samples*\n\n- The step is the period.\n\n```python\nrate = 1 / period\n```\n\nEvidence: lesson-2-c0, lesson-2-c1\n\n### Half the rate [\\[2:00\\]](https://www.udemy.com/course/signals-101/learn/lecture/102#lt=120)\n\n- $f < f_s / 2$ keeps the wave.\n\nEvidence: lesson-2-c2, lesson-2-f2\n\n## Key terms\n\n- **Period:** The time between two samples.\n\n## My notes\n\n<!-- lectrail:personal:start -->\n\n<!-- lectrail:personal:end -->\n",
+        "savedNoteName": "02 - Reading a spectrum.md",
+        "savedRoot": "Learning/udemy/Signals from scratch",
+        "savedPath": "Learning/udemy/Signals from scratch/02 - Reading a spectrum.md",
+        "savedPlace": "Learning/udemy/Signals from scratch/02 - Reading a spectrum",
+        "savedVaultId": "vault-one"
+      }
+    ],
+    [
+      "search:lesson-2",
+      [
+        {
+          "sessionId": "lesson-2",
+          "lesson": "Reading a spectrum",
+          "course": "Signals from scratch",
+          "subject": "Engineering",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.udemy.com/course/signals-101/learn/lecture/102",
+          "sourceKind": "video",
+          "id": "lesson-2:lesson-2-s1:0",
+          "text": "Even steps\n- Samples are taken at even steps.\n- The step is the period.\n\n```python\nrate = 1 / period\n```",
+          "seconds": 0,
+          "evidenceIds": ["lesson-2-c0", "lesson-2-c1"],
+          "kind": "note"
+        },
+        {
+          "sessionId": "lesson-2",
+          "lesson": "Reading a spectrum",
+          "course": "Signals from scratch",
+          "subject": "Engineering",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.udemy.com/course/signals-101/learn/lecture/102",
+          "sourceKind": "video",
+          "id": "lesson-2:lesson-2-s2:0",
+          "text": "Half the rate\n- $f < f_s / 2$ keeps the wave.",
+          "seconds": 120,
+          "evidenceIds": ["lesson-2-c2", "lesson-2-f2"],
+          "kind": "note"
+        },
+        {
+          "sessionId": "lesson-2",
+          "lesson": "Reading a spectrum",
+          "course": "Signals from scratch",
+          "subject": "Engineering",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.udemy.com/course/signals-101/learn/lecture/102",
+          "sourceKind": "video",
+          "id": "lesson-2:summary:0",
+          "text": "A spectrum shows which tones a sound holds.",
+          "seconds": 0,
+          "evidenceIds": [],
+          "kind": "note"
+        },
+        {
+          "sessionId": "lesson-2",
+          "lesson": "Reading a spectrum",
+          "course": "Signals from scratch",
+          "subject": "Engineering",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.udemy.com/course/signals-101/learn/lecture/102",
+          "sourceKind": "video",
+          "id": "lesson-2:lesson-2-c0:0",
+          "text": "Point 1 of lecture 2: samples are taken at even steps.",
+          "seconds": 0,
+          "evidenceIds": ["lesson-2-c0"],
+          "kind": "transcript"
+        },
+        {
+          "sessionId": "lesson-2",
+          "lesson": "Reading a spectrum",
+          "course": "Signals from scratch",
+          "subject": "Engineering",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.udemy.com/course/signals-101/learn/lecture/102",
+          "sourceKind": "video",
+          "id": "lesson-2:lesson-2-c1:0",
+          "text": "Point 2 of lecture 2: samples are taken at even steps.",
+          "seconds": 60,
+          "evidenceIds": ["lesson-2-c1"],
+          "kind": "transcript"
+        },
+        {
+          "sessionId": "lesson-2",
+          "lesson": "Reading a spectrum",
+          "course": "Signals from scratch",
+          "subject": "Engineering",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.udemy.com/course/signals-101/learn/lecture/102",
+          "sourceKind": "video",
+          "id": "lesson-2:lesson-2-c2:0",
+          "text": "Point 3 of lecture 2: samples are taken at even steps.",
+          "seconds": 120,
+          "evidenceIds": ["lesson-2-c2"],
+          "kind": "transcript"
+        },
+        {
+          "sessionId": "lesson-2",
+          "lesson": "Reading a spectrum",
+          "course": "Signals from scratch",
+          "subject": "Engineering",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.udemy.com/course/signals-101/learn/lecture/102",
+          "sourceKind": "video",
+          "id": "lesson-2:lesson-2-c3:0",
+          "text": "Point 4 of lecture 2: samples are taken at even steps.",
+          "seconds": 180,
+          "evidenceIds": ["lesson-2-c3"],
+          "kind": "transcript"
+        },
+        {
+          "sessionId": "lesson-2",
+          "lesson": "Reading a spectrum",
+          "course": "Signals from scratch",
+          "subject": "Engineering",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.udemy.com/course/signals-101/learn/lecture/102",
+          "sourceKind": "video",
+          "id": "lesson-2:lesson-2-f1:0",
+          "text": "A wave with its samples",
+          "seconds": 62,
+          "evidenceIds": ["lesson-2-f1"],
+          "kind": "visual"
+        }
+      ]
+    ],
+    [
+      "session:lesson-3",
+      {
+        "id": "lesson-3",
+        "platform": "udemy",
+        "courseId": "signals-101",
+        "course": "Signals from scratch",
+        "url": "https://www.udemy.com/course/signals-101/learn/lecture/103",
+        "lessonId": "103",
+        "lesson": "Aliasing",
+        "module": "2. Errors",
+        "order": 3,
+        "sectionNumber": 2,
+        "lectureInSection": 1,
+        "duration": 300,
+        "lastSeconds": 290,
+        "playClock": 300,
+        "noteMode": "realtime",
+        "subject": "Engineering",
+        "learningPath": "Audio",
+        "tags": ["signals", "audio"],
+        "concepts": ["Sampling"],
+        "cues": [
+          {
+            "id": "lesson-3-c0",
+            "h": "c1",
+            "start": 0,
+            "end": 50,
+            "text": "Point 1 of lecture 3: samples are taken at even steps.",
+            "source": "caption track"
+          },
+          {
+            "id": "lesson-3-c1",
+            "h": "c2",
+            "start": 60,
+            "end": 110,
+            "text": "Point 2 of lecture 3: samples are taken at even steps.",
+            "source": "caption track"
+          },
+          {
+            "id": "lesson-3-c2",
+            "h": "c3",
+            "start": 120,
+            "end": 170,
+            "text": "Point 3 of lecture 3: samples are taken at even steps.",
+            "source": "caption track"
+          },
+          {
+            "id": "lesson-3-c3",
+            "h": "c4",
+            "start": 180,
+            "end": 230,
+            "text": "Point 4 of lecture 3: samples are taken at even steps.",
+            "source": "caption track"
+          }
+        ],
+        "frames": [
+          {
+            "id": "lesson-3-f1",
+            "h": "f1",
+            "seconds": 62,
+            "reason": "scene change",
+            "assetKey": "lesson-3:lesson-3-f1"
+          },
+          {
+            "id": "lesson-3-f2",
+            "h": "f2",
+            "seconds": 121,
+            "reason": "manual",
+            "assetKey": "lesson-3:lesson-3-f2"
+          }
+        ],
+        "events": ["Seek from 0:10 to 0:40"],
+        "updated": "2026-12-20T18:03:00.000Z",
+        "resultRevision": 0,
+        "noteUpdated": "2026-12-20T18:03:00.000Z",
+        "noteFingerprint": "[null,\"\",\"Signals from scratch\",\"Aliasing\"]",
+        "noteRevision": 1
+      }
+    ],
+    [
+      "search:lesson-3",
+      [
+        {
+          "sessionId": "lesson-3",
+          "lesson": "Aliasing",
+          "course": "Signals from scratch",
+          "subject": "Engineering",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.udemy.com/course/signals-101/learn/lecture/103",
+          "sourceKind": "video",
+          "id": "lesson-3:lesson-3-c0:0",
+          "text": "Point 1 of lecture 3: samples are taken at even steps.",
+          "seconds": 0,
+          "evidenceIds": ["lesson-3-c0"],
+          "kind": "transcript"
+        },
+        {
+          "sessionId": "lesson-3",
+          "lesson": "Aliasing",
+          "course": "Signals from scratch",
+          "subject": "Engineering",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.udemy.com/course/signals-101/learn/lecture/103",
+          "sourceKind": "video",
+          "id": "lesson-3:lesson-3-c1:0",
+          "text": "Point 2 of lecture 3: samples are taken at even steps.",
+          "seconds": 60,
+          "evidenceIds": ["lesson-3-c1"],
+          "kind": "transcript"
+        },
+        {
+          "sessionId": "lesson-3",
+          "lesson": "Aliasing",
+          "course": "Signals from scratch",
+          "subject": "Engineering",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.udemy.com/course/signals-101/learn/lecture/103",
+          "sourceKind": "video",
+          "id": "lesson-3:lesson-3-c2:0",
+          "text": "Point 3 of lecture 3: samples are taken at even steps.",
+          "seconds": 120,
+          "evidenceIds": ["lesson-3-c2"],
+          "kind": "transcript"
+        },
+        {
+          "sessionId": "lesson-3",
+          "lesson": "Aliasing",
+          "course": "Signals from scratch",
+          "subject": "Engineering",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.udemy.com/course/signals-101/learn/lecture/103",
+          "sourceKind": "video",
+          "id": "lesson-3:lesson-3-c3:0",
+          "text": "Point 4 of lecture 3: samples are taken at even steps.",
+          "seconds": 180,
+          "evidenceIds": ["lesson-3-c3"],
+          "kind": "transcript"
+        }
+      ]
+    ],
+    [
+      "session:video-1",
+      {
+        "id": "video-1",
+        "platform": "youtube",
+        "courseId": "abc123DEF45",
+        "course": "A standalone video",
+        "url": "https://www.youtube.com/watch?v=abc123DEF45",
+        "lessonId": "abc123DEF45",
+        "lesson": "A standalone video",
+        "module": "1. Waves",
+        "order": 1,
+        "sectionNumber": 1,
+        "lectureInSection": 1,
+        "duration": 300,
+        "lastSeconds": 290,
+        "playClock": 300,
+        "noteMode": "realtime",
+        "subject": "",
+        "learningPath": "Audio",
+        "tags": ["signals", "audio"],
+        "concepts": ["Sampling"],
+        "cues": [
+          {
+            "id": "lesson-1-c0",
+            "h": "c1",
+            "start": 0,
+            "end": 50,
+            "text": "Point 1 of lecture 1: samples are taken at even steps.",
+            "source": "caption track"
+          },
+          {
+            "id": "lesson-1-c1",
+            "h": "c2",
+            "start": 60,
+            "end": 110,
+            "text": "Point 2 of lecture 1: samples are taken at even steps.",
+            "source": "caption track"
+          },
+          {
+            "id": "lesson-1-c2",
+            "h": "c3",
+            "start": 120,
+            "end": 170,
+            "text": "Point 3 of lecture 1: samples are taken at even steps.",
+            "source": "caption track"
+          },
+          {
+            "id": "lesson-1-c3",
+            "h": "c4",
+            "start": 180,
+            "end": 230,
+            "text": "Point 4 of lecture 1: samples are taken at even steps.",
+            "source": "caption track"
+          }
+        ],
+        "frames": [],
+        "events": ["Seek from 0:10 to 0:40"],
+        "updated": "2026-12-20T18:03:00.000Z",
+        "resultRevision": 0,
+        "noteUpdated": "2026-12-20T18:03:00.000Z",
+        "noteFingerprint": "[null,\"\",\"A standalone video\",\"A standalone video\"]",
+        "noteRevision": 1,
+        "deletedAt": "2026-12-20T18:03:00.000Z"
+      }
+    ],
+    [
+      "search:video-1",
+      [
+        {
+          "sessionId": "video-1",
+          "lesson": "A standalone video",
+          "course": "A standalone video",
+          "subject": "",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.youtube.com/watch?v=abc123DEF45",
+          "sourceKind": "video",
+          "id": "video-1:lesson-1-c0:0",
+          "text": "Point 1 of lecture 1: samples are taken at even steps.",
+          "seconds": 0,
+          "evidenceIds": ["lesson-1-c0"],
+          "kind": "transcript"
+        },
+        {
+          "sessionId": "video-1",
+          "lesson": "A standalone video",
+          "course": "A standalone video",
+          "subject": "",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.youtube.com/watch?v=abc123DEF45",
+          "sourceKind": "video",
+          "id": "video-1:lesson-1-c1:0",
+          "text": "Point 2 of lecture 1: samples are taken at even steps.",
+          "seconds": 60,
+          "evidenceIds": ["lesson-1-c1"],
+          "kind": "transcript"
+        },
+        {
+          "sessionId": "video-1",
+          "lesson": "A standalone video",
+          "course": "A standalone video",
+          "subject": "",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.youtube.com/watch?v=abc123DEF45",
+          "sourceKind": "video",
+          "id": "video-1:lesson-1-c2:0",
+          "text": "Point 3 of lecture 1: samples are taken at even steps.",
+          "seconds": 120,
+          "evidenceIds": ["lesson-1-c2"],
+          "kind": "transcript"
+        },
+        {
+          "sessionId": "video-1",
+          "lesson": "A standalone video",
+          "course": "A standalone video",
+          "subject": "",
+          "path": "Audio",
+          "tags": ["signals", "audio"],
+          "url": "https://www.youtube.com/watch?v=abc123DEF45",
+          "sourceKind": "video",
+          "id": "video-1:lesson-1-c3:0",
+          "text": "Point 4 of lecture 1: samples are taken at even steps.",
+          "seconds": 180,
+          "evidenceIds": ["lesson-1-c3"],
+          "kind": "transcript"
+        }
+      ]
+    ],
+    [
+      "session:doc-1",
+      {
+        "id": "doc-1",
+        "lessonId": "doc-1",
+        "platform": "local",
+        "course": "Independent learning",
+        "courseId": "Independent learning",
+        "lesson": "Handout",
+        "url": "chrome-extension://ajinmmbiomoebmholhnbgpeeijffjnpb/resource.html?id=doc-1",
+        "sourceKind": "pdf",
+        "resourceKey": "doc-1:source",
+        "order": 1,
+        "module": "Lectures",
+        "duration": 2,
+        "lastSeconds": 0,
+        "cues": [
+          {
+            "id": "p1",
+            "start": 1,
+            "end": 1,
+            "text": "Page one of the handout.",
+            "page": 1,
+            "source": "document"
+          }
+        ],
+        "frames": [],
+        "updated": "2026-12-20T18:03:00.000Z",
+        "resultRevision": 0,
+        "noteUpdated": "2026-12-20T18:03:00.000Z",
+        "noteFingerprint": "[null,\"\",\"Independent learning\",\"Handout\"]",
+        "noteRevision": 1
+      }
+    ],
+    [
+      "search:doc-1",
+      [
+        {
+          "sessionId": "doc-1",
+          "lesson": "Handout",
+          "course": "Independent learning",
+          "subject": "",
+          "path": "",
+          "tags": [],
+          "url": "chrome-extension://ajinmmbiomoebmholhnbgpeeijffjnpb/resource.html?id=doc-1",
+          "sourceKind": "pdf",
+          "id": "doc-1:p1:0",
+          "text": "Page one of the handout.",
+          "seconds": 1,
+          "page": 1,
+          "evidenceIds": ["p1"],
+          "kind": "document"
+        }
+      ]
+    ],
+    [
+      "profiles",
+      {
+        "courses": {
+          "udemy:signals-101": {
+            "template": "engineering",
+            "language": "French",
+            "detail": "detailed",
+            "noteMode": "interval",
+            "noteInterval": 4,
+            "extraInstructions": "Draw the block diagram.",
+            "noteParts": { "questions": false },
+            "organizeAsked": 1797789780000
+          }
+        },
+        "subjects": { "Engineering": { "language": "German", "noteParts": { "doubts": false } } }
+      }
+    ],
+    ["course-labels", { "udemy:signals-101": { "subject": "Engineering", "path": "Audio" } }],
+    ["journey", { "goal": "Pass the exam", "weekly": 5, "started": 1797789780000 }],
+    [
+      "usage",
+      {
+        "2026-12-19": {
+          "requests": 12,
+          "input": 9000,
+          "output": 800,
+          "audioSeconds": 0,
+          "failures": 1
+        }
+      }
+    ],
+    ["pack:Engineering", { "version": 3, "at": 1797789780000, "items": { "lesson-1": "abc" } }],
+    [
+      "outline:udemy:signals-101",
+      {
+        "source": "imported",
+        "items": [
+          { "title": "Sampling a wave" },
+          { "title": "Reading a spectrum" },
+          { "title": "Aliasing" }
+        ]
+      }
+    ],
+    [
+      "structure:udemy:signals-101",
+      {
+        "source": "detected",
+        "sections": [
+          {
+            "number": 1,
+            "title": "Waves",
+            "count": null,
+            "lectures": [
+              {
+                "title": "Sampling a wave",
+                "number": 1,
+                "lectureNumber": null,
+                "url": "https://www.udemy.com/course/signals-101/learn/lecture/101"
+              },
+              {
+                "title": "Reading a spectrum",
+                "number": 2,
+                "lectureNumber": null,
+                "url": "https://www.udemy.com/course/signals-101/learn/lecture/102"
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "title": "Errors",
+            "count": null,
+            "lectures": [
+              {
+                "title": "Aliasing",
+                "number": 1,
+                "lectureNumber": null,
+                "url": "https://www.udemy.com/course/signals-101/learn/lecture/103"
+              }
+            ]
+          }
+        ],
+        "updatedAt": 1797789780000
+      }
+    ],
+    ["vault-id", "vault-one"],
+    ["last-backup", { "date": "2026-12-20T18:03:00.000Z", "lessons": 4, "parts": 1 }],
+    [
+      "storage-health",
+      { "usage": 1000, "quota": 1000000, "persistent": true, "checked": 1797789780000 }
+    ],
+    ["ai-pause", { "claude": null, "openai": null }],
+    ["upload-pause", null],
+    ["engine-state", { "running": false, "message": "Paused.", "updated": 1797789780000 }],
+    [
+      "embeddings:text-embedding-3-small",
+      { "lesson-1:lesson-1-s1:0": { "text": "Even steps", "vector": [0.1, 0.2] } }
+    ]
+  ],
+  "assets": [
+    ["lesson-1:lesson-1-f1", { "type": "image/jpeg", "base64": "aW1hZ2Ugb25lIG9mIGxlc3Nvbi0x" }],
+    ["lesson-1:lesson-1-f2", { "type": "image/jpeg", "base64": "aW1hZ2UgdHdvIG9mIGxlc3Nvbi0x" }],
+    ["lesson-2:lesson-2-f1", { "type": "image/jpeg", "base64": "aW1hZ2Ugb25lIG9mIGxlc3Nvbi0y" }],
+    ["lesson-2:lesson-2-f2", { "type": "image/jpeg", "base64": "aW1hZ2UgdHdvIG9mIGxlc3Nvbi0y" }],
+    ["lesson-3:lesson-3-f1", { "type": "image/jpeg", "base64": "aW1hZ2Ugb25lIG9mIGxlc3Nvbi0z" }],
+    ["lesson-3:lesson-3-f2", { "type": "image/jpeg", "base64": "aW1hZ2UgdHdvIG9mIGxlc3Nvbi0z" }],
+    ["doc-1:source", { "type": "application/pdf", "base64": "JVBERi0xLjQgaW52ZW50ZWQ=" }],
+    ["lesson-3:audio:1", { "type": "audio/webm", "base64": "c291bmQ=" }]
+  ],
+  "jobs": [
+    [
+      "job-generate",
+      {
+        "id": "job-generate",
+        "kind": "generate",
+        "sessionId": "lesson-3",
+        "payload": {
+          "input": {
+            "sessionId": "lesson-3",
+            "course": "Signals from scratch",
+            "lesson": "Aliasing",
+            "url": "https://www.udemy.com/course/signals-101/learn/lecture/103",
+            "sourceKind": "video",
+            "shortIds": true,
+            "cues": [
+              {
+                "id": "lesson-3-c0",
+                "h": "c1",
+                "start": 0,
+                "end": 50,
+                "text": "Point 1 of lecture 3: samples are taken at even steps.",
+                "source": "caption track"
+              },
+              {
+                "id": "lesson-3-c1",
+                "h": "c2",
+                "start": 60,
+                "end": 110,
+                "text": "Point 2 of lecture 3: samples are taken at even steps.",
+                "source": "caption track"
+              },
+              {
+                "id": "lesson-3-c2",
+                "h": "c3",
+                "start": 120,
+                "end": 170,
+                "text": "Point 3 of lecture 3: samples are taken at even steps.",
+                "source": "caption track"
+              },
+              {
+                "id": "lesson-3-c3",
+                "h": "c4",
+                "start": 180,
+                "end": 230,
+                "text": "Point 4 of lecture 3: samples are taken at even steps.",
+                "source": "caption track"
+              }
+            ],
+            "images": [
+              {
+                "id": "lesson-3-f1",
+                "seconds": 62,
+                "h": "f1",
+                "dataUrl": "data:image/jpeg;base64,AA=="
+              }
+            ],
+            "previous": null,
+            "sectionRefs": {},
+            "events": ["Seek from 0:10 to 0:40"],
+            "settings": {
+              "language": "Arabic",
+              "detail": "concise",
+              "screenshotPolicy": "Keep diagrams only.",
+              "extraInstructions": "Explain every formula."
+            }
+          }
+        },
+        "state": "queued",
+        "attempts": 0,
+        "nextAt": 0,
+        "created": 1797789780000
+      }
+    ],
+    [
+      "job-rewrite",
+      {
+        "id": "job-rewrite",
+        "kind": "rewrite",
+        "sessionId": "lesson-2",
+        "payload": {
+          "input": {
+            "kind": "rewrite",
+            "sessionId": "lesson-2",
+            "course": "Signals from scratch",
+            "lesson": "Reading a spectrum",
+            "shortIds": true,
+            "window": null,
+            "language": "Arabic",
+            "summary": "A spectrum shows which tones a sound holds.",
+            "questions": ["What is lost above half the rate?"],
+            "questionsWanted": 0,
+            "sections": []
+          }
+        },
+        "state": "blocked",
+        "attempts": 5,
+        "nextAt": 0,
+        "created": 1797789780000,
+        "error": "The service is busy. Choose Retry to run it again.",
+        "provider": "openai"
+      }
+    ],
+    [
+      "job-cleanup",
+      {
+        "id": "job-cleanup",
+        "kind": "cleanup",
+        "sessionId": "lesson-1",
+        "payload": {
+          "input": {
+            "kind": "cleanup",
+            "sessionId": "lesson-1",
+            "course": "Signals from scratch",
+            "lesson": "Sampling a wave",
+            "shortIds": true,
+            "language": "Arabic",
+            "questions": ["What is lost above half the rate?"],
+            "questionsWanted": 2,
+            "sections": [
+              {
+                "id": "lesson-1-s1",
+                "h": "s1",
+                "heading": "Even steps",
+                "body": "- Samples are taken at even steps.\n- The step is the period.\n\n```python\nrate = 1 / period\n```"
+              }
+            ]
+          }
+        },
+        "state": "review",
+        "attempts": 1,
+        "nextAt": 0,
+        "created": 1797789780000,
+        "output": { "summary": "An answer that failed its check" },
+        "error": "The answer did not pass its check."
+      }
+    ],
+    [
+      "job-save",
+      {
+        "id": "job-save",
+        "kind": "save",
+        "sessionId": "lesson-2",
+        "payload": {},
+        "state": "running",
+        "attempts": 1,
+        "nextAt": 0,
+        "created": 1797789780000,
+        "lease": { "owner": "offscreen:closed", "until": 1797789840000 }
+      }
+    ],
+    [
+      "job-transcribe",
+      {
+        "id": "job-transcribe",
+        "kind": "transcribe",
+        "sessionId": "lesson-3",
+        "payload": {
+          "assetKey": "lesson-3:audio:1",
+          "start": 0,
+          "end": 30,
+          "audioSeconds": 30,
+          "segment": 1
+        },
+        "state": "queued",
+        "attempts": 0,
+        "nextAt": 0,
+        "created": 1797789780000
+      }
+    ],
+    [
+      "job-organize",
+      {
+        "id": "job-organize",
+        "kind": "organize",
+        "sessionId": "lesson-3",
+        "payload": {
+          "input": {
+            "language": "English",
+            "platform": "udemy",
+            "course": "Signals from scratch",
+            "lesson": "Aliasing",
+            "section": "2. Errors",
+            "existingSubjects": ["Engineering"],
+            "existingPaths": []
+          }
+        },
+        "state": "queued",
+        "attempts": 0,
+        "nextAt": 0,
+        "created": 1797789780000
+      }
+    ],
+    [
+      "upload:udemy:signals-101:01",
+      {
+        "id": "upload:udemy:signals-101:01",
+        "kind": "upload",
+        "courseKey": "udemy:signals-101",
+        "payload": {
+          "platform": "udemy",
+          "courseId": "signals-101",
+          "course": "Signals from scratch",
+          "section": { "number": "01", "name": "Waves", "title": "01 Waves" },
+          "sources": [
+            {
+              "part": 1,
+              "fileName": "01 Waves.md",
+              "markdown": "# Signals from scratch — 01 Waves\n\nStudy notes on one section of an online course, written by Lectrail for Gemini Notebook.\n\n- **Course:** Signals from scratch\n- **Platform:** Udemy\n- **Category:** Engineering\n- **Learning path:** Audio\n- **Section:** 01 Waves\n- **Lectures:**\n  - 01 Sampling a wave\n  - 02 Reading a spectrum\n\nTimes in square brackets, like [7:40], are moments in that lecture's video. Images are described in words in square brackets. Text under \"My notes\" is the learner's own, not the lecture's.\n\n## 01 Sampling a wave\n\n### Summary\n\nSampling keeps a wave as numbers taken at even steps.\n\n### Key ideas\n\n#### Even steps [0:00]\n\n- Samples are taken at even steps.\n\n[Image at 1:02: A wave with its samples]\n\n- The step is the period.\n\n```python\nrate = 1 / period\n```\n\nEvidence: lesson-1-c0, lesson-1-c1\n\n#### Half the rate [2:00]\n\n- $f < f_s / 2$ keeps the wave.\n\n_Edited by the learner; source references retained._\n\nEvidence: lesson-1-c2, lesson-1-f2\n\n### Key terms\n\n- **Period:** The time between two samples.\n\n### My notes\n\n_The learner's own words, not from the lecture._\n\nMy own line, with a Link and **bold**.\n\n## 02 Reading a spectrum\n\n### Summary\n\nA spectrum shows which tones a sound holds.\n\n### Key ideas\n\n#### Even steps [0:00]\n\n- Samples are taken at even steps.\n\n[Image at 1:02: A wave with its samples]\n\n- The step is the period.\n\n```python\nrate = 1 / period\n```\n\nEvidence: lesson-2-c0, lesson-2-c1\n\n#### Half the rate [2:00]\n\n- $f < f_s / 2$ keeps the wave.\n\nEvidence: lesson-2-c2, lesson-2-f2\n\n### Key terms\n\n- **Period:** The time between two samples.\n",
+              "hash": "5498737136736b3fc336c530114ded6316f5804ce0d51af711ed78a9605615f0",
+              "bytes": 1589,
+              "words": 272
+            }
+          ]
+        },
+        "state": "queued",
+        "attempts": 0,
+        "nextAt": 0,
+        "created": 1797789780000
+      }
+    ]
+  ],
+  "ledger": [
+    [
+      1,
+      {
+        "at": 1797789780000,
+        "provider": "claude",
+        "model": "claude-haiku-5-5",
+        "step": "draft",
+        "course": "Signals from scratch",
+        "courseId": "signals-101",
+        "lecture": "Sampling a wave",
+        "lectureId": "lesson-1",
+        "input": 1000,
+        "output": 200,
+        "cacheRead": 300,
+        "cacheWrite": 0,
+        "audioSeconds": 0,
+        "images": 0,
+        "cost": 0.000203,
+        "priced": true,
+        "id": 1
+      }
+    ],
+    [
+      2,
+      {
+        "at": 1797789781000,
+        "provider": "openai",
+        "model": "gpt-6-sol",
+        "step": "interval",
+        "course": "Signals from scratch",
+        "courseId": "signals-101",
+        "lecture": "Sampling a wave",
+        "lectureId": "lesson-1",
+        "input": 1001,
+        "output": 200,
+        "cacheRead": 300,
+        "cacheWrite": 0,
+        "audioSeconds": 0,
+        "images": 1,
+        "cost": 0.004062,
+        "priced": true,
+        "id": 2
+      }
+    ],
+    [
+      3,
+      {
+        "at": 1797789782000,
+        "provider": "claude",
+        "model": "claude-haiku-5-5",
+        "step": "organize",
+        "course": "Signals from scratch",
+        "courseId": "signals-101",
+        "lecture": "Sampling a wave",
+        "lectureId": "lesson-1",
+        "input": 1002,
+        "output": 200,
+        "cacheRead": 300,
+        "cacheWrite": 0,
+        "audioSeconds": 0,
+        "images": 2,
+        "cost": 0.00020319999999999998,
+        "priced": true,
+        "id": 3
+      }
+    ]
+  ],
+  "uploads": [
+    [
+      "udemy:signals-101",
+      {
+        "id": "udemy:signals-101",
+        "platform": "udemy",
+        "courseId": "signals-101",
+        "course": "Signals from scratch",
+        "notebook": {
+          "name": "notebooks/one",
+          "displayName": "Signals from scratch",
+          "createdAt": 1797789780000,
+          "url": "https://notebook.google.com/notebook/one"
+        },
+        "notebookPending": null,
+        "sections": {
+          "01": {
+            "number": "01",
+            "title": "01 Waves",
+            "state": "active",
+            "error": "",
+            "sources": [
+              {
+                "part": 1,
+                "fileName": "01 Waves.md",
+                "hash": "5498737136736b3fc336c530114ded6316f5804ce0d51af711ed78a9605615f0",
+                "bytes": 1589,
+                "words": 272,
+                "displayName": "Section 1 Waves",
+                "name": "notebooks/one/sources/one",
+                "state": "active",
+                "startedAt": 1797789780000,
+                "createdAt": 1797789780000,
+                "settledAt": 1797789780000
+              }
+            ],
+            "old": [],
+            "queuedAt": 1797789780000,
+            "uploadedAt": 1797789780000
+          }
+        },
+        "log": [{ "at": 1797789780000, "section": 1, "action": "upload", "result": "active" }],
+        "updated": 1797789780000
+      }
+    ]
+  ],
+  "vault": [
+    ["Learning/udemy/Signals from scratch/_attachments/lesson-1-f1.jpg", ""],
+    [
+      "Learning/udemy/Signals from scratch/01 - Sampling a wave.md",
+      "---\ncourse: \"Signals from scratch\"\ncategory: \"Engineering\"\nplatform: \"udemy\"\nsection: \"01 1. Waves\"\nlecture: \"01 Sampling a wave\"\nurl: \"https://www.udemy.com/course/signals-101/learn/lecture/101\"\nduration: \"5:00\"\ntags: [\"course/signals-from-scratch\",\"signals\",\"audio\"]\nstatus: \"final\"\nlesson: \"Sampling a wave\"\nsource: \"https://www.udemy.com/course/signals-101/learn/lecture/101\"\nsession_id: \"lesson-1\"\nsubject: \"Engineering\"\nlearning_path: \"Audio\"\nconcepts: [\"Sampling\"]\nwatched: true\nreviewed: true\nrevision: 3\ncoverage: 75\nseek_needs_lectrail: true\nupdated: \"2026-12-20T18:02:00.000Z\"\n---\n\n# Sampling a wave\n\n## Summary\n\nSampling keeps a wave as numbers taken at even steps.\n\n## Key ideas\n\n### Even steps [\\[0:00\\]](https://www.udemy.com/course/signals-101/learn/lecture/101#lt=0)\n\n- Samples are taken at even steps.\n\n![[lesson-1-f1.jpg|A wave with its samples]]\n\n[\\[1:02\\]](https://www.udemy.com/course/signals-101/learn/lecture/101#lt=62) *A wave with its samples*\n\n- The step is the period.\n\n```python\nrate = 1 / period\n```\n\nEvidence: lesson-1-c0, lesson-1-c1\n\n### Half the rate [\\[2:00\\]](https://www.udemy.com/course/signals-101/learn/lecture/101#lt=120)\n\n- $f < f_s / 2$ keeps the wave.\n\n_Edited by the learner; source references retained._\n\nEvidence: lesson-1-c2, lesson-1-f2\n\n## Key terms\n\n- **Period:** The time between two samples.\n\n## My notes\n\n<!-- lectrail:personal:start -->\nMy own line, with a [[Link]] and **bold**.\n<!-- lectrail:personal:end -->\n"
+    ],
+    [
+      "Learning/udemy/Signals from scratch/_Course.md",
+      "---\ncourse: \"Signals from scratch\"\ncourse_id: \"udemy:signals-101\"\nplatform: \"udemy\"\ncategory: \"Engineering\"\nlearning_path: \"Audio\"\nlectures_noted: 2\nlectures_known: 3\n---\n\n# Signals from scratch\n\n- **Platform:** Udemy\n- **Category:** Engineering\n- **Learning path:** Audio\n- **Progress:** 2 of 3 lectures noted\n\n## 01 Waves\n\n2 of 2 lectures noted\n\n- [01 Sampling a wave](01%20-%20Sampling%20a%20wave.md) · final\n- [02 Reading a spectrum](02%20-%20Reading%20a%20spectrum.md) · final\n\n## 02 Errors\n\n0 of 1 lecture noted\n\n- Aliasing\n\nLectrail rewrites this page each time it saves a lecture of this course: edit the lecture notes, not this page.\n"
+    ],
+    [
+      "Learning/udemy/Signals from scratch/_notebook/01 Waves.md",
+      "# Signals from scratch — 01 Waves\n\nStudy notes on one section of an online course, written by Lectrail for Gemini Notebook.\n\n- **Course:** Signals from scratch\n- **Platform:** Udemy\n- **Category:** Engineering\n- **Learning path:** Audio\n- **Section:** 01 Waves\n- **Lectures:**\n  - 01 Sampling a wave\n  - 02 Reading a spectrum\n\nTimes in square brackets, like [7:40], are moments in that lecture's video. Images are described in words in square brackets. Text under \"My notes\" is the learner's own, not the lecture's.\n\n## 01 Sampling a wave\n\n### Summary\n\nSampling keeps a wave as numbers taken at even steps.\n\n### Key ideas\n\n#### Even steps [0:00]\n\n- Samples are taken at even steps.\n\n[Image at 1:02: A wave with its samples]\n\n- The step is the period.\n\n```python\nrate = 1 / period\n```\n\nEvidence: lesson-1-c0, lesson-1-c1\n\n#### Half the rate [2:00]\n\n- $f < f_s / 2$ keeps the wave.\n\n_Edited by the learner; source references retained._\n\nEvidence: lesson-1-c2, lesson-1-f2\n\n### Key terms\n\n- **Period:** The time between two samples.\n\n### My notes\n\n_The learner's own words, not from the lecture._\n\nMy own line, with a Link and **bold**.\n\n## 02 Reading a spectrum\n\n### Summary\n\nA spectrum shows which tones a sound holds.\n\n### Key ideas\n\n#### Even steps [0:00]\n\n- Samples are taken at even steps.\n\n[Image at 1:02: A wave with its samples]\n\n- The step is the period.\n\n```python\nrate = 1 / period\n```\n\nEvidence: lesson-2-c0, lesson-2-c1\n\n#### Half the rate [2:00]\n\n- $f < f_s / 2$ keeps the wave.\n\nEvidence: lesson-2-c2, lesson-2-f2\n\n### Key terms\n\n- **Period:** The time between two samples.\n"
+    ],
+    ["Learning/udemy/Signals from scratch/_attachments/lesson-2-f1.jpg", ""],
+    [
+      "Learning/udemy/Signals from scratch/02 - Reading a spectrum.md",
+      "---\ncourse: \"Signals from scratch\"\ncategory: \"Engineering\"\nplatform: \"udemy\"\nsection: \"01 1. Waves\"\nlecture: \"02 Reading a spectrum\"\nurl: \"https://www.udemy.com/course/signals-101/learn/lecture/102\"\nduration: \"5:00\"\ntags: [\"course/signals-from-scratch\",\"signals\",\"audio\"]\nstatus: \"final\"\nlesson: \"Reading a spectrum\"\nsource: \"https://www.udemy.com/course/signals-101/learn/lecture/102\"\nsession_id: \"lesson-2\"\nsubject: \"Engineering\"\nlearning_path: \"Audio\"\nconcepts: [\"Sampling\"]\nwatched: false\nreviewed: false\nrevision: 1\ncoverage: 75\nseek_needs_lectrail: true\nupdated: \"2026-12-20T18:03:00.000Z\"\n---\n\n# Reading a spectrum\n\n## Summary\n\nA spectrum shows which tones a sound holds.\n\n## Key ideas\n\n### Even steps [\\[0:00\\]](https://www.udemy.com/course/signals-101/learn/lecture/102#lt=0)\n\n- Samples are taken at even steps.\n\n![[lesson-2-f1.jpg|A wave with its samples]]\n\n[\\[1:02\\]](https://www.udemy.com/course/signals-101/learn/lecture/102#lt=62) *A wave with its samples*\n\n- The step is the period.\n\n```python\nrate = 1 / period\n```\n\nEvidence: lesson-2-c0, lesson-2-c1\n\n### Half the rate [\\[2:00\\]](https://www.udemy.com/course/signals-101/learn/lecture/102#lt=120)\n\n- $f < f_s / 2$ keeps the wave.\n\nEvidence: lesson-2-c2, lesson-2-f2\n\n## Key terms\n\n- **Period:** The time between two samples.\n\n## My notes\n\n<!-- lectrail:personal:start -->\n\n<!-- lectrail:personal:end -->\n"
+    ]
+  ],
+  "lessons": {
+    "lesson-2": {
+      "markdown": "---\ncourse: \"Signals from scratch\"\ncategory: \"Engineering\"\nplatform: \"udemy\"\nsection: \"01 1. Waves\"\nlecture: \"02 Reading a spectrum\"\nurl: \"https://www.udemy.com/course/signals-101/learn/lecture/102\"\nduration: \"5:00\"\ntags: [\"course/signals-from-scratch\",\"signals\",\"audio\"]\nstatus: \"final\"\nlesson: \"Reading a spectrum\"\nsource: \"https://www.udemy.com/course/signals-101/learn/lecture/102\"\nsession_id: \"lesson-2\"\nsubject: \"Engineering\"\nlearning_path: \"Audio\"\nconcepts: [\"Sampling\"]\nwatched: false\nreviewed: false\nrevision: 1\ncoverage: 75\nseek_needs_lectrail: true\nupdated: \"2026-12-20T18:03:00.000Z\"\n---\n\n# Reading a spectrum\n\n## Summary\n\nA spectrum shows which tones a sound holds.\n\n## Key ideas\n\n### Even steps [\\[0:00\\]](https://www.udemy.com/course/signals-101/learn/lecture/102#lt=0)\n\n- Samples are taken at even steps.\n\n![[lesson-2-f1.jpg|A wave with its samples]]\n\n[\\[1:02\\]](https://www.udemy.com/course/signals-101/learn/lecture/102#lt=62) *A wave with its samples*\n\n- The step is the period.\n\n```python\nrate = 1 / period\n```\n\nEvidence: lesson-2-c0, lesson-2-c1\n\n### Half the rate [\\[2:00\\]](https://www.udemy.com/course/signals-101/learn/lecture/102#lt=120)\n\n- $f < f_s / 2$ keeps the wave.\n\nEvidence: lesson-2-c2, lesson-2-f2\n\n## Key terms\n\n- **Period:** The time between two samples.\n\n## My notes\n\n<!-- lectrail:personal:start -->\n\n<!-- lectrail:personal:end -->\n",
+      "place": {
+        "course": "Learning/udemy/Signals from scratch",
+        "folder": "Learning/udemy/Signals from scratch",
+        "name": "02 - Reading a spectrum"
+      }
+    },
+    "lesson-1": {
+      "markdown": "---\ncourse: \"Signals from scratch\"\ncategory: \"Engineering\"\nplatform: \"udemy\"\nsection: \"01 1. Waves\"\nlecture: \"01 Sampling a wave\"\nurl: \"https://www.udemy.com/course/signals-101/learn/lecture/101\"\nduration: \"5:00\"\ntags: [\"course/signals-from-scratch\",\"signals\",\"audio\"]\nstatus: \"final\"\nlesson: \"Sampling a wave\"\nsource: \"https://www.udemy.com/course/signals-101/learn/lecture/101\"\nsession_id: \"lesson-1\"\nsubject: \"Engineering\"\nlearning_path: \"Audio\"\nconcepts: [\"Sampling\"]\nwatched: true\nreviewed: true\nrevision: 3\ncoverage: 75\nseek_needs_lectrail: true\nupdated: \"2026-12-20T18:02:00.000Z\"\n---\n\n# Sampling a wave\n\n## Summary\n\nSampling keeps a wave as numbers taken at even steps.\n\n## Key ideas\n\n### Even steps [\\[0:00\\]](https://www.udemy.com/course/signals-101/learn/lecture/101#lt=0)\n\n- Samples are taken at even steps.\n\n![[lesson-1-f1.jpg|A wave with its samples]]\n\n[\\[1:02\\]](https://www.udemy.com/course/signals-101/learn/lecture/101#lt=62) *A wave with its samples*\n\n- The step is the period.\n\n```python\nrate = 1 / period\n```\n\nEvidence: lesson-1-c0, lesson-1-c1\n\n### Half the rate [\\[2:00\\]](https://www.udemy.com/course/signals-101/learn/lecture/101#lt=120)\n\n- $f < f_s / 2$ keeps the wave.\n\n_Edited by the learner; source references retained._\n\nEvidence: lesson-1-c2, lesson-1-f2\n\n## Key terms\n\n- **Period:** The time between two samples.\n\n## My notes\n\n<!-- lectrail:personal:start -->\nMy own line, with a [[Link]] and **bold**.\n<!-- lectrail:personal:end -->\n",
+      "place": {
+        "course": "Learning/udemy/Signals from scratch",
+        "folder": "Learning/udemy/Signals from scratch",
+        "name": "01 - Sampling a wave"
+      }
+    },
+    "doc-1": {
+      "markdown": "",
+      "place": {
+        "course": "Learning/local/Independent learning",
+        "folder": "Learning/local/Independent learning",
+        "name": "01 - Handout"
+      }
+    },
+    "video-1": {
+      "markdown": "",
+      "place": {
+        "course": "Learning/youtube/A standalone video",
+        "folder": "Learning/youtube/A standalone video",
+        "name": "01 - A standalone video"
+      }
+    },
+    "lesson-3": {
+      "markdown": "",
+      "place": {
+        "course": "Learning/udemy/Signals from scratch",
+        "folder": "Learning/udemy/Signals from scratch",
+        "name": "01 - Aliasing"
+      }
+    }
+  },
+  "backup": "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"
+}

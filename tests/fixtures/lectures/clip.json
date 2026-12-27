@@ -1,0 +1,186 @@
+{
+  "about": "A 35-second screen clip: creating an account, shown on three screens. Written for Lectrail's note-quality tests; the service, transcript and frames are invented. The answer is the target a good model should return, not a recorded model response.",
+  "session": {
+    "id": "lecture-clip",
+    "course": "Python for Data Work",
+    "courseId": "python-for-data-work",
+    "lesson": "Create your sandbox account",
+    "lessonId": "41000003",
+    "platform": "udemy",
+    "order": 3,
+    "url": "https://www.udemy.com/course/python-for-data-work/learn/lecture/41000003#overview",
+    "duration": 38,
+    "subject": "Programming",
+    "updated": "2026-11-30T13:00:00.000Z"
+  },
+  "settings": {
+    "language": "English",
+    "detail": "detailed",
+    "screenshotPolicy": "Keep code, diagrams, equations, worked examples, and informative slides. Ignore talking heads, repeated slides, loading screens, and controls.",
+    "extraInstructions": "Explain each idea clearly with the examples the lecture uses."
+  },
+  "cues": [
+    {
+      "id": "clip-c01",
+      "start": 3,
+      "end": 7,
+      "text": "So here I'm on the sandbox sign-in page.",
+      "source": "player captions"
+    },
+    {
+      "id": "clip-c02",
+      "start": 7,
+      "end": 12,
+      "text": "If you already have an account, you just type in your email and press Continue.",
+      "source": "player captions"
+    },
+    {
+      "id": "clip-c03",
+      "start": 12,
+      "end": 17,
+      "text": "If you don't, click Create account down here.",
+      "source": "player captions"
+    },
+    {
+      "id": "clip-c04",
+      "start": 17,
+      "end": 23,
+      "text": "It asks whether the account is for yourself, for a class you teach, or for a company team.",
+      "source": "player captions"
+    },
+    {
+      "id": "clip-c05",
+      "start": 23,
+      "end": 28,
+      "text": "I'll choose for myself, and then it asks for a few details, starting with your name.",
+      "source": "player captions"
+    },
+    {
+      "id": "clip-c06",
+      "start": 28,
+      "end": 32,
+      "text": "I won't go through every step, it's very quick.",
+      "source": "player captions"
+    },
+    {
+      "id": "clip-c07",
+      "start": 32,
+      "end": 36,
+      "text": "The account is free, and you need one to run the exercises in this course.",
+      "source": "player captions"
+    },
+    {
+      "id": "clip-c08",
+      "start": 36,
+      "end": 38,
+      "text": "So do that before the next lecture.",
+      "source": "player captions"
+    }
+  ],
+  "frames": [
+    {
+      "id": "frame-clip-004",
+      "seconds": 4,
+      "kind": "screen",
+      "shows": "Sandbox sign-in page: an 'Email' field, a 'Continue' button and a 'Create account' link below."
+    },
+    {
+      "id": "frame-clip-018",
+      "seconds": 18,
+      "kind": "screen",
+      "shows": "'Who is this account for?' with three options: For myself, For a class I teach, For my company's team."
+    },
+    {
+      "id": "frame-clip-027",
+      "seconds": 27,
+      "kind": "screen",
+      "shows": "'Your name' form: First name, Last name (optional), a 'Next' button."
+    }
+  ],
+  "answers": [
+    {
+      "sections": [
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Creating a sandbox account",
+          "body": "- **Already have an account:** on the sign-in page, enter your email and press **Continue**.\n- **No account yet:** choose **Create account**, below the Continue button.\n- Choose who the account is for: **For myself**, **For a class I teach** or **For my company's team**.\n- Enter your details, starting with your name: **First name** and an optional **Last name**, then **Next**.\n- The account is **free**, and you need one to run the course exercises.",
+          "evidenceIds": ["c1", "c2", "c3", "c4", "c5", "c7", "f1", "f2", "f3"]
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "f2",
+          "caption": "Account type choice: myself, a class I teach, or my company's team",
+          "sectionId": "n1"
+        }
+      ],
+      "skipped": ["c6", "c8"],
+      "summary": "Running the course exercises needs a free sandbox account. With an account, sign in with your email; without one, create an account, choose who it is for and enter your name.",
+      "questions": [],
+      "uncertainties": []
+    }
+  ],
+  "rewrite": {
+    "sections": [{ "heading": "Signing in or creating a sandbox account", "lines": ["s1.1-5"] }],
+    "repeats": [],
+    "summary": "Running the course exercises needs a free sandbox account. With an account, sign in with your email; without one, create an account, choose who it is for and enter your name.",
+    "questions": [
+      "What do you need to run the course exercises, and how do you get it without an account?"
+    ]
+  },
+  "interval": {
+    "answers": [
+      {
+        "sections": [
+          {
+            "action": "new",
+            "id": "n1",
+            "heading": "Creating a sandbox account",
+            "body": "- **Already have an account:** on the sign-in page, enter your email and press **Continue**.\n- **No account yet:** choose **Create account**, below the Continue button.\n- Choose who the account is for: **For myself**, **For a class I teach** or **For my company's team**.\n- Enter your details, starting with your name: **First name** and an optional **Last name**, then **Next**.\n- The account is **free**, and you need one to run the course exercises.",
+            "evidenceIds": ["c1", "c2", "c3", "c4", "c5", "c7", "f1", "f2", "f3"]
+          }
+        ],
+        "screenshots": [
+          {
+            "id": "f2",
+            "caption": "Account type choice: myself, a class I teach, or my company's team",
+            "sectionId": "n1"
+          }
+        ],
+        "skipped": ["c6", "c8"],
+        "summary": "Running the course exercises needs a free sandbox account. With an account, sign in with your email; without one, create an account, choose who it is for and enter your name.",
+        "questions": [],
+        "uncertainties": []
+      }
+    ]
+  },
+  "cleanup": {
+    "realtime": {
+      "sections": [{ "heading": "Signing in or creating a sandbox account", "lines": ["s1.1-5"] }],
+      "repeats": [],
+      "terms": [
+        {
+          "term": "Sandbox account",
+          "definition": "The free account you need to run the course exercises."
+        }
+      ],
+      "tags": ["sandbox-account", "sign-up", "course-setup"],
+      "summary": "Running the course exercises needs a free sandbox account. With an account, sign in with your email; without one, create an account, choose who it is for and enter your name.",
+      "questions": []
+    },
+    "interval": {
+      "sections": [{ "heading": "Signing in or creating a sandbox account", "lines": ["s1.1-5"] }],
+      "repeats": [],
+      "terms": [
+        {
+          "term": "Sandbox account",
+          "definition": "The free account you need to run the course exercises."
+        }
+      ],
+      "tags": ["sandbox-account", "sign-up", "course-setup"],
+      "summary": "Running the course exercises needs a free sandbox account. With an account, sign in with your email; without one, create an account, choose who it is for and enter your name.",
+      "questions": []
+    }
+  }
+}

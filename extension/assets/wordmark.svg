@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110.68 32" role="img" aria-label="Lectrail">
+  <!-- Lectrail lockup: the Seam mark (extension/assets/mark.svg, 32 units) and the wordmark.
+       The letters are original outlines drawn for Lectrail, not a font: cap height 16 units,
+       centered on the mark, 8 units from it. Graphite on light, light ink on dark. -->
+  <style>.word{fill:#16181D}@media (prefers-color-scheme:dark){.word{fill:#E8EAED}}</style>
+  <defs>
+    <linearGradient id="video" x1="0" y1="1" x2="0" y2="31" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#343B47"/>
+      <stop offset="1" stop-color="#14171C"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="1" x2="0" y2="31" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBFAF6"/>
+      <stop offset="1" stop-color="#F3F1EA"/>
+    </linearGradient>
+    <linearGradient id="play" x1="0" y1="5" x2="0" y2="25" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D9DEE5"/>
+    </linearGradient>
+    <linearGradient id="highlight" x1="0" y1="12" x2="0" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFEB8A"/>
+      <stop offset=".5" stop-color="#FFD43B"/>
+      <stop offset="1" stop-color="#F2B200"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="11" cy="15" r="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <path id="tri" d="M6,6.6Q6,5 7.38,5.81L22.31,14.59Q23,15 22.31,15.41L7.38,24.19Q6,25 6,23.4Z"/>
+    <clipPath id="videoPane"><path d="M7,1H18V31H7A6,6 0 0 1 1,25V7A6,6 0 0 1 7,1Z"/></clipPath>
+    <clipPath id="paperPane"><path d="M18,1H25A6,6 0 0 1 31,7V25A6,6 0 0 1 25,31H18Z"/></clipPath>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="#828C9B"/>
+  <path d="M7,1H18V31H7A6,6 0 0 1 1,25V7A6,6 0 0 1 7,1Z" fill="url(#video)"/>
+  <rect x="1" y="1" width="17" height="30" fill="url(#glow)" clip-path="url(#videoPane)"/>
+  <path d="M18,1H25A6,6 0 0 1 31,7V25A6,6 0 0 1 25,31H18Z" fill="url(#paper)"/>
+  <g fill="#A6ADB8">
+    <rect x="20" y="4" width="8" height="2" rx="1"/>
+    <rect x="20" y="8" width="5" height="2" rx="1"/>
+    <rect x="20" y="20" width="9" height="2" rx="1"/>
+    <rect x="20" y="24" width="6" height="2" rx="1"/>
+  </g>
+  <path d="M18,12H27.5A1.5,1.5 0 0 1 29,13.5V16.5A1.5,1.5 0 0 1 27.5,18H18Z" fill="url(#highlight)"/>
+  <use href="#tri" fill="url(#play)" clip-path="url(#videoPane)"/>
+  <g fill="#1B1F26" clip-path="url(#paperPane)">
+    <use href="#tri"/>
+    <path d="M18,14H26A1,1 0 0 1 26,16H18Z"/>
+  </g>
+  <path class="word" transform="translate(40 8) scale(0.228571)" d="M0,0H12.5V57.5H38V70H0ZM84.54,62.37A26.7,26.7 0 1 1 91.4,44.5L78.9,44.5A14.2,14.2 0 1 0 75.25,54ZM44.25,37.75H91.4V50.25H44.25ZM142.94,62.37A26.7,26.7 0 1 1 142.94,26.63L133.65,35A14.2,14.2 0 1 0 133.65,54ZM158.8,8H171.3V70H158.8ZM149.8,19H181.3V31.5H149.8ZM184.3,19H196.8V70H184.3ZM184.3,39.05A21.25,21.25 0 0 1 215.53,20.29L209.66,31.32A8.75,8.75 0 0 0 196.8,39.05ZM216.8,44.5A26.7,26.7 0 1 1 270.2,44.5A26.7,26.7 0 1 1 216.8,44.5ZM229.3,44.5A14.2,14.2 0 1 0 257.7,44.5A14.2,14.2 0 1 0 229.3,44.5ZM257.7,17.8H270.2V70H257.7ZM277.2,19H289.7V70H277.2ZM277.25,4.5A6.2,6.2 0 1 1 289.65,4.5A6.2,6.2 0 1 1 277.25,4.5ZM296.7,-1.5H309.2V70H296.7Z"/>
+</svg>

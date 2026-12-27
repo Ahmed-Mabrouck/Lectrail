@@ -1,0 +1,184 @@
+<!doctype html>
+<!-- A YouTube-shaped page for a video on its own, with the transcript panel open (one row per line
+     with its time) and the player drawing automatic captions that roll: two lines, the newest
+     growing a word at a time, each new line repeating the previous one's words as it scrolls.
+     window.closePanel() removes the panel's rows and window.openPanel() restores them; the page
+     never opens either itself. The player's media is 40 s of silence made in the page. The title
+     and the words are invented. Selectors are modelled on YouTube from memory: UNVERIFIED. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Cleaning a Messy Export - YouTube</title>
+    <style>
+      body { margin: 0; font: 14px sans-serif; }
+      #movie_player { position: relative; width: 854px; height: 480px; background: #000; }
+      video { display: block; width: 854px; height: 480px; }
+      .ytp-caption-window-container { position: absolute; bottom: 40px; left: 0; right: 0; color: #fff; text-align: center; }
+      .ytp-caption-segment { display: block; background: #000; }
+    </style>
+  </head>
+  <body>
+    <div id="movie_player" class="html5-video-player">
+      <video muted playsinline width="854" height="480"></video>
+      <div class="ytp-caption-window-container"></div>
+    </div>
+    <h1 class="ytd-watch-metadata">Cleaning a Messy Export</h1>
+    <div id="panel">
+      <div id="rows">
+        <ytd-transcript-segment-renderer>
+          <div class="segment-timestamp">0:00</div>
+          <yt-formatted-string class="segment-text">Welcome back to the course on spreadsheet skills.</yt-formatted-string>
+        </ytd-transcript-segment-renderer>
+        <ytd-transcript-segment-renderer>
+          <div class="segment-timestamp">0:02</div>
+          <yt-formatted-string class="segment-text">Today we clean a messy export from a store.</yt-formatted-string>
+        </ytd-transcript-segment-renderer>
+        <ytd-transcript-segment-renderer>
+          <div class="segment-timestamp">0:04</div>
+          <yt-formatted-string class="segment-text">First, open the file and look at the columns.</yt-formatted-string>
+        </ytd-transcript-segment-renderer>
+        <ytd-transcript-segment-renderer>
+          <div class="segment-timestamp">0:06</div>
+          <yt-formatted-string class="segment-text">Some dates are text, and some are real dates.</yt-formatted-string>
+        </ytd-transcript-segment-renderer>
+        <ytd-transcript-segment-renderer>
+          <div class="segment-timestamp">0:08</div>
+          <yt-formatted-string class="segment-text">We convert them all to one format.</yt-formatted-string>
+        </ytd-transcript-segment-renderer>
+        <ytd-transcript-segment-renderer>
+          <div class="segment-timestamp">0:10</div>
+          <yt-formatted-string class="segment-text">Next, trim the extra spaces around each name.</yt-formatted-string>
+        </ytd-transcript-segment-renderer>
+        <ytd-transcript-segment-renderer>
+          <div class="segment-timestamp">0:12</div>
+          <yt-formatted-string class="segment-text">Duplicates are the next problem to solve.</yt-formatted-string>
+        </ytd-transcript-segment-renderer>
+        <ytd-transcript-segment-renderer>
+          <div class="segment-timestamp">0:14</div>
+          <yt-formatted-string class="segment-text">Sort by customer, then mark the repeated rows.</yt-formatted-string>
+        </ytd-transcript-segment-renderer>
+        <ytd-transcript-segment-renderer>
+          <div class="segment-timestamp">0:16</div>
+          <yt-formatted-string class="segment-text">Check each pair before you delete anything.</yt-formatted-string>
+        </ytd-transcript-segment-renderer>
+        <ytd-transcript-segment-renderer>
+          <div class="segment-timestamp">0:18</div>
+          <yt-formatted-string class="segment-text">Blank cells need a decision, not a guess.</yt-formatted-string>
+        </ytd-transcript-segment-renderer>
+        <ytd-transcript-segment-renderer>
+          <div class="segment-timestamp">0:20</div>
+          <yt-formatted-string class="segment-text">Fill them from the row above when that is safe.</yt-formatted-string>
+        </ytd-transcript-segment-renderer>
+        <ytd-transcript-segment-renderer>
+          <div class="segment-timestamp">0:22</div>
+          <yt-formatted-string class="segment-text">Otherwise leave them empty and note why.</yt-formatted-string>
+        </ytd-transcript-segment-renderer>
+        <ytd-transcript-segment-renderer>
+          <div class="segment-timestamp">0:24</div>
+          <yt-formatted-string class="segment-text">Totals should match the original report.</yt-formatted-string>
+        </ytd-transcript-segment-renderer>
+        <ytd-transcript-segment-renderer>
+          <div class="segment-timestamp">0:26</div>
+          <yt-formatted-string class="segment-text">Add a check cell that compares the two sums.</yt-formatted-string>
+        </ytd-transcript-segment-renderer>
+        <ytd-transcript-segment-renderer>
+          <div class="segment-timestamp">0:28</div>
+          <yt-formatted-string class="segment-text">If they differ, undo the last step and look again.</yt-formatted-string>
+        </ytd-transcript-segment-renderer>
+        <ytd-transcript-segment-renderer>
+          <div class="segment-timestamp">0:30</div>
+          <yt-formatted-string class="segment-text">Keep a copy of the raw file untouched.</yt-formatted-string>
+        </ytd-transcript-segment-renderer>
+        <ytd-transcript-segment-renderer>
+          <div class="segment-timestamp">0:32</div>
+          <yt-formatted-string class="segment-text">Name each sheet by what it holds.</yt-formatted-string>
+        </ytd-transcript-segment-renderer>
+        <ytd-transcript-segment-renderer>
+          <div class="segment-timestamp">0:34</div>
+          <yt-formatted-string class="segment-text">Colour only the cells that need attention.</yt-formatted-string>
+        </ytd-transcript-segment-renderer>
+        <ytd-transcript-segment-renderer>
+          <div class="segment-timestamp">0:36</div>
+          <yt-formatted-string class="segment-text">Finally, save the file with today's date in its name.</yt-formatted-string>
+        </ytd-transcript-segment-renderer>
+        <ytd-transcript-segment-renderer>
+          <div class="segment-timestamp">0:38</div>
+          <yt-formatted-string class="segment-text">That is the whole cleaning routine, start to finish.</yt-formatted-string>
+        </ytd-transcript-segment-renderer>
+      </div>
+    </div>
+    <script>
+      const video = document.querySelector('video');
+      // 40 s of silent 8 kHz 16-bit mono PCM.
+      const silence = seconds => {
+        const rate = 8000,
+          bytes = rate * 2 * seconds,
+          wav = new DataView(new ArrayBuffer(44 + bytes));
+        const text = (at, value) =>
+          [...value].forEach((c, i) => wav.setUint8(at + i, c.charCodeAt(0)));
+        text(0, 'RIFF');
+        wav.setUint32(4, 36 + bytes, true);
+        text(8, 'WAVEfmt ');
+        wav.setUint32(16, 16, true);
+        wav.setUint16(20, 1, true);
+        wav.setUint16(22, 1, true);
+        wav.setUint32(24, rate, true);
+        wav.setUint32(28, rate * 2, true);
+        wav.setUint16(32, 2, true);
+        wav.setUint16(34, 16, true);
+        text(36, 'data');
+        wav.setUint32(40, bytes, true);
+        return URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
+      };
+      video.src = silence(40);
+      const rows = document.getElementById('rows'),
+        saved = rows.cloneNode(true);
+      window.closePanel = () => rows.replaceChildren();
+      window.openPanel = () => rows.replaceChildren(...saved.cloneNode(true).children);
+      // Line i is said from 2 i s, a word every 0.2 s; the box shows the last two lines said.
+      const lines = [
+        "Welcome back to the course on spreadsheet skills.",
+        "Today we clean a messy export from a store.",
+        "First, open the file and look at the columns.",
+        "Some dates are text, and some are real dates.",
+        "We convert them all to one format.",
+        "Next, trim the extra spaces around each name.",
+        "Duplicates are the next problem to solve.",
+        "Sort by customer, then mark the repeated rows.",
+        "Check each pair before you delete anything.",
+        "Blank cells need a decision, not a guess.",
+        "Fill them from the row above when that is safe.",
+        "Otherwise leave them empty and note why.",
+        "Totals should match the original report.",
+        "Add a check cell that compares the two sums.",
+        "If they differ, undo the last step and look again.",
+        "Keep a copy of the raw file untouched.",
+        "Name each sheet by what it holds.",
+        "Colour only the cells that need attention.",
+        "Finally, save the file with today's date in its name.",
+        "That is the whole cleaning routine, start to finish."
+      ];
+      const box = document.querySelector('.ytp-caption-window-container');
+      const draw = () => {
+        const t = video.currentTime,
+          said = lines
+            .map((text, i) => ({
+              start: 2 * i,
+              words: text.split(' ').slice(0, Math.floor((t - 2 * i) / 0.2) + 1)
+            }))
+            .filter(line => line.start <= t && line.words.length)
+            .slice(-2);
+        box.replaceChildren(
+          ...said.map(line => {
+            const segment = document.createElement('span');
+            segment.className = 'ytp-caption-segment';
+            segment.textContent = line.words.join(' ');
+            return segment;
+          })
+        );
+      };
+      video.addEventListener('timeupdate', draw);
+      setInterval(draw, 100);
+    </script>
+  </body>
+</html>

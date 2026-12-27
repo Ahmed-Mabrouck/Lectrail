@@ -1,0 +1,1006 @@
+{
+  "udemy-lecture.html": {
+    "video": true,
+    "platform": "udemy",
+    "url": "https://www.udemy.com/course/gemini-notebook/learn/lecture/5#overview",
+    "courseId": "gemini-notebook",
+    "course": "Gemini Notebook: The Ultimate in AI NoteTaking (2026)",
+    "lesson": "Adding sources",
+    "lessonProvisional": false,
+    "module": "Notebook basics",
+    "sectionNumber": 2,
+    "lectureNumber": 5,
+    "lectureInSection": 2,
+    "outline": [],
+    "sections": [
+      {
+        "number": 1,
+        "title": "Introduction",
+        "count": 3,
+        "lectures": [
+          { "title": "Introduction", "number": 1, "lectureNumber": 1, "url": "", "current": false },
+          {
+            "title": "What Gemini Notebook is",
+            "number": 2,
+            "lectureNumber": 2,
+            "url": "",
+            "current": false
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Notebook basics",
+        "count": 4,
+        "lectures": [
+          {
+            "title": "Creating a notebook",
+            "number": 1,
+            "lectureNumber": 4,
+            "url": "",
+            "current": false
+          },
+          { "title": "Adding sources", "number": 2, "lectureNumber": 5, "url": "", "current": true }
+        ]
+      },
+      { "number": 3, "title": "Notes in Obsidian", "count": 5, "lectures": [] }
+    ],
+    "viewport": { "width": 390, "height": 900 },
+    "iframes": [],
+    "seconds": "number",
+    "duration": null,
+    "paused": false,
+    "rate": 1,
+    "protected": false,
+    "ad": false,
+    "cues": [],
+    "rect": { "x": 0, "y": 136, "width": 960, "height": 540 }
+  },
+  "udemy-docked.html": {
+    "video": true,
+    "platform": "udemy",
+    "url": "https://www.udemy.com/course/gemini-notebook/learn/lecture/6",
+    "courseId": "gemini-notebook",
+    "course": "Gemini Notebook: The Ultimate in AI NoteTaking (2026)",
+    "lesson": "Adding sources",
+    "lessonProvisional": true,
+    "module": "",
+    "sectionNumber": null,
+    "lectureNumber": null,
+    "lectureInSection": null,
+    "outline": [],
+    "sections": [],
+    "viewport": { "width": 390, "height": 900 },
+    "iframes": [],
+    "seconds": "number",
+    "duration": null,
+    "paused": true,
+    "rate": 1,
+    "protected": false,
+    "ad": false,
+    "cues": [],
+    "rect": { "x": 0, "y": 153.875, "width": 390, "height": 150 }
+  },
+  "udemy-late.html": {
+    "video": true,
+    "platform": "udemy",
+    "url": "https://www.udemy.com/course/home-energy-audits/learn/lecture/52000001#overview",
+    "courseId": "home-energy-audits",
+    "course": "Home Energy Audits",
+    "lesson": "Home Energy Audits",
+    "lessonProvisional": true,
+    "module": "",
+    "sectionNumber": null,
+    "lectureNumber": null,
+    "lectureInSection": null,
+    "outline": [],
+    "sections": [
+      {
+        "number": 1,
+        "title": "Getting started",
+        "count": null,
+        "lectures": [
+          {
+            "title": "Welcome to the course",
+            "number": 1,
+            "lectureNumber": 1,
+            "url": "",
+            "current": false
+          },
+          {
+            "title": "The tools you need",
+            "number": 2,
+            "lectureNumber": 2,
+            "url": "",
+            "current": false
+          }
+        ]
+      }
+    ],
+    "viewport": { "width": 390, "height": 900 },
+    "iframes": [],
+    "seconds": "number",
+    "duration": null,
+    "paused": false,
+    "rate": 1,
+    "protected": false,
+    "ad": false,
+    "cues": [],
+    "rect": { "x": 0, "y": 56, "width": 960, "height": 540 }
+  },
+  "udemy-late.html, sidebar marked": {
+    "video": true,
+    "platform": "udemy",
+    "url": "https://www.udemy.com/course/home-energy-audits/learn/lecture/52000001#overview",
+    "courseId": "home-energy-audits",
+    "course": "Home Energy Audits",
+    "lesson": "Welcome to the course",
+    "lessonProvisional": false,
+    "module": "Getting started",
+    "sectionNumber": 1,
+    "lectureNumber": 1,
+    "lectureInSection": 1,
+    "outline": [],
+    "sections": [
+      {
+        "number": 1,
+        "title": "Getting started",
+        "count": null,
+        "lectures": [
+          {
+            "title": "Welcome to the course",
+            "number": 1,
+            "lectureNumber": 1,
+            "url": "",
+            "current": true
+          },
+          {
+            "title": "The tools you need",
+            "number": 2,
+            "lectureNumber": 2,
+            "url": "",
+            "current": false
+          }
+        ]
+      }
+    ],
+    "viewport": { "width": 390, "height": 900 },
+    "iframes": [],
+    "seconds": "number",
+    "duration": null,
+    "paused": false,
+    "rate": 1,
+    "protected": false,
+    "ad": false,
+    "cues": [],
+    "rect": { "x": 0, "y": 56, "width": 960, "height": 540 }
+  },
+  "coursera-lecture.html": {
+    "video": true,
+    "platform": "coursera",
+    "url": "https://www.coursera.org/learn/machine-learning/lecture/abc/welcome",
+    "courseId": "machine-learning",
+    "course": "Machine Learning Specialization",
+    "lesson": "Welcome to the course",
+    "lessonProvisional": false,
+    "module": "Introduction to machine learning",
+    "sectionNumber": 1,
+    "lectureNumber": null,
+    "lectureInSection": 1,
+    "outline": [
+      {
+        "title": "Welcome to the course",
+        "url": "https://www.coursera.org/learn/machine-learning/lecture/abc/welcome",
+        "order": 1
+      },
+      {
+        "title": "What is machine learning?",
+        "url": "https://www.coursera.org/learn/machine-learning/lecture/def/what-is-ml",
+        "order": 2
+      },
+      {
+        "title": "Linear regression",
+        "url": "https://www.coursera.org/learn/machine-learning/lecture/ghi/regression",
+        "order": 3
+      }
+    ],
+    "sections": [
+      {
+        "number": 1,
+        "title": "Introduction to machine learning",
+        "count": null,
+        "lectures": [
+          {
+            "title": "Welcome to the course",
+            "number": 1,
+            "lectureNumber": null,
+            "url": "https://www.coursera.org/learn/machine-learning/lecture/abc/welcome",
+            "current": true
+          },
+          {
+            "title": "What is machine learning?",
+            "number": 2,
+            "lectureNumber": null,
+            "url": "https://www.coursera.org/learn/machine-learning/lecture/def/what-is-ml",
+            "current": false
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Supervised learning",
+        "count": null,
+        "lectures": [
+          {
+            "title": "Linear regression",
+            "number": 1,
+            "lectureNumber": null,
+            "url": "https://www.coursera.org/learn/machine-learning/lecture/ghi/regression",
+            "current": false
+          }
+        ]
+      }
+    ],
+    "viewport": { "width": 390, "height": 900 },
+    "iframes": [],
+    "seconds": "number",
+    "duration": null,
+    "paused": true,
+    "rate": 1,
+    "protected": false,
+    "ad": false,
+    "cues": [],
+    "rect": { "x": 8, "y": 195.875, "width": 640, "height": 360 }
+  },
+  "coursera-lecture-2026.html": {
+    "video": true,
+    "platform": "coursera",
+    "url": "https://www.coursera.org/learn/window-box-herbs/lecture/d3E4f/which-window-has-the-light",
+    "courseId": "window-box-herbs",
+    "course": "Window Box Herbs",
+    "lesson": "Which window has the light?",
+    "lessonProvisional": false,
+    "module": "Choose your herbs",
+    "sectionNumber": 1,
+    "lectureNumber": null,
+    "lectureInSection": 2,
+    "outline": [
+      {
+        "title": "Choosing your herbs",
+        "url": "https://www.coursera.org/learn/window-box-herbs/lecture/a1B2c/choosing-your-herbs",
+        "order": 1
+      },
+      {
+        "title": "Which window has the light?",
+        "url": "https://www.coursera.org/learn/window-box-herbs/lecture/d3E4f/which-window-has-the-light",
+        "order": 2
+      },
+      {
+        "title": "Nadia, what do you grow at home?",
+        "url": "https://www.coursera.org/learn/window-box-herbs/lecture/j7K8l/nadia-what-do-you-grow-at-home",
+        "order": 3
+      },
+      {
+        "title": "Soil, stones and drainage",
+        "url": "https://www.coursera.org/learn/window-box-herbs/lecture/p1Q2r/soil-stones-and-drainage",
+        "order": 4
+      }
+    ],
+    "sections": [
+      {
+        "number": 1,
+        "title": "Choose your herbs",
+        "count": null,
+        "lectures": [
+          {
+            "title": "Choosing your herbs",
+            "number": 1,
+            "lectureNumber": null,
+            "url": "https://www.coursera.org/learn/window-box-herbs/lecture/a1B2c/choosing-your-herbs",
+            "current": false
+          },
+          {
+            "title": "Which window has the light?",
+            "number": 2,
+            "lectureNumber": null,
+            "url": "https://www.coursera.org/learn/window-box-herbs/lecture/d3E4f/which-window-has-the-light",
+            "current": true
+          },
+          {
+            "title": "Nadia, what do you grow at home?",
+            "number": 3,
+            "lectureNumber": null,
+            "url": "https://www.coursera.org/learn/window-box-herbs/lecture/j7K8l/nadia-what-do-you-grow-at-home",
+            "current": false
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Fill the box",
+        "count": null,
+        "lectures": [
+          {
+            "title": "Soil, stones and drainage",
+            "number": 1,
+            "lectureNumber": null,
+            "url": "https://www.coursera.org/learn/window-box-herbs/lecture/p1Q2r/soil-stones-and-drainage",
+            "current": false
+          }
+        ]
+      },
+      { "number": 3, "title": "Keep it going", "count": null, "lectures": [] }
+    ],
+    "viewport": { "width": 390, "height": 900 },
+    "iframes": [],
+    "seconds": "number",
+    "duration": null,
+    "paused": true,
+    "rate": 1,
+    "protected": false,
+    "ad": false,
+    "cues": [],
+    "rect": { "x": 8, "y": 530.03125, "width": 640, "height": 360 }
+  },
+  "udemy-captions.html": {
+    "video": true,
+    "platform": "udemy",
+    "url": "https://www.udemy.com/course/home-energy-audits/learn/lecture/52000002",
+    "courseId": "home-energy-audits",
+    "course": "Home Energy Audits",
+    "lesson": "How heat pumps work",
+    "lessonProvisional": false,
+    "module": "",
+    "sectionNumber": null,
+    "lectureNumber": null,
+    "lectureInSection": null,
+    "outline": [],
+    "sections": [],
+    "viewport": { "width": 390, "height": 900 },
+    "iframes": [],
+    "seconds": "number",
+    "duration": 40,
+    "paused": true,
+    "rate": 1,
+    "protected": false,
+    "ad": false,
+    "cues": [],
+    "rect": { "x": 0, "y": 133.59375, "width": 960, "height": 540 }
+  },
+  "youtube-playlist.html": {
+    "video": true,
+    "platform": "youtube",
+    "url": "https://www.youtube.com/watch?v=abc&list=PL1&index=3",
+    "courseId": "PL1",
+    "course": "Deep Learning Course",
+    "lesson": "Lecture 3: Gradients",
+    "lessonProvisional": false,
+    "module": "",
+    "sectionNumber": 1,
+    "lectureNumber": 3,
+    "lectureInSection": 3,
+    "outline": [
+      {
+        "title": "Lecture 1: Overview",
+        "url": "https://www.youtube.com/watch?v=a1&list=PL1&index=1",
+        "order": 1
+      },
+      {
+        "title": "Lecture 2: Losses",
+        "url": "https://www.youtube.com/watch?v=a2&list=PL1&index=2",
+        "order": 2
+      },
+      {
+        "title": "Lecture 3: Gradients",
+        "url": "https://www.youtube.com/watch?v=abc&list=PL1&index=3",
+        "order": 3
+      }
+    ],
+    "sections": [
+      {
+        "number": 1,
+        "title": "",
+        "count": null,
+        "lectures": [
+          {
+            "title": "Lecture 1: Overview",
+            "number": 1,
+            "lectureNumber": 1,
+            "url": "https://www.youtube.com/watch?v=a1&list=PL1&index=1",
+            "current": false
+          },
+          {
+            "title": "Lecture 2: Losses",
+            "number": 2,
+            "lectureNumber": 2,
+            "url": "https://www.youtube.com/watch?v=a2&list=PL1&index=2",
+            "current": false
+          },
+          {
+            "title": "Lecture 3: Gradients",
+            "number": 3,
+            "lectureNumber": 3,
+            "url": "https://www.youtube.com/watch?v=abc&list=PL1&index=3",
+            "current": true
+          }
+        ]
+      }
+    ],
+    "viewport": { "width": 390, "height": 900 },
+    "iframes": [],
+    "seconds": "number",
+    "duration": null,
+    "paused": true,
+    "rate": 1,
+    "protected": false,
+    "ad": false,
+    "cues": [],
+    "rect": { "x": 8, "y": 8, "width": 854, "height": 480 }
+  },
+  "youtube-playlist-no-index": {
+    "video": true,
+    "platform": "youtube",
+    "url": "https://www.youtube.com/watch?v=abc&list=PL1",
+    "courseId": "PL1",
+    "course": "Deep Learning Course",
+    "lesson": "Lecture 3: Gradients",
+    "lessonProvisional": false,
+    "module": "",
+    "sectionNumber": 1,
+    "lectureNumber": 3,
+    "lectureInSection": 3,
+    "outline": [
+      {
+        "title": "Lecture 1: Overview",
+        "url": "https://www.youtube.com/watch?v=a1&list=PL1&index=1",
+        "order": 1
+      },
+      {
+        "title": "Lecture 2: Losses",
+        "url": "https://www.youtube.com/watch?v=a2&list=PL1&index=2",
+        "order": 2
+      },
+      {
+        "title": "Lecture 3: Gradients",
+        "url": "https://www.youtube.com/watch?v=abc&list=PL1&index=3",
+        "order": 3
+      }
+    ],
+    "sections": [
+      {
+        "number": 1,
+        "title": "",
+        "count": null,
+        "lectures": [
+          {
+            "title": "Lecture 1: Overview",
+            "number": 1,
+            "lectureNumber": 1,
+            "url": "https://www.youtube.com/watch?v=a1&list=PL1&index=1",
+            "current": false
+          },
+          {
+            "title": "Lecture 2: Losses",
+            "number": 2,
+            "lectureNumber": 2,
+            "url": "https://www.youtube.com/watch?v=a2&list=PL1&index=2",
+            "current": false
+          },
+          {
+            "title": "Lecture 3: Gradients",
+            "number": 3,
+            "lectureNumber": 3,
+            "url": "https://www.youtube.com/watch?v=abc&list=PL1&index=3",
+            "current": true
+          }
+        ]
+      }
+    ],
+    "viewport": { "width": 390, "height": 900 },
+    "iframes": [],
+    "seconds": "number",
+    "duration": null,
+    "paused": true,
+    "rate": 1,
+    "protected": false,
+    "ad": false,
+    "cues": [],
+    "rect": { "x": 8, "y": 8, "width": 854, "height": 480 }
+  },
+  "youtube-playlist-2026.html": {
+    "video": true,
+    "platform": "youtube",
+    "url": "https://www.youtube.com/watch?v=abc&list=PL9&index=4",
+    "courseId": "PL9",
+    "course": "Cooking on a small budget",
+    "lesson": "Beans, five ways",
+    "lessonProvisional": false,
+    "module": "",
+    "sectionNumber": 1,
+    "lectureNumber": 3,
+    "lectureInSection": 3,
+    "outline": [
+      {
+        "title": "Soup from almost nothing",
+        "url": "https://www.youtube.com/watch?v=a1&list=PL9&index=1&pp=iAQB",
+        "order": 1
+      },
+      {
+        "title": "Bread without a mixer",
+        "url": "https://www.youtube.com/watch?v=a2&list=PL9&index=2&pp=iAQB",
+        "order": 2
+      },
+      {
+        "title": "Beans, five ways",
+        "url": "https://www.youtube.com/watch?v=abc&list=PL9&index=3&pp=iAQB",
+        "order": 3
+      }
+    ],
+    "sections": [
+      {
+        "number": 1,
+        "title": "",
+        "count": null,
+        "lectures": [
+          {
+            "title": "Soup from almost nothing",
+            "number": 1,
+            "lectureNumber": 1,
+            "url": "https://www.youtube.com/watch?v=a1&list=PL9&index=1&pp=iAQB",
+            "current": false
+          },
+          {
+            "title": "Bread without a mixer",
+            "number": 2,
+            "lectureNumber": 2,
+            "url": "https://www.youtube.com/watch?v=a2&list=PL9&index=2&pp=iAQB",
+            "current": false
+          },
+          {
+            "title": "Beans, five ways",
+            "number": 3,
+            "lectureNumber": 3,
+            "url": "https://www.youtube.com/watch?v=abc&list=PL9&index=3&pp=iAQB",
+            "current": true
+          }
+        ]
+      }
+    ],
+    "viewport": { "width": 390, "height": 900 },
+    "iframes": [],
+    "seconds": "number",
+    "duration": null,
+    "paused": true,
+    "rate": 1,
+    "protected": false,
+    "ad": false,
+    "cues": [],
+    "rect": { "x": 8, "y": 8, "width": 854, "height": 480 }
+  },
+  "youtube-standalone.html": {
+    "video": true,
+    "platform": "youtube",
+    "url": "https://www.youtube.com/watch?v=solo1",
+    "courseId": "solo1",
+    "course": "A Short Talk on Gradients",
+    "lesson": "A Short Talk on Gradients",
+    "lessonProvisional": false,
+    "module": "",
+    "sectionNumber": 1,
+    "lectureNumber": 1,
+    "lectureInSection": 1,
+    "outline": [],
+    "sections": [
+      {
+        "number": 1,
+        "title": "",
+        "count": 1,
+        "lectures": [
+          {
+            "title": "A Short Talk on Gradients",
+            "number": 1,
+            "lectureNumber": 1,
+            "url": "https://www.youtube.com/watch?v=solo1",
+            "current": true
+          }
+        ]
+      }
+    ],
+    "viewport": { "width": 390, "height": 900 },
+    "iframes": [],
+    "seconds": "number",
+    "duration": null,
+    "paused": true,
+    "rate": 1,
+    "protected": false,
+    "ad": false,
+    "cues": [],
+    "rect": { "x": 8, "y": 8, "width": 854, "height": 480 }
+  },
+  "youtube-transcript.html": {
+    "video": true,
+    "platform": "youtube",
+    "url": "https://www.youtube.com/watch?v=talk1",
+    "courseId": "talk1",
+    "course": "Cleaning a Messy Export",
+    "lesson": "Cleaning a Messy Export",
+    "lessonProvisional": false,
+    "module": "",
+    "sectionNumber": 1,
+    "lectureNumber": 1,
+    "lectureInSection": 1,
+    "outline": [],
+    "sections": [
+      {
+        "number": 1,
+        "title": "",
+        "count": 1,
+        "lectures": [
+          {
+            "title": "Cleaning a Messy Export",
+            "number": 1,
+            "lectureNumber": 1,
+            "url": "https://www.youtube.com/watch?v=talk1",
+            "current": true
+          }
+        ]
+      }
+    ],
+    "viewport": { "width": 390, "height": 900 },
+    "iframes": [],
+    "seconds": "number",
+    "duration": 40,
+    "paused": true,
+    "rate": 1,
+    "protected": false,
+    "ad": false,
+    "cues": [],
+    "rect": { "x": 0, "y": 0, "width": 854, "height": 480 }
+  },
+  "youtube-ad.html": {
+    "video": true,
+    "platform": "youtube",
+    "url": "https://www.youtube.com/watch?v=adv1",
+    "courseId": "adv1",
+    "course": "Cleaning a Messy Export",
+    "lesson": "Cleaning a Messy Export",
+    "lessonProvisional": false,
+    "module": "",
+    "sectionNumber": 1,
+    "lectureNumber": 1,
+    "lectureInSection": 1,
+    "outline": [],
+    "sections": [
+      {
+        "number": 1,
+        "title": "",
+        "count": 1,
+        "lectures": [
+          {
+            "title": "Cleaning a Messy Export",
+            "number": 1,
+            "lectureNumber": 1,
+            "url": "https://www.youtube.com/watch?v=adv1",
+            "current": true
+          }
+        ]
+      }
+    ],
+    "viewport": { "width": 390, "height": 900 },
+    "iframes": [],
+    "seconds": "number",
+    "duration": 40,
+    "paused": true,
+    "rate": 1,
+    "protected": false,
+    "ad": false,
+    "cues": [],
+    "rect": { "x": 0, "y": 0, "width": 854, "height": 480 }
+  },
+  "linkedin-learning.html": {
+    "video": true,
+    "platform": "linkedin",
+    "url": "https://www.linkedin.com/learning/sample-spreadsheet-skills/reading-the-data?autoplay=true&resume=false",
+    "courseId": "sample-spreadsheet-skills",
+    "course": "Sample Spreadsheet Skills",
+    "lesson": "Reading the data",
+    "lessonProvisional": false,
+    "module": "Working with data",
+    "sectionNumber": 2,
+    "lectureNumber": null,
+    "lectureInSection": 2,
+    "outline": [
+      {
+        "title": "Welcome",
+        "url": "https://www.linkedin.com/learning/sample-spreadsheet-skills/welcome?autoplay=true&resume=false",
+        "order": 1
+      },
+      {
+        "title": "Set up your workbook",
+        "url": "https://www.linkedin.com/learning/sample-spreadsheet-skills/set-up-your-workbook?autoplay=true&resume=false",
+        "order": 2
+      },
+      {
+        "title": "Importing the data",
+        "url": "https://www.linkedin.com/learning/sample-spreadsheet-skills/importing-the-data?autoplay=true&resume=false",
+        "order": 3
+      },
+      {
+        "title": "Reading the data",
+        "url": "https://www.linkedin.com/learning/sample-spreadsheet-skills/reading-the-data?autoplay=true&resume=false",
+        "order": 4
+      },
+      {
+        "title": "Cleaning the data",
+        "url": "https://www.linkedin.com/learning/sample-spreadsheet-skills/cleaning-the-data?autoplay=true&resume=false",
+        "order": 5
+      }
+    ],
+    "sections": [
+      {
+        "number": 0,
+        "title": "Introduction",
+        "count": null,
+        "lectures": [
+          {
+            "title": "Welcome",
+            "number": 1,
+            "lectureNumber": null,
+            "url": "https://www.linkedin.com/learning/sample-spreadsheet-skills/welcome?autoplay=true&resume=false",
+            "current": false
+          }
+        ]
+      },
+      {
+        "number": 1,
+        "title": "Getting started",
+        "count": null,
+        "lectures": [
+          {
+            "title": "Set up your workbook",
+            "number": 1,
+            "lectureNumber": null,
+            "url": "https://www.linkedin.com/learning/sample-spreadsheet-skills/set-up-your-workbook?autoplay=true&resume=false",
+            "current": false
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Working with data",
+        "count": null,
+        "lectures": [
+          {
+            "title": "Importing the data",
+            "number": 1,
+            "lectureNumber": null,
+            "url": "https://www.linkedin.com/learning/sample-spreadsheet-skills/importing-the-data?autoplay=true&resume=false",
+            "current": false
+          },
+          {
+            "title": "Reading the data",
+            "number": 2,
+            "lectureNumber": null,
+            "url": "https://www.linkedin.com/learning/sample-spreadsheet-skills/reading-the-data?autoplay=true&resume=false",
+            "current": true
+          },
+          {
+            "title": "Cleaning the data",
+            "number": 3,
+            "lectureNumber": null,
+            "url": "https://www.linkedin.com/learning/sample-spreadsheet-skills/cleaning-the-data?autoplay=true&resume=false",
+            "current": false
+          }
+        ]
+      }
+    ],
+    "viewport": { "width": 390, "height": 900 },
+    "iframes": [],
+    "seconds": "number",
+    "duration": null,
+    "paused": true,
+    "rate": 1,
+    "protected": false,
+    "ad": false,
+    "cues": [],
+    "rect": { "x": 8, "y": 79.875, "width": 854, "height": 480 }
+  },
+  "linkedin-signed-in.html": {
+    "video": true,
+    "platform": "linkedin",
+    "url": "https://www.linkedin.com/learning/small-pond-basics/choosing-the-place?autoSkip=true&resume=false",
+    "courseId": "small-pond-basics",
+    "course": "Small Pond Basics",
+    "lesson": "Choosing the place",
+    "lessonProvisional": false,
+    "module": "Introduction",
+    "sectionNumber": 0,
+    "lectureNumber": null,
+    "lectureInSection": 2,
+    "outline": [
+      {
+        "title": "Why a small pond",
+        "url": "https://www.linkedin.com/learning/small-pond-basics/why-a-small-pond?autoplay=true&resume=false",
+        "order": 1
+      },
+      {
+        "title": "Choosing the place",
+        "url": "https://www.linkedin.com/learning/small-pond-basics/choosing-the-place?autoplay=true&resume=false",
+        "order": 2
+      },
+      {
+        "title": "Marking the edge",
+        "url": "https://www.linkedin.com/learning/small-pond-basics/marking-the-edge?autoplay=true&resume=false",
+        "order": 3
+      },
+      {
+        "title": "Your first pond video",
+        "url": "https://www.linkedin.com/learning/small-pond-basics/making-an-intro-video?autoplay=true&resume=false",
+        "order": 4
+      }
+    ],
+    "sections": [
+      {
+        "number": 0,
+        "title": "Introduction",
+        "count": null,
+        "lectures": [
+          {
+            "title": "Why a small pond",
+            "number": 1,
+            "lectureNumber": null,
+            "url": "https://www.linkedin.com/learning/small-pond-basics/why-a-small-pond?autoplay=true&resume=false",
+            "current": false
+          },
+          {
+            "title": "Choosing the place",
+            "number": 2,
+            "lectureNumber": null,
+            "url": "https://www.linkedin.com/learning/small-pond-basics/choosing-the-place?autoplay=true&resume=false",
+            "current": true
+          }
+        ]
+      },
+      {
+        "number": 1,
+        "title": "Digging",
+        "count": null,
+        "lectures": [
+          {
+            "title": "Marking the edge",
+            "number": 1,
+            "lectureNumber": null,
+            "url": "https://www.linkedin.com/learning/small-pond-basics/marking-the-edge?autoplay=true&resume=false",
+            "current": false
+          },
+          {
+            "title": "Your first pond video",
+            "number": 2,
+            "lectureNumber": null,
+            "url": "https://www.linkedin.com/learning/small-pond-basics/making-an-intro-video?autoplay=true&resume=false",
+            "current": false
+          }
+        ]
+      }
+    ],
+    "viewport": { "width": 390, "height": 900 },
+    "iframes": [],
+    "seconds": "number",
+    "duration": null,
+    "paused": true,
+    "rate": 1,
+    "protected": false,
+    "ad": false,
+    "cues": [],
+    "rect": { "x": 8, "y": 751.03125, "width": 854, "height": 480 }
+  },
+  "linkedin-guest.html": {
+    "video": true,
+    "platform": "linkedin",
+    "url": "https://www.linkedin.com/learning/small-garden-basics/welcome-to-the-garden",
+    "courseId": "small-garden-basics",
+    "course": "Small Garden Basics",
+    "lesson": "Welcome to the garden",
+    "lessonProvisional": false,
+    "module": "Introduction",
+    "sectionNumber": 0,
+    "lectureNumber": null,
+    "lectureInSection": 1,
+    "outline": [
+      {
+        "title": "Welcome to the garden",
+        "url": "https://www.linkedin.com/learning/small-garden-basics/welcome-to-the-garden?autoplay=true&trk=learning-course_tocItem",
+        "order": 1
+      },
+      {
+        "title": "What you need",
+        "url": "https://www.linkedin.com/learning/small-garden-basics/what-you-need?autoplay=true&trk=learning-course_tocItem",
+        "order": 2
+      },
+      {
+        "title": "What soil is made of",
+        "url": "https://www.linkedin.com/learning/small-garden-basics/what-soil-is-made-of?autoplay=true&trk=learning-course_tocItem",
+        "order": 3
+      },
+      {
+        "title": "Testing your soil",
+        "url": "https://www.linkedin.com/learning/small-garden-basics/testing-your-soil?autoplay=true&trk=learning-course_tocItem",
+        "order": 4
+      },
+      {
+        "title": "Next steps",
+        "url": "https://www.linkedin.com/learning/small-garden-basics/next-steps?autoplay=true&trk=learning-course_tocItem",
+        "order": 5
+      }
+    ],
+    "sections": [
+      {
+        "number": 0,
+        "title": "Introduction",
+        "count": null,
+        "lectures": [
+          {
+            "title": "Welcome to the garden",
+            "number": 1,
+            "lectureNumber": null,
+            "url": "https://www.linkedin.com/learning/small-garden-basics/welcome-to-the-garden?autoplay=true&trk=learning-course_tocItem",
+            "current": true
+          },
+          {
+            "title": "What you need",
+            "number": 2,
+            "lectureNumber": null,
+            "url": "https://www.linkedin.com/learning/small-garden-basics/what-you-need?autoplay=true&trk=learning-course_tocItem",
+            "current": false
+          }
+        ]
+      },
+      {
+        "number": 1,
+        "title": "Soil",
+        "count": null,
+        "lectures": [
+          {
+            "title": "What soil is made of",
+            "number": 1,
+            "lectureNumber": null,
+            "url": "https://www.linkedin.com/learning/small-garden-basics/what-soil-is-made-of?autoplay=true&trk=learning-course_tocItem",
+            "current": false
+          },
+          {
+            "title": "Testing your soil",
+            "number": 2,
+            "lectureNumber": null,
+            "url": "https://www.linkedin.com/learning/small-garden-basics/testing-your-soil?autoplay=true&trk=learning-course_tocItem",
+            "current": false
+          }
+        ]
+      },
+      { "number": 2, "title": "Glossaries", "count": null, "lectures": [] },
+      {
+        "number": 3,
+        "title": "Conclusion",
+        "count": null,
+        "lectures": [
+          {
+            "title": "Next steps",
+            "number": 1,
+            "lectureNumber": null,
+            "url": "https://www.linkedin.com/learning/small-garden-basics/next-steps?autoplay=true&trk=learning-course_tocItem",
+            "current": false
+          }
+        ]
+      }
+    ],
+    "viewport": { "width": 390, "height": 900 },
+    "iframes": [],
+    "seconds": "number",
+    "duration": null,
+    "paused": true,
+    "rate": 1,
+    "protected": false,
+    "ad": false,
+    "cues": [],
+    "rect": { "x": 8, "y": 50, "width": 854, "height": 480 }
+  }
+}

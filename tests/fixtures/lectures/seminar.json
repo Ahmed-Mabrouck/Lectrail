@@ -1,0 +1,3380 @@
+{
+  "about": "A 20-minute coding lecture on building a command-line habit tracker in Python, with slides, code in an editor and a terminal. Written for Lectrail's Hybrid note-mode tests; the course, transcript and frames are invented. tests/support/make-seminar.mjs turns this script into tests/fixtures/lectures/seminar.json: each cue's `note` is the line a good model writes for it (\"\" continues the line before, null is filler), and a topic with `belongsTo` is a later clarification its stretch's rewrite moves into that topic's section.",
+  "session": {
+    "id": "lecture-seminar",
+    "course": "Practical Python Projects",
+    "courseId": "practical-python-projects",
+    "lesson": "Building a command-line habit tracker",
+    "lessonId": "52000007",
+    "platform": "udemy",
+    "order": 7,
+    "url": "https://www.udemy.com/course/practical-python-projects/learn/lecture/52000007#overview",
+    "subject": "Programming",
+    "updated": "2026-12-02T10:00:00.000Z",
+    "duration": 1199
+  },
+  "settings": {
+    "language": "English",
+    "detail": "detailed",
+    "screenshotPolicy": "Keep code, diagrams, equations, worked examples, and informative slides. Ignore talking heads, repeated slides, loading screens, and controls.",
+    "extraInstructions": "Preserve exact code, language and library versions when stated. Explain inputs, outputs, errors, edge cases and debugging steps. Never silently repair source code."
+  },
+  "cues": [
+    {
+      "id": "sem-c001",
+      "start": 0,
+      "end": 5,
+      "text": "Hi everyone, and welcome back to the course.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c002",
+      "start": 5,
+      "end": 10,
+      "text": "Let's get started with this lesson.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c003",
+      "start": 10,
+      "end": 15,
+      "text": "We are going to build a habit tracker that runs in your terminal.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c004",
+      "start": 15,
+      "end": 21,
+      "text": "You add a habit, mark it done for the day, and list all your habits.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c005",
+      "start": 21,
+      "end": 26,
+      "text": "Those three commands are everything the tool needs to do.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c006",
+      "start": 26,
+      "end": 31,
+      "text": "We keep it small, so all the code lives in one file.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c007",
+      "start": 31,
+      "end": 37,
+      "text": "The data goes into a JSON file, so there is no database to set up.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c008",
+      "start": 37,
+      "end": 42,
+      "text": "We only use the standard library: json, argparse and datetime.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c009",
+      "start": 42,
+      "end": 47,
+      "text": "Nothing to install, apart from pytest for the tests at the end.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c010",
+      "start": 47,
+      "end": 53,
+      "text": "The feature that matters most is the streak.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c011",
+      "start": 53,
+      "end": 58,
+      "text": "That is the number of days in a row you did the habit.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c012",
+      "start": 58,
+      "end": 63,
+      "text": "It is what keeps you motivated, so we will test it properly.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c013",
+      "start": 63,
+      "end": 69,
+      "text": "Our plan is the data model, dates, saving, loading, then the commands.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c014",
+      "start": 69,
+      "end": 74,
+      "text": "After that come the streak, the tests and the packaging.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c015",
+      "start": 74,
+      "end": 79,
+      "text": "By the end you will run it with a single word.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c016",
+      "start": 79,
+      "end": 85,
+      "text": "Let's open the editor.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c017",
+      "start": 85,
+      "end": 91,
+      "text": "Let's begin with the data model, a class called Habit.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c018",
+      "start": 91,
+      "end": 97,
+      "text": "A habit needs a name and a list of the days you did it.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c019",
+      "start": 97,
+      "end": 103,
+      "text": "We could write an init method by hand, but a dataclass does it for us.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c020",
+      "start": 103,
+      "end": 109,
+      "text": "So we import dataclass and field from the dataclasses module.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c021",
+      "start": 109,
+      "end": 115,
+      "text": "Here it is: the name is a string, and done is a list of strings.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c022",
+      "start": 115,
+      "end": 121,
+      "text": "Notice that done uses default underscore factory.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c023",
+      "start": 121,
+      "end": 127,
+      "text": "A plain empty list as a default would be shared by every habit.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c024",
+      "start": 127,
+      "end": 133,
+      "text": "Python even refuses that, and raises an error.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c025",
+      "start": 133,
+      "end": 139,
+      "text": "That's why we reach for field.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c026",
+      "start": 139,
+      "end": 145,
+      "text": "Why strings and not dates in the done list?",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c027",
+      "start": 145,
+      "end": 151,
+      "text": "Because JSON has no date type, so we store the days as text.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c028",
+      "start": 151,
+      "end": 157,
+      "text": "We convert to and from real dates when we need to.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c029",
+      "start": 157,
+      "end": 163,
+      "text": "That keeps saving and loading very simple.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c030",
+      "start": 163,
+      "end": 169,
+      "text": "That's our model.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c031",
+      "start": 169,
+      "end": 174,
+      "text": "We use the date class from the datetime module.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c032",
+      "start": 174,
+      "end": 180,
+      "text": "Calling date dot today gives you today's date.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c033",
+      "start": 180,
+      "end": 186,
+      "text": "It has no time of day, just the year, month and day.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c034",
+      "start": 186,
+      "end": 191,
+      "text": "To store a date in JSON, we turn it into a string.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c035",
+      "start": 191,
+      "end": 197,
+      "text": "The isoformat method does exactly that.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c036",
+      "start": 197,
+      "end": 203,
+      "text": "So today might print as 2026 dash 12 dash 02.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c037",
+      "start": 203,
+      "end": 208,
+      "text": "Going back, date dot fromisoformat parses that string.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c038",
+      "start": 208,
+      "end": 214,
+      "text": "Those two methods are exact opposites.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c039",
+      "start": 214,
+      "end": 220,
+      "text": "Here is a small helper function.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c040",
+      "start": 220,
+      "end": 225,
+      "text": "It is one line: return date today, isoformat.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c041",
+      "start": 225,
+      "end": 231,
+      "text": "ISO strings also sort in date order.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c042",
+      "start": 231,
+      "end": 237,
+      "text": "Sorting the text gives the same order as sorting the dates.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c043",
+      "start": 237,
+      "end": 242,
+      "text": "That will help us when we count streaks.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c044",
+      "start": 242,
+      "end": 248,
+      "text": "That's all we need from the datetime module.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c045",
+      "start": 248,
+      "end": 254,
+      "text": "Let's move on.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c046",
+      "start": 254,
+      "end": 259,
+      "text": "The save_habits function writes the habits to disk as JSON, using json dumps.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c047",
+      "start": 259,
+      "end": 265,
+      "text": "It takes a path and the list of habits.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c048",
+      "start": 265,
+      "end": 271,
+      "text": "First we turn each habit into a dictionary.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c049",
+      "start": 271,
+      "end": 276,
+      "text": "The asdict function from dataclasses does that for us.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c050",
+      "start": 276,
+      "end": 282,
+      "text": "Then json dumps makes the text, and we write it to the path.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c051",
+      "start": 282,
+      "end": 288,
+      "text": "Let me show the saving function.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c052",
+      "start": 288,
+      "end": 293,
+      "text": "It is only three lines.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c053",
+      "start": 293,
+      "end": 299,
+      "text": "The indent argument makes the file easy to read.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c054",
+      "start": 299,
+      "end": 305,
+      "text": "You can open it in any editor and see your habits.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c055",
+      "start": 305,
+      "end": 310,
+      "text": "A path object keeps the file handling short.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c056",
+      "start": 310,
+      "end": 316,
+      "text": "Write text opens, writes and closes the file for us.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c057",
+      "start": 316,
+      "end": 322,
+      "text": "So there is no with block to remember.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c058",
+      "start": 322,
+      "end": 327,
+      "text": "The file ends up as a list of small objects.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c059",
+      "start": 327,
+      "end": 333,
+      "text": "Each one has a name and a done list of date strings.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c060",
+      "start": 333,
+      "end": 339,
+      "text": "That's the whole saving side.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c061",
+      "start": 339,
+      "end": 344,
+      "text": "Now the reverse: load_habits reads the file back into habits.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c062",
+      "start": 344,
+      "end": 349,
+      "text": "It parses the text with json loads.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c063",
+      "start": 349,
+      "end": 354,
+      "text": "Then it builds a Habit from each dictionary.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c064",
+      "start": 354,
+      "end": 360,
+      "text": "But what if the file doesn't exist yet? On the first run it won't.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c065",
+      "start": 360,
+      "end": 365,
+      "text": "Without a check, Python raises a FileNotFoundError.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c066",
+      "start": 365,
+      "end": 370,
+      "text": "So if the path doesn't exist, we return an empty list.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c067",
+      "start": 370,
+      "end": 376,
+      "text": "There's a second problem, a file with broken JSON.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c068",
+      "start": 376,
+      "end": 381,
+      "text": "Maybe you edited it by hand and left out a comma.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c069",
+      "start": 381,
+      "end": 386,
+      "text": "Then json loads raises a JSONDecodeError.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c070",
+      "start": 386,
+      "end": 392,
+      "text": "We catch it and raise a clear message instead.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c071",
+      "start": 392,
+      "end": 397,
+      "text": "The message names the file, so you know what to fix.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c072",
+      "start": 397,
+      "end": 402,
+      "text": "Here is the load_habits function.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c073",
+      "start": 402,
+      "end": 408,
+      "text": "A missing file gives an empty list, a broken file a clear error.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c074",
+      "start": 408,
+      "end": 413,
+      "text": "Habit with two stars unpacks each dictionary into the fields.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c075",
+      "start": 413,
+      "end": 418,
+      "text": "SystemExit prints the clear message and stops cleanly.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c076",
+      "start": 418,
+      "end": 424,
+      "text": "OK, that's loading done.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c077",
+      "start": 424,
+      "end": 429,
+      "text": "Now the command line, using argparse from the standard library.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c078",
+      "start": 429,
+      "end": 435,
+      "text": "We create a parser and then add subparsers.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c079",
+      "start": 435,
+      "end": 441,
+      "text": "Each subparser is one command, like add, done or list.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c080",
+      "start": 441,
+      "end": 446,
+      "text": "The add and done commands take one argument, the habit name.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c081",
+      "start": 446,
+      "end": 452,
+      "text": "The list command takes no arguments at all.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c082",
+      "start": 452,
+      "end": 458,
+      "text": "Let me show the parser function.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c083",
+      "start": 458,
+      "end": 464,
+      "text": "I call it build_parser, and it returns the parser.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c084",
+      "start": 464,
+      "end": 469,
+      "text": "The dest argument stores which command was typed.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c085",
+      "start": 469,
+      "end": 475,
+      "text": "And required true means you must pick one.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c086",
+      "start": 475,
+      "end": 481,
+      "text": "Without it, running the tool with nothing would do nothing.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c087",
+      "start": 481,
+      "end": 486,
+      "text": "Argparse also gives us a help message for free.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c088",
+      "start": 486,
+      "end": 492,
+      "text": "Run the tool with dash h and you see the commands.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c089",
+      "start": 492,
+      "end": 498,
+      "text": "It also reports an error if the name is missing.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c090",
+      "start": 498,
+      "end": 504,
+      "text": "Great, parsing is done, so next we handle each command.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c091",
+      "start": 504,
+      "end": 509,
+      "text": "Before we move on, one more thing about the parser.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c092",
+      "start": 509,
+      "end": 514,
+      "text": "Each subparser can have its own help text.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c093",
+      "start": 514,
+      "end": 519,
+      "text": "You pass help equals a short sentence to add parser.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c094",
+      "start": 519,
+      "end": 524,
+      "text": "Remember, argparse writes a help message for free.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c095",
+      "start": 524,
+      "end": 529,
+      "text": "With help text on each subparser, the list of commands explains itself.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c096",
+      "start": 529,
+      "end": 534,
+      "text": "OK, now let's really move on.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c097",
+      "start": 534,
+      "end": 539,
+      "text": "Now we connect each command to the real work.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c098",
+      "start": 539,
+      "end": 545,
+      "text": "Main loads the habits first.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c099",
+      "start": 545,
+      "end": 551,
+      "text": "Then it looks at which command was typed.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c100",
+      "start": 551,
+      "end": 556,
+      "text": "At the end it saves, so changes are never lost.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c101",
+      "start": 556,
+      "end": 562,
+      "text": "Add appends a new Habit, unless the name is already there.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c102",
+      "start": 562,
+      "end": 568,
+      "text": "If it exists we do nothing, and don't add a duplicate.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c103",
+      "start": 568,
+      "end": 573,
+      "text": "For done, we find the habit by name.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c104",
+      "start": 573,
+      "end": 579,
+      "text": "Then we add today's date string to its done list.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c105",
+      "start": 579,
+      "end": 585,
+      "text": "But we only add it once per day.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c106",
+      "start": 585,
+      "end": 590,
+      "text": "So running done twice on the same day changes nothing.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c107",
+      "start": 590,
+      "end": 596,
+      "text": "Here is the main function with both commands.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c108",
+      "start": 596,
+      "end": 602,
+      "text": "Read through it, it's short.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c109",
+      "start": 602,
+      "end": 607,
+      "text": "The list command comes after we format the output.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c110",
+      "start": 607,
+      "end": 613,
+      "text": "For now, add and done print nothing.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c111",
+      "start": 613,
+      "end": 619,
+      "text": "Quiet tools are the best tools, right?",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c112",
+      "start": 619,
+      "end": 624,
+      "text": "Now the heart of the tool, the streak.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c113",
+      "start": 624,
+      "end": 630,
+      "text": "It counts the days in a row, ending today.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c114",
+      "start": 630,
+      "end": 636,
+      "text": "If you did the habit yesterday but not yet today, the streak is still alive.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c115",
+      "start": 636,
+      "end": 641,
+      "text": "You still have the rest of today to do it.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c116",
+      "start": 641,
+      "end": 647,
+      "text": "Our function takes the list of dates and today's date, and returns an integer.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c117",
+      "start": 647,
+      "end": 653,
+      "text": "The idea is to turn the strings into a set of dates.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c118",
+      "start": 653,
+      "end": 658,
+      "text": "Then we step back one day at a time, from today.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c119",
+      "start": 658,
+      "end": 664,
+      "text": "A set makes checking a day fast.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c120",
+      "start": 664,
+      "end": 670,
+      "text": "Here is the streak function.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c121",
+      "start": 670,
+      "end": 675,
+      "text": "It starts at today, or yesterday if today is missing.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c122",
+      "start": 675,
+      "end": 681,
+      "text": "It counts while the day is in the set, stepping back one day.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c123",
+      "start": 681,
+      "end": 687,
+      "text": "Timedelta lets us subtract a day.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c124",
+      "start": 687,
+      "end": 692,
+      "text": "If neither today nor yesterday is there, the count is zero.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c125",
+      "start": 692,
+      "end": 698,
+      "text": "No done days at all gives zero as well.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c126",
+      "start": 698,
+      "end": 704,
+      "text": "Neat, isn't it?",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c127",
+      "start": 704,
+      "end": 709,
+      "text": "Here is an edge case, and it is about midnight.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c128",
+      "start": 709,
+      "end": 715,
+      "text": "Suppose you do the habit at eleven fifty at night.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c129",
+      "start": 715,
+      "end": 721,
+      "text": "Ten minutes later it's the next day, and you do it again.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c130",
+      "start": 721,
+      "end": 726,
+      "text": "Those are two different dates, so the streak grows.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c131",
+      "start": 726,
+      "end": 732,
+      "text": "That is correct, because the streak counts days, not hours.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c132",
+      "start": 732,
+      "end": 738,
+      "text": "This is why we store a date and not a datetime.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c133",
+      "start": 738,
+      "end": 743,
+      "text": "A datetime would carry the hour, and we would need to strip it.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c134",
+      "start": 743,
+      "end": 749,
+      "text": "Time zones make it worse.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c135",
+      "start": 749,
+      "end": 755,
+      "text": "The same moment is a different day in different places.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c136",
+      "start": 755,
+      "end": 760,
+      "text": "Date today uses the clock of your computer.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c137",
+      "start": 760,
+      "end": 766,
+      "text": "So the day matches the place where you are.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c138",
+      "start": 766,
+      "end": 772,
+      "text": "If you travel, a day can be skipped or repeated.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c139",
+      "start": 772,
+      "end": 777,
+      "text": "We keep it simple and don't handle that here.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c140",
+      "start": 777,
+      "end": 783,
+      "text": "Keeping it simple is a design choice.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c141",
+      "start": 783,
+      "end": 789,
+      "text": "Right, moving on.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c142",
+      "start": 789,
+      "end": 794,
+      "text": "Now the list command and its output.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c143",
+      "start": 794,
+      "end": 800,
+      "text": "Each line shows the name, the streak, and a check mark.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c144",
+      "start": 800,
+      "end": 806,
+      "text": "The check mark means you already did it today.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c145",
+      "start": 806,
+      "end": 811,
+      "text": "We write a small function that formats one line.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c146",
+      "start": 811,
+      "end": 817,
+      "text": "That keeps the formatting separate from the printing.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c147",
+      "start": 817,
+      "end": 823,
+      "text": "Here is the format_habit function.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c148",
+      "start": 823,
+      "end": 828,
+      "text": "It uses an f-string, with an x in brackets as the check mark.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c149",
+      "start": 828,
+      "end": 834,
+      "text": "Colon less than twelve pads the name to twelve characters.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c150",
+      "start": 834,
+      "end": 840,
+      "text": "So the columns line up nicely.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c151",
+      "start": 840,
+      "end": 845,
+      "text": "Now we add the list branch to main.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c152",
+      "start": 845,
+      "end": 851,
+      "text": "It's a short loop over the habits.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c153",
+      "start": 851,
+      "end": 857,
+      "text": "Notice we pass today in, rather than calling date today inside the function.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c154",
+      "start": 857,
+      "end": 862,
+      "text": "You will see why in the tests.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c155",
+      "start": 862,
+      "end": 868,
+      "text": "That's the whole list command.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c156",
+      "start": 868,
+      "end": 874,
+      "text": "Tests come first, then a demo.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c157",
+      "start": 874,
+      "end": 879,
+      "text": "Streaks are easy to get wrong, so we test the function with pytest.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c158",
+      "start": 879,
+      "end": 885,
+      "text": "We create a file called test_habits.py.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c159",
+      "start": 885,
+      "end": 891,
+      "text": "Pytest finds any function whose name starts with test.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c160",
+      "start": 891,
+      "end": 896,
+      "text": "Each test is a plain function with an assert.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c161",
+      "start": 896,
+      "end": 902,
+      "text": "Because we pass today in, the tests don't depend on the clock.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c162",
+      "start": 902,
+      "end": 908,
+      "text": "So we use a fixed date, the first of March.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c163",
+      "start": 908,
+      "end": 913,
+      "text": "Here are three tests, covering a run, a missing today, and a gap.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c164",
+      "start": 913,
+      "end": 919,
+      "text": "Let me type them out.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c165",
+      "start": 919,
+      "end": 925,
+      "text": "A run of three days ending today gives three.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c166",
+      "start": 925,
+      "end": 930,
+      "text": "If today is missing but yesterday is there, we still get two.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c167",
+      "start": 930,
+      "end": 936,
+      "text": "And a gap resets the count back to one.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c168",
+      "start": 936,
+      "end": 942,
+      "text": "We run the tests with pytest in the terminal.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c169",
+      "start": 942,
+      "end": 947,
+      "text": "Three dots, and the summary says three passed.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c170",
+      "start": 947,
+      "end": 953,
+      "text": "If one fails, pytest shows which assert broke.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c171",
+      "start": 953,
+      "end": 959,
+      "text": "That is cheap insurance for the core feature.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c172",
+      "start": 959,
+      "end": 964,
+      "text": "Time for a demo, so let's go to the terminal.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c173",
+      "start": 964,
+      "end": 970,
+      "text": "I add a habit with habits dot py add read.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c174",
+      "start": 970,
+      "end": 976,
+      "text": "Nothing is printed, which is what we expected.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c175",
+      "start": 976,
+      "end": 981,
+      "text": "Now list shows read with a streak of zero.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c176",
+      "start": 981,
+      "end": 987,
+      "text": "The check box is empty, since we haven't done it.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c177",
+      "start": 987,
+      "end": 993,
+      "text": "Now I mark it done with done read.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c178",
+      "start": 993,
+      "end": 998,
+      "text": "List again, and now the box has an x and a one day streak.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c179",
+      "start": 998,
+      "end": 1004,
+      "text": "I add a second habit called stretch, and it starts with a streak of zero.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c180",
+      "start": 1004,
+      "end": 1010,
+      "text": "Now I run done on read again.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c181",
+      "start": 1010,
+      "end": 1015,
+      "text": "The streak stays at one, so running done twice is harmless.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c182",
+      "start": 1015,
+      "end": 1021,
+      "text": "Let me open the JSON file.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c183",
+      "start": 1021,
+      "end": 1027,
+      "text": "There are both habits, and read has today's date.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c184",
+      "start": 1027,
+      "end": 1032,
+      "text": "If I break the file by hand, we get the clear message.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c185",
+      "start": 1032,
+      "end": 1038,
+      "text": "The tool names the file and stops.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c186",
+      "start": 1038,
+      "end": 1044,
+      "text": "That works as designed.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c187",
+      "start": 1044,
+      "end": 1049,
+      "text": "Typing python habits dot py every time is clumsy.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c188",
+      "start": 1049,
+      "end": 1055,
+      "text": "A console script gives us a short command called habits.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c189",
+      "start": 1055,
+      "end": 1061,
+      "text": "For that we add a pyproject dot toml file.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c190",
+      "start": 1061,
+      "end": 1066,
+      "text": "It names the project and says what to run.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c191",
+      "start": 1066,
+      "end": 1072,
+      "text": "Here is the pyproject file.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c192",
+      "start": 1072,
+      "end": 1078,
+      "text": "It's short, with just a few lines.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c193",
+      "start": 1078,
+      "end": 1083,
+      "text": "The scripts table maps the command name to a function.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c194",
+      "start": 1083,
+      "end": 1089,
+      "text": "Before the colon is the module, after it the function.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c195",
+      "start": 1089,
+      "end": 1095,
+      "text": "So habits colon main means call main in habits dot py.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c196",
+      "start": 1095,
+      "end": 1100,
+      "text": "Then pip install dash e dot installs it in editable mode.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c197",
+      "start": 1100,
+      "end": 1106,
+      "text": "Editable means code changes show up straight away.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c198",
+      "start": 1106,
+      "end": 1112,
+      "text": "Now I can type habits list in the terminal, and it just works.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c199",
+      "start": 1112,
+      "end": 1117,
+      "text": "Main takes an optional argv, so we could call it with a list.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c200",
+      "start": 1117,
+      "end": 1123,
+      "text": "That default is what lets the entry point call it with nothing.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c201",
+      "start": 1123,
+      "end": 1129,
+      "text": "Ready to share.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c202",
+      "start": 1129,
+      "end": 1134,
+      "text": "Let's recap what we built.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c203",
+      "start": 1134,
+      "end": 1139,
+      "text": "We modeled a habit with a Habit dataclass.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c204",
+      "start": 1139,
+      "end": 1144,
+      "text": "Dates are stored as ISO strings, because JSON has no date type.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c205",
+      "start": 1144,
+      "end": 1149,
+      "text": "We saved and loaded JSON, and handled a missing or broken file.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c206",
+      "start": 1149,
+      "end": 1154,
+      "text": "Saves go through a temporary file, so a crash can't leave half a file.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c207",
+      "start": 1154,
+      "end": 1159,
+      "text": "Argparse subcommands gave us add, done and list.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c208",
+      "start": 1159,
+      "end": 1164,
+      "text": "The streak counts days in a row, using dates and not datetimes.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c209",
+      "start": 1164,
+      "end": 1169,
+      "text": "We tested it with pytest and packaged it with a console script.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c210",
+      "start": 1169,
+      "end": 1174,
+      "text": "From here, you could add a command to delete a habit.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c211",
+      "start": 1174,
+      "end": 1179,
+      "text": "Or print a weekly summary.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c212",
+      "start": 1179,
+      "end": 1184,
+      "text": "Both are good exercises to try yourself.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c213",
+      "start": 1184,
+      "end": 1189,
+      "text": "Thanks for following along.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c214",
+      "start": 1189,
+      "end": 1194,
+      "text": "Keep building small things like this.",
+      "source": "player captions"
+    },
+    {
+      "id": "sem-c215",
+      "start": 1194,
+      "end": 1199,
+      "text": "See you in the next lesson.",
+      "source": "player captions"
+    }
+  ],
+  "frames": [
+    {
+      "id": "frame-sem-0005",
+      "seconds": 5,
+      "kind": "talking head",
+      "shows": "A person sits at a desk facing the camera, with a laptop and a plain wall behind them."
+    },
+    {
+      "id": "frame-sem-0021",
+      "seconds": 21,
+      "kind": "slide",
+      "shows": "A slide titled Habit tracker with four bullets: add a habit, mark it done, list your habits, data stored in a JSON file."
+    },
+    {
+      "id": "frame-sem-0091",
+      "seconds": 91,
+      "kind": "code",
+      "shows": "An empty editor with habits.py open, a blank file with no code yet."
+    },
+    {
+      "id": "frame-sem-0115",
+      "seconds": 115,
+      "kind": "code",
+      "shows": "Editor showing:\nfrom dataclasses import dataclass, field\n\n@dataclass\nclass Habit:\n    name: str\n    done: list[str] = field(default_factory=list)"
+    },
+    {
+      "id": "frame-sem-0225",
+      "seconds": 225,
+      "kind": "code",
+      "shows": "Editor showing:\nfrom datetime import date\n\ndef today_str() -> str:\n    return date.today().isoformat()"
+    },
+    {
+      "id": "frame-sem-0293",
+      "seconds": 293,
+      "kind": "code",
+      "shows": "Editor showing:\nimport json\nfrom dataclasses import asdict\nfrom pathlib import Path\n\ndef save_habits(path: Path, habits: list[Habit]) -> None:\n    data = [asdict(h) for h in habits]\n    path.write_text(json.dumps(data, indent=2))"
+    },
+    {
+      "id": "frame-sem-0408",
+      "seconds": 408,
+      "kind": "code",
+      "shows": "Editor showing:\ndef load_habits(path: Path) -> list[Habit]:\n    if not path.exists():\n        return []\n    try:\n        data = json.loads(path.read_text())\n    except json.JSONDecodeError as err:\n        raise SystemExit(f\"{path} is not valid JSON: {err}\")\n    return [Habit(**item) for item in data]"
+    },
+    {
+      "id": "frame-sem-0464",
+      "seconds": 464,
+      "kind": "code",
+      "shows": "Editor showing:\nimport argparse\n\ndef build_parser() -> argparse.ArgumentParser:\n    parser = argparse.ArgumentParser(prog=\"habits\")\n    sub = parser.add_subparsers(dest=\"command\", required=True)\n    sub.add_parser(\"add\").add_argument(\"name\")\n    sub.add_parser(\"done\").add_argument(\"name\")\n    sub.add_parser(\"list\")\n    return parser"
+    },
+    {
+      "id": "frame-sem-0509",
+      "seconds": 509,
+      "kind": "talking head",
+      "shows": "A person at a desk leaning toward the camera, one hand raised as they speak."
+    },
+    {
+      "id": "frame-sem-0602",
+      "seconds": 602,
+      "kind": "code",
+      "shows": "Editor showing:\ndef main(argv=None) -> None:\n    args = build_parser().parse_args(argv)\n    path = Path(\"habits.json\")\n    habits = load_habits(path)\n    if args.command == \"add\":\n        if all(h.name != args.name for h in habits):\n            habits.append(Habit(args.name))\n    elif args.command == \"done\":\n        for h in habits:\n            if h.name == args.name and today_str() not in h.done:\n                h.done.append(today_str())\n    save_habits(path, habits)"
+    },
+    {
+      "id": "frame-sem-0675",
+      "seconds": 675,
+      "kind": "code",
+      "shows": "Editor showing:\nfrom datetime import date, timedelta\n\ndef streak(done: list[str], today: date) -> int:\n    days = {date.fromisoformat(d) for d in done}\n    day = today if today in days else today - timedelta(days=1)\n    count = 0\n    while day in days:\n        count += 1\n        day -= timedelta(days=1)\n    return count"
+    },
+    {
+      "id": "frame-sem-0709",
+      "seconds": 709,
+      "kind": "diagram",
+      "shows": "A timeline with a vertical line labelled midnight. A dot at 23:50 is labelled 2026-12-01 and a dot at 00:00 is labelled 2026-12-02, with the note: two dates, streak grows."
+    },
+    {
+      "id": "frame-sem-0783",
+      "seconds": 783,
+      "kind": "talking head",
+      "shows": "A person at a desk speaking to the camera with open hands, a bookshelf out of focus behind."
+    },
+    {
+      "id": "frame-sem-0828",
+      "seconds": 828,
+      "kind": "code",
+      "shows": "Editor showing:\ndef format_habit(habit: Habit, today: date) -> str:\n    count = streak(habit.done, today)\n    mark = \"x\" if today.isoformat() in habit.done else \" \"\n    return f\"[{mark}] {habit.name:<12} {count} day streak\""
+    },
+    {
+      "id": "frame-sem-0919",
+      "seconds": 919,
+      "kind": "code",
+      "shows": "Editor showing test_habits.py:\nfrom datetime import date\nfrom habits import streak\n\nTODAY = date(2026, 3, 1)\n\ndef test_three_day_run():\n    assert streak([\"2026-02-27\", \"2026-02-28\", \"2026-03-01\"], TODAY) == 3\n\ndef test_missing_today_keeps_streak():\n    assert streak([\"2026-02-27\", \"2026-02-28\"], TODAY) == 2\n\ndef test_gap_resets_streak():\n    assert streak([\"2026-02-25\", \"2026-03-01\"], TODAY) == 1"
+    },
+    {
+      "id": "frame-sem-0998",
+      "seconds": 998,
+      "kind": "terminal",
+      "shows": "Terminal after running python habits.py list:\n[x] read         1 day streak\n[ ] stretch      0 day streak"
+    },
+    {
+      "id": "frame-sem-1078",
+      "seconds": 1078,
+      "kind": "code",
+      "shows": "Editor showing pyproject.toml:\n[project]\nname = \"habits\"\nversion = \"0.1.0\"\n\n[project.scripts]\nhabits = \"habits:main\""
+    },
+    {
+      "id": "frame-sem-1112",
+      "seconds": 1112,
+      "kind": "terminal",
+      "shows": "Terminal after running habits list, showing the same habit lines as before."
+    },
+    {
+      "id": "frame-sem-1139",
+      "seconds": 1139,
+      "kind": "slide",
+      "shows": "A recap slide with bullets: Habit dataclass, ISO date strings, JSON save and load, argparse subcommands, streak with pytest, console script."
+    },
+    {
+      "id": "frame-sem-1189",
+      "seconds": 1189,
+      "kind": "talking head",
+      "shows": "A person at a desk smiling at the camera, waving slightly."
+    }
+  ],
+  "answers": [
+    {
+      "sections": [
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "What the habit tracker does",
+          "body": "- The project is a **habit tracker** that runs in the terminal.\n- Three commands: `add` a habit, mark it `done`, and `list` the habits.\n- All the code lives in one file, `habits.py`.\n- Habits are saved in a **JSON file**, so there is no database to set up.\n- Only the standard library is used: `json`, `argparse` and `datetime`.",
+          "evidenceIds": ["c3", "c4", "c5", "c6", "c7", "c8", "c9", "f2"]
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "f2",
+          "caption": "Slide listing the three commands and the JSON file",
+          "sectionId": "n1"
+        }
+      ],
+      "skipped": ["c1", "c2"],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s1",
+          "heading": "What the habit tracker does",
+          "body": "- The **streak** is the number of days in a row the habit was done, and it is what keeps you motivated, so it is tested properly.\n- The plan: data model, dates, saving, loading, commands, then the streak, tests and packaging.",
+          "evidenceIds": ["c10", "c11", "c12", "c13", "c14", "c15"]
+        },
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "A dataclass models one habit",
+          "body": "- A habit is modeled by a `Habit` class with a `name` and a list of the days it was done.",
+          "evidenceIds": ["c17", "c18", "f3"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": ["c16"],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings.",
+      "questions": [
+        "Why does `done` use `default_factory=list` instead of a plain empty list as its default?"
+      ],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s2",
+          "heading": "A dataclass models one habit",
+          "body": "- The `@dataclass` decorator writes the `__init__` method for us.\n- Import `dataclass` and `field` from the `dataclasses` module, then define the class:\n\n```python\nfrom dataclasses import dataclass, field\n\n@dataclass\nclass Habit:\n    name: str\n    done: list[str] = field(default_factory=list)\n```\n\n- `done` uses `default_factory=list`, so each habit gets its own list.\n- The days are stored as strings, because JSON has no date type.",
+          "evidenceIds": ["c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26", "f4"]
+        }
+      ],
+      "screenshots": [
+        { "id": "f4", "caption": "Habit dataclass with a name and a done list", "sectionId": "s2" }
+      ],
+      "skipped": [],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "fix",
+          "id": "s2",
+          "heading": "A dataclass models one habit",
+          "body": "- A habit is modeled by a `Habit` class with a `name` and a list of the days it was done.\n- The `@dataclass` decorator writes the `__init__` method for us.\n- Import `dataclass` and `field` from the `dataclasses` module, then define the class:\n\n```python\nfrom dataclasses import dataclass, field\n\n@dataclass\nclass Habit:\n    name: str\n    done: list[str] = field(default_factory=list)\n```\n\n- `done` uses `default_factory=list`, so each habit gets its own list.\n- The days are stored as strings, because JSON has no date type.",
+          "evidenceIds": ["c27", "c28", "c29"]
+        },
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Dates are stored as ISO strings",
+          "body": "- `date.today()` from the `datetime` module returns today's date, with no time of day.\n- To store a date in JSON it becomes a string with `isoformat()`, like `2026-12-02`.",
+          "evidenceIds": ["c31", "c32", "c33", "c34"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": ["c30"],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. A `date` converts to and from ISO strings, which sort in date order.",
+      "questions": ["Why do ISO date strings help when counting streaks?"],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s3",
+          "heading": "Dates are stored as ISO strings",
+          "body": "- `date.fromisoformat()` parses such a string back into a `date`.\n- A small helper returns today's date as a string:\n\n```python\nfrom datetime import date\n\ndef today_str() -> str:\n    return date.today().isoformat()\n```\n\n- ISO strings sort in date order, so sorting the text sorts the days.",
+          "evidenceIds": ["c35", "c36", "c37", "c38", "c39", "c40", "c41", "c42", "f5"]
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "f5",
+          "caption": "today_str helper returning today's date as ISO string",
+          "sectionId": "s3"
+        }
+      ],
+      "skipped": [],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. A `date` converts to and from ISO strings, which sort in date order.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "fix",
+          "id": "s3",
+          "heading": "Dates are stored as ISO strings",
+          "body": "- `date.today()` from the `datetime` module returns today's date, with no time of day.\n- To store a date in JSON it becomes a string with `isoformat()`, like `2026-12-02`.\n- `date.fromisoformat()` parses such a string back into a `date`.\n- A small helper returns today's date as a string:\n\n```python\nfrom datetime import date\n\ndef today_str() -> str:\n    return date.today().isoformat()\n```\n\n- ISO strings sort in date order, so sorting the text sorts the days.",
+          "evidenceIds": ["c43", "c44"]
+        },
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Saving habits as JSON",
+          "body": "- `save_habits` writes the habits to disk as JSON using `json.dumps`.\n- Each `Habit` is first turned into a dictionary with `asdict`.",
+          "evidenceIds": ["c46", "c47", "c48", "c49", "c50"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": ["c45"],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. A `date` converts to and from ISO strings, which sort in date order. `save_habits` turns each habit into a dictionary and writes the list as JSON text.",
+      "questions": [
+        "How does `asdict` help `save_habits`, and what does the saved file look like?"
+      ],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s4",
+          "heading": "Saving habits as JSON",
+          "body": "- The saving function:\n\n```python\nimport json\nfrom dataclasses import asdict\nfrom pathlib import Path\n\ndef save_habits(path: Path, habits: list[Habit]) -> None:\n    data = [asdict(h) for h in habits]\n    path.write_text(json.dumps(data, indent=2))\n```\n\n- `indent=2` makes the file easy to read.\n- A `pathlib.Path` keeps the file handling short: `write_text` opens, writes and closes the file.\n- The file holds a list of objects, each with a `name` and a `done` list of date strings.",
+          "evidenceIds": ["c51", "c52", "c53", "c54", "c55", "c56", "c57", "c58", "f6"]
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "f6",
+          "caption": "save_habits converting habits with asdict and writing JSON text",
+          "sectionId": "s4"
+        }
+      ],
+      "skipped": [],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. A `date` converts to and from ISO strings, which sort in date order. `save_habits` turns each habit into a dictionary and writes the list as JSON text.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "fix",
+          "id": "s4",
+          "heading": "Saving habits as JSON",
+          "body": "- `save_habits` writes the habits to disk as JSON using `json.dumps`.\n- Each `Habit` is first turned into a dictionary with `asdict`.\n- The saving function:\n\n```python\nimport json\nfrom dataclasses import asdict\nfrom pathlib import Path\n\ndef save_habits(path: Path, habits: list[Habit]) -> None:\n    data = [asdict(h) for h in habits]\n    path.write_text(json.dumps(data, indent=2))\n```\n\n- `indent=2` makes the file easy to read.\n- A `pathlib.Path` keeps the file handling short: `write_text` opens, writes and closes the file.\n- The file holds a list of objects, each with a `name` and a `done` list of date strings.",
+          "evidenceIds": ["c59"]
+        },
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Loading habits and surviving a bad file",
+          "body": "- `load_habits` reads the JSON file back into a list of `Habit` objects.\n- On the first run the file doesn't exist, so `load_habits` returns an empty list instead of raising `FileNotFoundError`.\n- Broken JSON makes `json.loads` raise `JSONDecodeError`, which is caught and replaced by a clear message naming the file.",
+          "evidenceIds": ["c61", "c62", "c63", "c64", "c65", "c66", "c67"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": ["c60"],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. A `date` converts to and from ISO strings, which sort in date order. `save_habits` turns each habit into a dictionary and writes the list as JSON text. `load_habits` returns an empty list for a missing file and exits with a clear message for broken JSON.",
+      "questions": [
+        "What are the two failures `load_habits` must handle, and what does it do for each?"
+      ],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s5",
+          "heading": "Loading habits and surviving a bad file",
+          "body": "- The `load_habits` function:\n\n```python\ndef load_habits(path: Path) -> list[Habit]:\n    if not path.exists():\n        return []\n    try:\n        data = json.loads(path.read_text())\n    except json.JSONDecodeError as err:\n        raise SystemExit(f\"{path} is not valid JSON: {err}\")\n    return [Habit(**item) for item in data]\n```\n\n- `Habit(**item)` unpacks each dictionary into the fields.\n- `SystemExit` prints the message and stops the program cleanly.",
+          "evidenceIds": ["c68", "c69", "c70", "c71", "c72", "c73", "c74", "c75", "f7"]
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "f7",
+          "caption": "load_habits returning an empty list for a missing file",
+          "sectionId": "s5"
+        }
+      ],
+      "skipped": ["c76"],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. A `date` converts to and from ISO strings, which sort in date order. `save_habits` turns each habit into a dictionary and writes the list as JSON text. `load_habits` returns an empty list for a missing file and exits with a clear message for broken JSON.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "argparse subcommands",
+          "body": "- `argparse` from the standard library parses the command line; a parser with **subparsers** gives one subcommand per action.\n- `add` and `done` take a habit name; `list` takes no arguments.\n- The parser is built in one function:\n\n```python\nimport argparse\n\ndef build_parser() -> argparse.ArgumentParser:\n    parser = argparse.ArgumentParser(prog=\"habits\")\n    sub = parser.add_subparsers(dest=\"command\", required=True)\n    sub.add_parser(\"add\").add_argument(\"name\")\n    sub.add_parser(\"done\").add_argument(\"name\")\n    sub.add_parser(\"list\")\n    return parser\n```\n\n- `dest=\"command\"` stores which command was typed, and `required=True` forces the user to pick one.",
+          "evidenceIds": ["c77", "c78", "c79", "c80", "c81", "c82", "c83", "c84", "f8"]
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "f8",
+          "caption": "build_parser defining add, done and list subcommands",
+          "sectionId": "n1"
+        }
+      ],
+      "skipped": [],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. A `date` converts to and from ISO strings, which sort in date order. `load_habits` returns an empty list for a missing file and exits with a clear message for broken JSON. `argparse` subparsers define the `add`, `done` and `list` commands.",
+      "questions": ["What do `dest=\"command\"` and `required=True` each do in the parser?"],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s6",
+          "heading": "argparse subcommands",
+          "body": "- `argparse` also writes a help message for free: `-h` lists the commands.\n- A missing name is reported as an error by `argparse`.",
+          "evidenceIds": ["c85", "c86", "c87", "c88", "c89"]
+        },
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Help text for each subcommand",
+          "body": "- Each subparser can take its own `help` text, which `-h` shows next to the command.",
+          "evidenceIds": ["c92"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": ["c90", "c91"],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `save_habits` turns each habit into a dictionary and writes the list as JSON text. `load_habits` returns an empty list for a missing file and exits with a clear message for broken JSON. Each subparser can carry its own help text, so `-h` explains every command.",
+      "questions": ["Where does the text that `habits -h` shows for each command come from?"],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s7",
+          "heading": "Help text for each subcommand",
+          "body": "- `argparse` writes a help message for free.\n- With `help` text on each subparser, the command list explains itself.",
+          "evidenceIds": ["c93", "c94", "c95"]
+        },
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Wiring the add and done commands",
+          "body": "- A `main` function loads the habits, runs the chosen command, then saves them.\n- `add` appends a new `Habit` unless the name already exists.",
+          "evidenceIds": ["c97", "c98", "c99", "c100", "c101"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": ["c96"],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `save_habits` turns each habit into a dictionary and writes the list as JSON text. `argparse` subparsers define the `add`, `done` and `list` commands. `main` loads the habits, applies `add` or `done`, then saves; adding or marking twice changes nothing.",
+      "questions": ["Why does running `done` twice on the same day leave the streak unchanged?"],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s8",
+          "heading": "Wiring the add and done commands",
+          "body": "- `done` finds the habit by name and appends today's date string to its `done` list.\n- A day is added only once, so running `done` twice on the same day changes nothing.\n- `main` with the `add` and `done` branches:\n\n```python\ndef main(argv=None) -> None:\n    args = build_parser().parse_args(argv)\n    path = Path(\"habits.json\")\n    habits = load_habits(path)\n    if args.command == \"add\":\n        if all(h.name != args.name for h in habits):\n            habits.append(Habit(args.name))\n    elif args.command == \"done\":\n        for h in habits:\n            if h.name == args.name and today_str() not in h.done:\n                h.done.append(today_str())\n    save_habits(path, habits)\n```\n\n- The `list` command comes after the output formatting.",
+          "evidenceIds": ["c102", "c103", "c104", "c105", "c106", "c107", "c108", "c109", "f10"]
+        }
+      ],
+      "screenshots": [
+        { "id": "f10", "caption": "main with add and done branches", "sectionId": "s8" }
+      ],
+      "skipped": [],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `save_habits` turns each habit into a dictionary and writes the list as JSON text. `argparse` subparsers define the `add`, `done` and `list` commands. `main` loads the habits, applies `add` or `done`, then saves; adding or marking twice changes nothing.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "fix",
+          "id": "s8",
+          "heading": "Wiring the add and done commands",
+          "body": "- A `main` function loads the habits, runs the chosen command, then saves them.\n- `add` appends a new `Habit` unless the name already exists.\n- `done` finds the habit by name and appends today's date string to its `done` list.\n- A day is added only once, so running `done` twice on the same day changes nothing.\n- `main` with the `add` and `done` branches:\n\n```python\ndef main(argv=None) -> None:\n    args = build_parser().parse_args(argv)\n    path = Path(\"habits.json\")\n    habits = load_habits(path)\n    if args.command == \"add\":\n        if all(h.name != args.name for h in habits):\n            habits.append(Habit(args.name))\n    elif args.command == \"done\":\n        for h in habits:\n            if h.name == args.name and today_str() not in h.done:\n                h.done.append(today_str())\n    save_habits(path, habits)\n```\n\n- The `list` command comes after the output formatting.",
+          "evidenceIds": ["c110"]
+        },
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Counting a streak",
+          "body": "- The **streak** is the number of consecutive days ending today that the habit was done; if it was done yesterday but not yet today, the streak is still alive.\n- `streak(done, today)` takes the list of date strings and today's date and returns an integer.\n- The idea: turn the strings into a set of dates, then step back one day at a time from today.",
+          "evidenceIds": ["c112", "c113", "c114", "c115", "c116", "c117"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": ["c111"],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `save_habits` turns each habit into a dictionary and writes the list as JSON text. Each subparser can carry its own help text, so `-h` explains every command. `streak` turns the done strings into a set of dates and counts back one day at a time.",
+      "questions": ["Why does `streak` start from yesterday when today isn't in the set?"],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s9",
+          "heading": "Counting a streak",
+          "body": "- The streak function:\n\n```python\nfrom datetime import date, timedelta\n\ndef streak(done: list[str], today: date) -> int:\n    days = {date.fromisoformat(d) for d in done}\n    day = today if today in days else today - timedelta(days=1)\n    count = 0\n    while day in days:\n        count += 1\n        day -= timedelta(days=1)\n    return count\n```\n\n- The loop counts while the day is in the set, stepping back one day with `timedelta(days=1)`.\n- If neither today nor yesterday is done, the streak is `0`.",
+          "evidenceIds": ["c118", "c119", "c120", "c121", "c122", "c123", "c124", "c125", "f11"]
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "f11",
+          "caption": "streak function counting back through a set of dates",
+          "sectionId": "s9"
+        }
+      ],
+      "skipped": [],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `save_habits` turns each habit into a dictionary and writes the list as JSON text. Each subparser can carry its own help text, so `-h` explains every command. `streak` turns the done strings into a set of dates and counts back one day at a time.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Streaks across midnight and time zones",
+          "body": "- Edge case: the clock passing **midnight**.\n- Two completions ten minutes apart can land on two different dates.\n- The streak counts calendar days, not hours, so a `date` is stored and not a `datetime`.",
+          "evidenceIds": ["c127", "c128", "c129", "c130", "c131", "c132", "c133", "f12"]
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "f12",
+          "caption": "Timeline: two completions ten minutes apart across midnight, two dates",
+          "sectionId": "n1"
+        }
+      ],
+      "skipped": ["c126"],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `load_habits` returns an empty list for a missing file and exits with a clear message for broken JSON. Each subparser can carry its own help text, so `-h` explains every command. The streak counts calendar days, so it stores a `date` and ignores the hour and time zones.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s10",
+          "heading": "Streaks across midnight and time zones",
+          "body": "- Time zones make it worse: the same moment is a different day in different places.\n- `date.today()` uses the computer's clock, so the day matches the place where the user is.\n- Traveling can skip or repeat a day, and this tool does not handle that.",
+          "evidenceIds": ["c134", "c135", "c136", "c137", "c138", "c139", "c140"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": ["c141"],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `load_habits` returns an empty list for a missing file and exits with a clear message for broken JSON. Each subparser can carry its own help text, so `-h` explains every command. The streak counts calendar days, so it stores a `date` and ignores the hour and time zones.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Formatting the list output",
+          "body": "- `list` prints one line per habit with the name, the streak and a check mark if it was done today.\n- `format_habit` builds one line:\n\n```python\ndef format_habit(habit: Habit, today: date) -> str:\n    count = streak(habit.done, today)\n    mark = \"x\" if today.isoformat() in habit.done else \" \"\n    return f\"[{mark}] {habit.name:<12} {count} day streak\"\n```\n\n- `{habit.name:<12}` pads the name to twelve characters so the columns line up.",
+          "evidenceIds": ["c142", "c143", "c144", "c145", "c146", "c147", "c148", "c149", "f14"]
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "f14",
+          "caption": "format_habit building one line with name, mark and streak",
+          "sectionId": "n1"
+        }
+      ],
+      "skipped": [],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `load_habits` returns an empty list for a missing file and exits with a clear message for broken JSON. `main` loads the habits, applies `add` or `done`, then saves; adding or marking twice changes nothing. `format_habit` builds one padded line per habit, and `list` prints it for each habit.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s11",
+          "heading": "Formatting the list output",
+          "body": "- In `main`, a `list` branch prints `format_habit` for each habit:\n\n```python\n    elif args.command == \"list\":\n        for h in habits:\n            print(format_habit(h, date.today()))\n```\n\n- `today` is passed in rather than calling `date.today()` inside the function.",
+          "evidenceIds": ["c150", "c151", "c152", "c153", "c154"]
+        },
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Testing the streak with pytest",
+          "body": "- `streak` is tested with **pytest** because it is easy to get wrong.",
+          "evidenceIds": ["c157"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": ["c155", "c156"],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `load_habits` returns an empty list for a missing file and exits with a clear message for broken JSON. `streak` turns the done strings into a set of dates and counts back one day at a time. Three pytest tests with a fixed date cover a run, a missing today and a gap.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s12",
+          "heading": "Testing the streak with pytest",
+          "body": "- Tests go in `test_habits.py`, and pytest runs functions whose names start with `test_`.\n- Each test is a plain function with an `assert`; a fixed `today` keeps tests independent of the clock.\n- Three tests cover a run, a missing today, and a gap:\n\n```python\nfrom datetime import date\nfrom habits import streak\n\nTODAY = date(2026, 3, 1)\n\ndef test_three_day_run():\n    assert streak([\"2026-02-27\", \"2026-02-28\", \"2026-03-01\"], TODAY) == 3\n\ndef test_missing_today_keeps_streak():\n    assert streak([\"2026-02-27\", \"2026-02-28\"], TODAY) == 2\n\ndef test_gap_resets_streak():\n    assert streak([\"2026-02-25\", \"2026-03-01\"], TODAY) == 1\n```\n\n- The three cases: a three-day run gives `3`, a missing today still gives `2`, and a gap resets the count to `1`.",
+          "evidenceIds": ["c158", "c159", "c160", "c161", "c162", "c163", "c164", "c165", "f15"]
+        }
+      ],
+      "screenshots": [
+        { "id": "f15", "caption": "Three pytest tests for the streak function", "sectionId": "s12" }
+      ],
+      "skipped": [],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `load_habits` returns an empty list for a missing file and exits with a clear message for broken JSON. `streak` turns the done strings into a set of dates and counts back one day at a time. Three pytest tests with a fixed date cover a run, a missing today and a gap.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s12",
+          "heading": "Testing the streak with pytest",
+          "body": "- Running `pytest` in the terminal reports `3 passed`; a failing test shows which `assert` broke.",
+          "evidenceIds": ["c166", "c167", "c168", "c169", "c170"]
+        },
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Running the tool",
+          "body": "- `python habits.py add read` creates the habit `read`.",
+          "evidenceIds": ["c173"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": ["c171", "c172"],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `argparse` subparsers define the `add`, `done` and `list` commands. `streak` turns the done strings into a set of dates and counts back one day at a time. The commands `add`, `list` and `done` work end to end, and a broken file gives a clear message.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s13",
+          "heading": "Running the tool",
+          "body": "- `python habits.py list` shows `read` with a streak of `0`.\n- `python habits.py done read` marks it done today, and `list` then shows `[x] read` with a one day streak.\n- A second habit, `stretch`, starts with a streak of `0`.\n- Running `done read` again changes nothing: the streak stays at one.",
+          "evidenceIds": ["c174", "c175", "c176", "c177", "c178", "c179", "c180", "c181", "f16"]
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "f16",
+          "caption": "Terminal listing read with a check mark and a one day streak",
+          "sectionId": "s13"
+        }
+      ],
+      "skipped": [],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `argparse` subparsers define the `add`, `done` and `list` commands. `streak` turns the done strings into a set of dates and counts back one day at a time. The commands `add`, `list` and `done` work end to end, and a broken file gives a clear message.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s13",
+          "heading": "Running the tool",
+          "body": "- `habits.json` holds both habits, each with its `done` list of dates.\n- A file broken by hand gives the clear message naming the file.",
+          "evidenceIds": ["c182", "c183", "c184", "c185"]
+        },
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Packaging with a console script",
+          "body": "- Typing `python habits.py` every time is clumsy; a **console script** installs a short command, `habits`.\n- A `pyproject.toml` file describes the project and its entry point.",
+          "evidenceIds": ["c187", "c188", "c189"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": ["c186"],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `argparse` subparsers define the `add`, `done` and `list` commands. The streak counts calendar days, so it stores a `date` and ignores the hour and time zones. A `[project.scripts]` entry maps the `habits` command to `habits:main`.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s14",
+          "heading": "Packaging with a console script",
+          "body": "- The `pyproject.toml`:\n\n```toml\n[project]\nname = \"habits\"\nversion = \"0.1.0\"\n\n[project.scripts]\nhabits = \"habits:main\"\n```\n\n- The `[project.scripts]` table maps the command name to a function: `habits:main` means module `habits`, function `main`.\n- After `pip install -e .` in editable mode, `habits list` works directly in the terminal.",
+          "evidenceIds": ["c190", "c191", "c192", "c193", "c194", "c195", "c196", "c197", "f17"]
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "f17",
+          "caption": "pyproject.toml mapping the habits command to habits:main",
+          "sectionId": "s14"
+        }
+      ],
+      "skipped": [],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `argparse` subparsers define the `add`, `done` and `list` commands. The streak counts calendar days, so it stores a `date` and ignores the hour and time zones. A `[project.scripts]` entry maps the `habits` command to `habits:main`.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s14",
+          "heading": "Packaging with a console script",
+          "body": "- `main` takes an optional `argv`, so it can be called with a list of arguments.",
+          "evidenceIds": ["c198", "c199", "c200", "f18"]
+        },
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Recap",
+          "body": "- A habit is modeled with a `Habit` dataclass.\n- Dates are stored as ISO strings because JSON has no date type.\n- Habits are saved and loaded as JSON through a temporary file, handling a missing or broken file.",
+          "evidenceIds": ["c203", "c204", "c205", "c206", "f19"]
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "f19",
+          "caption": "Recap slide listing the pieces of the habit tracker",
+          "sectionId": "n1"
+        }
+      ],
+      "skipped": ["c201", "c202"],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `argparse` subparsers define the `add`, `done` and `list` commands. `format_habit` builds one padded line per habit, and `list` prints it for each habit. The tracker combines a dataclass, ISO date strings, JSON storage, argparse, a tested streak and a console script.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s15",
+          "heading": "Recap",
+          "body": "- `argparse` subcommands provide `add`, `done` and `list`.\n- The streak counts days in a row, using `date` and not `datetime`.\n- The streak is tested with `pytest`, and the tool is packaged with a console script.\n- Next steps: a command to delete a habit, or a weekly summary.",
+          "evidenceIds": ["c207", "c208", "c209", "c210", "c211", "c212"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": ["c213", "c214", "c215"],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `argparse` subparsers define the `add`, `done` and `list` commands. `format_habit` builds one padded line per habit, and `list` prints it for each habit. The tracker combines a dataclass, ISO date strings, JSON storage, argparse, a tested streak and a console script.",
+      "questions": [],
+      "uncertainties": []
+    }
+  ],
+  "hybrid": {
+    "answers": [
+      {
+        "sections": [
+          {
+            "action": "new",
+            "id": "n1",
+            "heading": "What the habit tracker does",
+            "body": "- The project is a **habit tracker** that runs in the terminal.\n- Three commands: `add` a habit, mark it `done`, and `list` the habits.\n- All the code lives in one file, `habits.py`.\n- Habits are saved in a **JSON file**, so there is no database to set up.\n- Only the standard library is used: `json`, `argparse` and `datetime`.",
+            "evidenceIds": ["c3", "c4", "c5", "c6", "c7", "c8", "c9", "f2"]
+          }
+        ],
+        "screenshots": [
+          {
+            "id": "f2",
+            "caption": "Slide listing the three commands and the JSON file",
+            "sectionId": "n1"
+          }
+        ],
+        "skipped": ["c1", "c2"],
+        "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak.",
+        "questions": [],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s1",
+            "heading": "What the habit tracker does",
+            "body": "- The **streak** is the number of days in a row the habit was done, and it is what keeps you motivated, so it is tested properly.\n- The plan: data model, dates, saving, loading, commands, then the streak, tests and packaging.",
+            "evidenceIds": ["c10", "c11", "c12", "c13", "c14", "c15"]
+          },
+          {
+            "action": "new",
+            "id": "n1",
+            "heading": "A dataclass models one habit",
+            "body": "- A habit is modeled by a `Habit` class with a `name` and a list of the days it was done.",
+            "evidenceIds": ["c17", "c18", "f3"]
+          }
+        ],
+        "screenshots": [],
+        "skipped": ["c16"],
+        "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings.",
+        "questions": [
+          "Why does `done` use `default_factory=list` instead of a plain empty list as its default?"
+        ],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s2",
+            "heading": "A dataclass models one habit",
+            "body": "- The `@dataclass` decorator writes the `__init__` method for us.\n- Import `dataclass` and `field` from the `dataclasses` module, then define the class:\n\n```python\nfrom dataclasses import dataclass, field\n\n@dataclass\nclass Habit:\n    name: str\n    done: list[str] = field(default_factory=list)\n```\n\n- `done` uses `default_factory=list`, so each habit gets its own list.\n- The days are stored as strings, because JSON has no date type.",
+            "evidenceIds": ["c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26", "f4"]
+          }
+        ],
+        "screenshots": [
+          {
+            "id": "f4",
+            "caption": "Habit dataclass with a name and a done list",
+            "sectionId": "s2"
+          }
+        ],
+        "skipped": [],
+        "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings.",
+        "questions": [],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "fix",
+            "id": "s2",
+            "heading": "A dataclass models one habit",
+            "body": "- A habit is modeled by a `Habit` class with a `name` and a list of the days it was done.\n- The `@dataclass` decorator writes the `__init__` method for us.\n- Import `dataclass` and `field` from the `dataclasses` module, then define the class:\n\n```python\nfrom dataclasses import dataclass, field\n\n@dataclass\nclass Habit:\n    name: str\n    done: list[str] = field(default_factory=list)\n```\n\n- `done` uses `default_factory=list`, so each habit gets its own list.\n- The days are stored as strings, because JSON has no date type.",
+            "evidenceIds": ["c27", "c28", "c29"]
+          },
+          {
+            "action": "new",
+            "id": "n1",
+            "heading": "Dates are stored as ISO strings",
+            "body": "- `date.today()` from the `datetime` module returns today's date, with no time of day.\n- To store a date in JSON it becomes a string with `isoformat()`, like `2026-12-02`.",
+            "evidenceIds": ["c31", "c32", "c33", "c34"]
+          }
+        ],
+        "screenshots": [],
+        "skipped": ["c30"],
+        "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. A `date` converts to and from ISO strings, which sort in date order.",
+        "questions": ["Why do ISO date strings help when counting streaks?"],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s3",
+            "heading": "Dates are stored as ISO strings",
+            "body": "- `date.fromisoformat()` parses such a string back into a `date`.\n- A small helper returns today's date as a string:\n\n```python\nfrom datetime import date\n\ndef today_str() -> str:\n    return date.today().isoformat()\n```\n\n- ISO strings sort in date order, so sorting the text sorts the days.",
+            "evidenceIds": ["c35", "c36", "c37", "c38", "c39", "c40", "c41", "c42", "f5"]
+          }
+        ],
+        "screenshots": [
+          {
+            "id": "f5",
+            "caption": "today_str helper returning today's date as ISO string",
+            "sectionId": "s3"
+          }
+        ],
+        "skipped": [],
+        "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. A `date` converts to and from ISO strings, which sort in date order.",
+        "questions": [],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "fix",
+            "id": "s3",
+            "heading": "Dates are stored as ISO strings",
+            "body": "- `date.today()` from the `datetime` module returns today's date, with no time of day.\n- To store a date in JSON it becomes a string with `isoformat()`, like `2026-12-02`.\n- `date.fromisoformat()` parses such a string back into a `date`.\n- A small helper returns today's date as a string:\n\n```python\nfrom datetime import date\n\ndef today_str() -> str:\n    return date.today().isoformat()\n```\n\n- ISO strings sort in date order, so sorting the text sorts the days.",
+            "evidenceIds": ["c43", "c44"]
+          },
+          {
+            "action": "new",
+            "id": "n1",
+            "heading": "Saving habits as JSON",
+            "body": "- `save_habits` writes the habits to disk as JSON using `json.dumps`.\n- Each `Habit` is first turned into a dictionary with `asdict`.",
+            "evidenceIds": ["c46", "c47", "c48", "c49", "c50"]
+          }
+        ],
+        "screenshots": [],
+        "skipped": ["c45"],
+        "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. A `date` converts to and from ISO strings, which sort in date order. `save_habits` turns each habit into a dictionary and writes the list as JSON text.",
+        "questions": [
+          "How does `asdict` help `save_habits`, and what does the saved file look like?"
+        ],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s4",
+            "heading": "Saving habits as JSON",
+            "body": "- The saving function:\n\n```python\nimport json\nfrom dataclasses import asdict\nfrom pathlib import Path\n\ndef save_habits(path: Path, habits: list[Habit]) -> None:\n    data = [asdict(h) for h in habits]\n    path.write_text(json.dumps(data, indent=2))\n```\n\n- `indent=2` makes the file easy to read.\n- A `pathlib.Path` keeps the file handling short: `write_text` opens, writes and closes the file.\n- The file holds a list of objects, each with a `name` and a `done` list of date strings.",
+            "evidenceIds": ["c51", "c52", "c53", "c54", "c55", "c56", "c57", "c58", "f6"]
+          }
+        ],
+        "screenshots": [
+          {
+            "id": "f6",
+            "caption": "save_habits converting habits with asdict and writing JSON text",
+            "sectionId": "s4"
+          }
+        ],
+        "skipped": [],
+        "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. A `date` converts to and from ISO strings, which sort in date order. `save_habits` turns each habit into a dictionary and writes the list as JSON text.",
+        "questions": [],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "fix",
+            "id": "s4",
+            "heading": "Saving habits as JSON",
+            "body": "- `save_habits` writes the habits to disk as JSON using `json.dumps`.\n- Each `Habit` is first turned into a dictionary with `asdict`.\n- The saving function:\n\n```python\nimport json\nfrom dataclasses import asdict\nfrom pathlib import Path\n\ndef save_habits(path: Path, habits: list[Habit]) -> None:\n    data = [asdict(h) for h in habits]\n    path.write_text(json.dumps(data, indent=2))\n```\n\n- `indent=2` makes the file easy to read.\n- A `pathlib.Path` keeps the file handling short: `write_text` opens, writes and closes the file.\n- The file holds a list of objects, each with a `name` and a `done` list of date strings.",
+            "evidenceIds": ["c59"]
+          },
+          {
+            "action": "new",
+            "id": "n1",
+            "heading": "Loading habits and surviving a bad file",
+            "body": "- `load_habits` reads the JSON file back into a list of `Habit` objects.\n- On the first run the file doesn't exist, so `load_habits` returns an empty list instead of raising `FileNotFoundError`.\n- Broken JSON makes `json.loads` raise `JSONDecodeError`, which is caught and replaced by a clear message naming the file.",
+            "evidenceIds": ["c61", "c62", "c63", "c64", "c65", "c66", "c67"]
+          }
+        ],
+        "screenshots": [],
+        "skipped": ["c60"],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s5",
+            "heading": "Loading habits and surviving a bad file",
+            "body": "- The `load_habits` function:\n\n```python\ndef load_habits(path: Path) -> list[Habit]:\n    if not path.exists():\n        return []\n    try:\n        data = json.loads(path.read_text())\n    except json.JSONDecodeError as err:\n        raise SystemExit(f\"{path} is not valid JSON: {err}\")\n    return [Habit(**item) for item in data]\n```\n\n- `Habit(**item)` unpacks each dictionary into the fields.\n- `SystemExit` prints the message and stops the program cleanly.",
+            "evidenceIds": ["c68", "c69", "c70", "c71", "c72", "c73", "c74", "c75", "f7"]
+          }
+        ],
+        "screenshots": [
+          {
+            "id": "f7",
+            "caption": "load_habits returning an empty list for a missing file",
+            "sectionId": "s5"
+          }
+        ],
+        "skipped": ["c76"],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "new",
+            "id": "n1",
+            "heading": "argparse subcommands",
+            "body": "- `argparse` from the standard library parses the command line; a parser with **subparsers** gives one subcommand per action.\n- `add` and `done` take a habit name; `list` takes no arguments.\n- The parser is built in one function:\n\n```python\nimport argparse\n\ndef build_parser() -> argparse.ArgumentParser:\n    parser = argparse.ArgumentParser(prog=\"habits\")\n    sub = parser.add_subparsers(dest=\"command\", required=True)\n    sub.add_parser(\"add\").add_argument(\"name\")\n    sub.add_parser(\"done\").add_argument(\"name\")\n    sub.add_parser(\"list\")\n    return parser\n```\n\n- `dest=\"command\"` stores which command was typed, and `required=True` forces the user to pick one.",
+            "evidenceIds": ["c77", "c78", "c79", "c80", "c81", "c82", "c83", "c84", "f8"]
+          }
+        ],
+        "screenshots": [
+          {
+            "id": "f8",
+            "caption": "build_parser defining add, done and list subcommands",
+            "sectionId": "n1"
+          }
+        ],
+        "skipped": [],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s6",
+            "heading": "argparse subcommands",
+            "body": "- `argparse` also writes a help message for free: `-h` lists the commands.\n- A missing name is reported as an error by `argparse`.",
+            "evidenceIds": ["c85", "c86", "c87", "c88", "c89"]
+          },
+          {
+            "action": "new",
+            "id": "n1",
+            "heading": "Help text for each subcommand",
+            "body": "- Each subparser can take its own `help` text, which `-h` shows next to the command.",
+            "evidenceIds": ["c92"]
+          }
+        ],
+        "screenshots": [],
+        "skipped": ["c90", "c91"],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s7",
+            "heading": "Help text for each subcommand",
+            "body": "- `argparse` writes a help message for free.\n- With `help` text on each subparser, the command list explains itself.",
+            "evidenceIds": ["c93", "c94", "c95"]
+          },
+          {
+            "action": "new",
+            "id": "n1",
+            "heading": "Wiring the add and done commands",
+            "body": "- A `main` function loads the habits, runs the chosen command, then saves them.\n- `add` appends a new `Habit` unless the name already exists.",
+            "evidenceIds": ["c97", "c98", "c99", "c100", "c101"]
+          }
+        ],
+        "screenshots": [],
+        "skipped": ["c96"],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s8",
+            "heading": "Wiring the add and done commands",
+            "body": "- `done` finds the habit by name and appends today's date string to its `done` list.\n- A day is added only once, so running `done` twice on the same day changes nothing.\n- `main` with the `add` and `done` branches:\n\n```python\ndef main(argv=None) -> None:\n    args = build_parser().parse_args(argv)\n    path = Path(\"habits.json\")\n    habits = load_habits(path)\n    if args.command == \"add\":\n        if all(h.name != args.name for h in habits):\n            habits.append(Habit(args.name))\n    elif args.command == \"done\":\n        for h in habits:\n            if h.name == args.name and today_str() not in h.done:\n                h.done.append(today_str())\n    save_habits(path, habits)\n```\n\n- The `list` command comes after the output formatting.",
+            "evidenceIds": ["c102", "c103", "c104", "c105", "c106", "c107", "c108", "c109", "f10"]
+          }
+        ],
+        "screenshots": [
+          { "id": "f10", "caption": "main with add and done branches", "sectionId": "s8" }
+        ],
+        "skipped": [],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "fix",
+            "id": "s8",
+            "heading": "Wiring the add and done commands",
+            "body": "- A `main` function loads the habits, runs the chosen command, then saves them.\n- `add` appends a new `Habit` unless the name already exists.\n- `done` finds the habit by name and appends today's date string to its `done` list.\n- A day is added only once, so running `done` twice on the same day changes nothing.\n- `main` with the `add` and `done` branches:\n\n```python\ndef main(argv=None) -> None:\n    args = build_parser().parse_args(argv)\n    path = Path(\"habits.json\")\n    habits = load_habits(path)\n    if args.command == \"add\":\n        if all(h.name != args.name for h in habits):\n            habits.append(Habit(args.name))\n    elif args.command == \"done\":\n        for h in habits:\n            if h.name == args.name and today_str() not in h.done:\n                h.done.append(today_str())\n    save_habits(path, habits)\n```\n\n- The `list` command comes after the output formatting.",
+            "evidenceIds": ["c110"]
+          },
+          {
+            "action": "new",
+            "id": "n1",
+            "heading": "Counting a streak",
+            "body": "- The **streak** is the number of consecutive days ending today that the habit was done; if it was done yesterday but not yet today, the streak is still alive.\n- `streak(done, today)` takes the list of date strings and today's date and returns an integer.\n- The idea: turn the strings into a set of dates, then step back one day at a time from today.",
+            "evidenceIds": ["c112", "c113", "c114", "c115", "c116", "c117"]
+          }
+        ],
+        "screenshots": [],
+        "skipped": ["c111"],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s9",
+            "heading": "Counting a streak",
+            "body": "- The streak function:\n\n```python\nfrom datetime import date, timedelta\n\ndef streak(done: list[str], today: date) -> int:\n    days = {date.fromisoformat(d) for d in done}\n    day = today if today in days else today - timedelta(days=1)\n    count = 0\n    while day in days:\n        count += 1\n        day -= timedelta(days=1)\n    return count\n```\n\n- The loop counts while the day is in the set, stepping back one day with `timedelta(days=1)`.\n- If neither today nor yesterday is done, the streak is `0`.",
+            "evidenceIds": ["c118", "c119", "c120", "c121", "c122", "c123", "c124", "c125", "f11"]
+          }
+        ],
+        "screenshots": [
+          {
+            "id": "f11",
+            "caption": "streak function counting back through a set of dates",
+            "sectionId": "s9"
+          }
+        ],
+        "skipped": [],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "new",
+            "id": "n1",
+            "heading": "Streaks across midnight and time zones",
+            "body": "- Edge case: the clock passing **midnight**.\n- Two completions ten minutes apart can land on two different dates.\n- The streak counts calendar days, not hours, so a `date` is stored and not a `datetime`.",
+            "evidenceIds": ["c127", "c128", "c129", "c130", "c131", "c132", "c133", "f12"]
+          }
+        ],
+        "screenshots": [
+          {
+            "id": "f12",
+            "caption": "Timeline: two completions ten minutes apart across midnight, two dates",
+            "sectionId": "n1"
+          }
+        ],
+        "skipped": ["c126"],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s10",
+            "heading": "Streaks across midnight and time zones",
+            "body": "- Time zones make it worse: the same moment is a different day in different places.\n- `date.today()` uses the computer's clock, so the day matches the place where the user is.\n- Traveling can skip or repeat a day, and this tool does not handle that.",
+            "evidenceIds": ["c134", "c135", "c136", "c137", "c138", "c139", "c140"]
+          }
+        ],
+        "screenshots": [],
+        "skipped": ["c141"],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "new",
+            "id": "n1",
+            "heading": "Formatting the list output",
+            "body": "- `list` prints one line per habit with the name, the streak and a check mark if it was done today.\n- `format_habit` builds one line:\n\n```python\ndef format_habit(habit: Habit, today: date) -> str:\n    count = streak(habit.done, today)\n    mark = \"x\" if today.isoformat() in habit.done else \" \"\n    return f\"[{mark}] {habit.name:<12} {count} day streak\"\n```\n\n- `{habit.name:<12}` pads the name to twelve characters so the columns line up.",
+            "evidenceIds": ["c142", "c143", "c144", "c145", "c146", "c147", "c148", "c149", "f14"]
+          }
+        ],
+        "screenshots": [
+          {
+            "id": "f14",
+            "caption": "format_habit building one line with name, mark and streak",
+            "sectionId": "n1"
+          }
+        ],
+        "skipped": [],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s11",
+            "heading": "Formatting the list output",
+            "body": "- In `main`, a `list` branch prints `format_habit` for each habit:\n\n```python\n    elif args.command == \"list\":\n        for h in habits:\n            print(format_habit(h, date.today()))\n```\n\n- `today` is passed in rather than calling `date.today()` inside the function.",
+            "evidenceIds": ["c150", "c151", "c152", "c153", "c154"]
+          },
+          {
+            "action": "new",
+            "id": "n1",
+            "heading": "Testing the streak with pytest",
+            "body": "- `streak` is tested with **pytest** because it is easy to get wrong.",
+            "evidenceIds": ["c157"]
+          }
+        ],
+        "screenshots": [],
+        "skipped": ["c155", "c156"],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s12",
+            "heading": "Testing the streak with pytest",
+            "body": "- Tests go in `test_habits.py`, and pytest runs functions whose names start with `test_`.\n- Each test is a plain function with an `assert`; a fixed `today` keeps tests independent of the clock.\n- Three tests cover a run, a missing today, and a gap:\n\n```python\nfrom datetime import date\nfrom habits import streak\n\nTODAY = date(2026, 3, 1)\n\ndef test_three_day_run():\n    assert streak([\"2026-02-27\", \"2026-02-28\", \"2026-03-01\"], TODAY) == 3\n\ndef test_missing_today_keeps_streak():\n    assert streak([\"2026-02-27\", \"2026-02-28\"], TODAY) == 2\n\ndef test_gap_resets_streak():\n    assert streak([\"2026-02-25\", \"2026-03-01\"], TODAY) == 1\n```\n\n- The three cases: a three-day run gives `3`, a missing today still gives `2`, and a gap resets the count to `1`.",
+            "evidenceIds": ["c158", "c159", "c160", "c161", "c162", "c163", "c164", "c165", "f15"]
+          }
+        ],
+        "screenshots": [
+          {
+            "id": "f15",
+            "caption": "Three pytest tests for the streak function",
+            "sectionId": "s12"
+          }
+        ],
+        "skipped": [],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s12",
+            "heading": "Testing the streak with pytest",
+            "body": "- Running `pytest` in the terminal reports `3 passed`; a failing test shows which `assert` broke.",
+            "evidenceIds": ["c166", "c167", "c168", "c169", "c170"]
+          },
+          {
+            "action": "new",
+            "id": "n1",
+            "heading": "Running the tool",
+            "body": "- `python habits.py add read` creates the habit `read`.",
+            "evidenceIds": ["c173"]
+          }
+        ],
+        "screenshots": [],
+        "skipped": ["c171", "c172"],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s13",
+            "heading": "Running the tool",
+            "body": "- `python habits.py list` shows `read` with a streak of `0`.\n- `python habits.py done read` marks it done today, and `list` then shows `[x] read` with a one day streak.\n- A second habit, `stretch`, starts with a streak of `0`.\n- Running `done read` again changes nothing: the streak stays at one.",
+            "evidenceIds": ["c174", "c175", "c176", "c177", "c178", "c179", "c180", "c181", "f16"]
+          }
+        ],
+        "screenshots": [
+          {
+            "id": "f16",
+            "caption": "Terminal listing read with a check mark and a one day streak",
+            "sectionId": "s13"
+          }
+        ],
+        "skipped": [],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s13",
+            "heading": "Running the tool",
+            "body": "- `habits.json` holds both habits, each with its `done` list of dates.\n- A file broken by hand gives the clear message naming the file.",
+            "evidenceIds": ["c182", "c183", "c184", "c185"]
+          },
+          {
+            "action": "new",
+            "id": "n1",
+            "heading": "Packaging with a console script",
+            "body": "- Typing `python habits.py` every time is clumsy; a **console script** installs a short command, `habits`.\n- A `pyproject.toml` file describes the project and its entry point.",
+            "evidenceIds": ["c187", "c188", "c189"]
+          }
+        ],
+        "screenshots": [],
+        "skipped": ["c186"],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s14",
+            "heading": "Packaging with a console script",
+            "body": "- The `pyproject.toml`:\n\n```toml\n[project]\nname = \"habits\"\nversion = \"0.1.0\"\n\n[project.scripts]\nhabits = \"habits:main\"\n```\n\n- The `[project.scripts]` table maps the command name to a function: `habits:main` means module `habits`, function `main`.\n- After `pip install -e .` in editable mode, `habits list` works directly in the terminal.",
+            "evidenceIds": ["c190", "c191", "c192", "c193", "c194", "c195", "c196", "c197", "f17"]
+          }
+        ],
+        "screenshots": [
+          {
+            "id": "f17",
+            "caption": "pyproject.toml mapping the habits command to habits:main",
+            "sectionId": "s14"
+          }
+        ],
+        "skipped": [],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s14",
+            "heading": "Packaging with a console script",
+            "body": "- `main` takes an optional `argv`, so it can be called with a list of arguments.",
+            "evidenceIds": ["c198", "c199", "c200", "f18"]
+          },
+          {
+            "action": "new",
+            "id": "n1",
+            "heading": "Recap",
+            "body": "- A habit is modeled with a `Habit` dataclass.\n- Dates are stored as ISO strings because JSON has no date type.\n- Habits are saved and loaded as JSON through a temporary file, handling a missing or broken file.",
+            "evidenceIds": ["c203", "c204", "c205", "c206", "f19"]
+          }
+        ],
+        "screenshots": [
+          {
+            "id": "f19",
+            "caption": "Recap slide listing the pieces of the habit tracker",
+            "sectionId": "n1"
+          }
+        ],
+        "skipped": ["c201", "c202"],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s15",
+            "heading": "Recap",
+            "body": "- `argparse` subcommands provide `add`, `done` and `list`.\n- The streak counts days in a row, using `date` and not `datetime`.\n- The streak is tested with `pytest`, and the tool is packaged with a console script.\n- Next steps: a command to delete a habit, or a weekly summary.",
+            "evidenceIds": ["c207", "c208", "c209", "c210", "c211", "c212"]
+          }
+        ],
+        "screenshots": [],
+        "skipped": ["c213", "c214", "c215"],
+        "uncertainties": []
+      }
+    ],
+    "rewrites": [
+      {
+        "sections": [
+          { "heading": "Loading habits, with a missing or broken file", "lines": ["s5.1-6"] },
+          { "heading": "Commands with `argparse` subparsers", "lines": ["s6.1-6", "s7.1-3"] },
+          { "heading": "The `add` and `done` commands", "lines": ["s8.1-6"] },
+          { "heading": "Computing the current streak", "lines": ["s9.1-3"] }
+        ],
+        "repeats": ["s7.2"],
+        "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `save_habits` turns each habit into a dictionary and writes the list as JSON text. Each subparser can carry its own help text, so `-h` explains every command. `streak` turns the done strings into a set of dates and counts back one day at a time.",
+        "questions": [
+          "What are the two failures `load_habits` must handle, and what does it do for each?",
+          "What do `dest=\"command\"` and `required=True` each do in the parser?",
+          "Where does the text that `habits -h` shows for each command come from?",
+          "Why does running `done` twice on the same day leave the streak unchanged?",
+          "Why does `streak` start from yesterday when today isn't in the set?"
+        ]
+      },
+      {
+        "sections": [
+          { "heading": "Computing the current streak", "lines": ["s9.1-6"] },
+          { "heading": "Why the streak uses `date`, not `datetime`", "lines": ["s10.1-6"] },
+          { "heading": "Formatting each habit's line in `list`", "lines": ["s11.1-5"] },
+          { "heading": "Testing `streak` with pytest", "lines": ["s12.1-6"] },
+          { "heading": "A demo run in the terminal", "lines": ["s13.1"] }
+        ],
+        "repeats": [],
+        "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `argparse` subparsers define the `add`, `done` and `list` commands. `streak` turns the done strings into a set of dates and counts back one day at a time. The commands `add`, `list` and `done` work end to end, and a broken file gives a clear message.",
+        "questions": []
+      },
+      {
+        "sections": [
+          { "heading": "A demo run in the terminal", "lines": ["s13.1-7"] },
+          { "heading": "A console script entry point", "lines": ["s14.1-6"] },
+          { "heading": "Recap: what the habit tracker is made of", "lines": ["s15.1-7"] }
+        ],
+        "repeats": [],
+        "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `argparse` subparsers define the `add`, `done` and `list` commands. `format_habit` builds one padded line per habit, and `list` prints it for each habit. The tracker combines a dataclass, ISO date strings, JSON storage, argparse, a tested streak and a console script.",
+        "questions": []
+      }
+    ]
+  },
+  "interval": {
+    "answers": [
+      {
+        "sections": [
+          {
+            "action": "new",
+            "id": "n1",
+            "heading": "What the habit tracker does",
+            "body": "- The project is a **habit tracker** that runs in the terminal.\n- Three commands: `add` a habit, mark it `done`, and `list` the habits.\n- All the code lives in one file, `habits.py`.\n- Habits are saved in a **JSON file**, so there is no database to set up.\n- Only the standard library is used: `json`, `argparse` and `datetime`.\n- The **streak** is the number of days in a row the habit was done, and it is what keeps you motivated, so it is tested properly.\n- The plan: data model, dates, saving, loading, commands, then the streak, tests and packaging.",
+            "evidenceIds": [
+              "c3",
+              "c4",
+              "c5",
+              "c6",
+              "c7",
+              "c8",
+              "c9",
+              "f2",
+              "c10",
+              "c11",
+              "c12",
+              "c13",
+              "c14",
+              "c15"
+            ]
+          },
+          {
+            "action": "new",
+            "id": "n2",
+            "heading": "A dataclass models one habit",
+            "body": "- A habit is modeled by a `Habit` class with a `name` and a list of the days it was done.\n- The `@dataclass` decorator writes the `__init__` method for us.\n- Import `dataclass` and `field` from the `dataclasses` module, then define the class:\n\n```python\nfrom dataclasses import dataclass, field\n\n@dataclass\nclass Habit:\n    name: str\n    done: list[str] = field(default_factory=list)\n```\n\n- `done` uses `default_factory=list`, so each habit gets its own list.\n- The days are stored as strings, because JSON has no date type.",
+            "evidenceIds": [
+              "c17",
+              "c18",
+              "f3",
+              "c19",
+              "c20",
+              "c21",
+              "c22",
+              "c23",
+              "c24",
+              "c25",
+              "c26",
+              "f4",
+              "c27",
+              "c28",
+              "c29"
+            ]
+          },
+          {
+            "action": "new",
+            "id": "n3",
+            "heading": "Dates are stored as ISO strings",
+            "body": "- `date.today()` from the `datetime` module returns today's date, with no time of day.\n- To store a date in JSON it becomes a string with `isoformat()`, like `2026-12-02`.\n- `date.fromisoformat()` parses such a string back into a `date`.\n- A small helper returns today's date as a string:\n\n```python\nfrom datetime import date\n\ndef today_str() -> str:\n    return date.today().isoformat()\n```\n\n- ISO strings sort in date order, so sorting the text sorts the days.",
+            "evidenceIds": [
+              "c31",
+              "c32",
+              "c33",
+              "c34",
+              "c35",
+              "c36",
+              "c37",
+              "c38",
+              "c39",
+              "c40",
+              "c41",
+              "c42",
+              "f5",
+              "c43",
+              "c44"
+            ]
+          },
+          {
+            "action": "new",
+            "id": "n4",
+            "heading": "Saving habits as JSON",
+            "body": "- `save_habits` writes the habits to disk as JSON using `json.dumps`.\n- Each `Habit` is first turned into a dictionary with `asdict`.\n- The saving function:\n\n```python\nimport json\nfrom dataclasses import asdict\nfrom pathlib import Path\n\ndef save_habits(path: Path, habits: list[Habit]) -> None:\n    data = [asdict(h) for h in habits]\n    path.write_text(json.dumps(data, indent=2))\n```\n\n- `indent=2` makes the file easy to read.\n- A `pathlib.Path` keeps the file handling short: `write_text` opens, writes and closes the file.",
+            "evidenceIds": ["c46", "c47", "c48", "c49", "c50", "c51", "c52", "c53", "c54", "f6"]
+          }
+        ],
+        "screenshots": [
+          {
+            "id": "f2",
+            "caption": "Slide listing the three commands and the JSON file",
+            "sectionId": "n1"
+          },
+          {
+            "id": "f4",
+            "caption": "Habit dataclass with a name and a done list",
+            "sectionId": "n2"
+          },
+          {
+            "id": "f5",
+            "caption": "today_str helper returning today's date as ISO string",
+            "sectionId": "n3"
+          },
+          {
+            "id": "f6",
+            "caption": "save_habits converting habits with asdict and writing JSON text",
+            "sectionId": "n4"
+          }
+        ],
+        "skipped": ["c1", "c2", "c16", "c30", "c45"],
+        "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `argparse` subparsers define the `add`, `done` and `list` commands. `format_habit` builds one padded line per habit, and `list` prints it for each habit. The tracker combines a dataclass, ISO date strings, JSON storage, argparse, a tested streak and a console script.",
+        "questions": [
+          "Why does `done` use `default_factory=list` instead of a plain empty list as its default?",
+          "Why do ISO date strings help when counting streaks?",
+          "How does `asdict` help `save_habits`, and what does the saved file look like?"
+        ],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s4",
+            "heading": "Saving habits as JSON",
+            "body": "- A `pathlib.Path` keeps the file handling short: `write_text` opens, writes and closes the file.\n- The file holds a list of objects, each with a `name` and a `done` list of date strings.",
+            "evidenceIds": ["c55", "c56", "c57", "c58", "c59"]
+          },
+          {
+            "action": "new",
+            "id": "n2",
+            "heading": "Loading habits and surviving a bad file",
+            "body": "- `load_habits` reads the JSON file back into a list of `Habit` objects.\n- On the first run the file doesn't exist, so `load_habits` returns an empty list instead of raising `FileNotFoundError`.\n- Broken JSON makes `json.loads` raise `JSONDecodeError`, which is caught and replaced by a clear message naming the file.\n- The `load_habits` function:\n\n```python\ndef load_habits(path: Path) -> list[Habit]:\n    if not path.exists():\n        return []\n    try:\n        data = json.loads(path.read_text())\n    except json.JSONDecodeError as err:\n        raise SystemExit(f\"{path} is not valid JSON: {err}\")\n    return [Habit(**item) for item in data]\n```\n\n- `Habit(**item)` unpacks each dictionary into the fields.\n- `SystemExit` prints the message and stops the program cleanly.",
+            "evidenceIds": [
+              "c61",
+              "c62",
+              "c63",
+              "c64",
+              "c65",
+              "c66",
+              "c67",
+              "c68",
+              "c69",
+              "c70",
+              "c71",
+              "c72",
+              "c73",
+              "c74",
+              "c75",
+              "f7"
+            ]
+          },
+          {
+            "action": "new",
+            "id": "n3",
+            "heading": "argparse subcommands",
+            "body": "- `argparse` from the standard library parses the command line; a parser with **subparsers** gives one subcommand per action.\n- `add` and `done` take a habit name; `list` takes no arguments.\n- The parser is built in one function:\n\n```python\nimport argparse\n\ndef build_parser() -> argparse.ArgumentParser:\n    parser = argparse.ArgumentParser(prog=\"habits\")\n    sub = parser.add_subparsers(dest=\"command\", required=True)\n    sub.add_parser(\"add\").add_argument(\"name\")\n    sub.add_parser(\"done\").add_argument(\"name\")\n    sub.add_parser(\"list\")\n    return parser\n```\n\n- `dest=\"command\"` stores which command was typed, and `required=True` forces the user to pick one.\n- `argparse` also writes a help message for free: `-h` lists the commands.\n- A missing name is reported as an error by `argparse`.",
+            "evidenceIds": [
+              "c77",
+              "c78",
+              "c79",
+              "c80",
+              "c81",
+              "c82",
+              "c83",
+              "c84",
+              "f8",
+              "c85",
+              "c86",
+              "c87",
+              "c88",
+              "c89"
+            ]
+          },
+          {
+            "action": "new",
+            "id": "n4",
+            "heading": "Help text for each subcommand",
+            "body": "- Each subparser can take its own `help` text, which `-h` shows next to the command.\n- `argparse` writes a help message for free.\n- With `help` text on each subparser, the command list explains itself.",
+            "evidenceIds": ["c92", "c93", "c94", "c95"]
+          },
+          {
+            "action": "new",
+            "id": "n5",
+            "heading": "Wiring the add and done commands",
+            "body": "- A `main` function loads the habits, runs the chosen command, then saves them.\n- `add` appends a new `Habit` unless the name already exists.\n- `done` finds the habit by name and appends today's date string to its `done` list.\n- A day is added only once, so running `done` twice on the same day changes nothing.\n- `main` with the `add` and `done` branches:\n\n```python\ndef main(argv=None) -> None:\n    args = build_parser().parse_args(argv)\n    path = Path(\"habits.json\")\n    habits = load_habits(path)\n    if args.command == \"add\":\n        if all(h.name != args.name for h in habits):\n            habits.append(Habit(args.name))\n    elif args.command == \"done\":\n        for h in habits:\n            if h.name == args.name and today_str() not in h.done:\n                h.done.append(today_str())\n    save_habits(path, habits)\n```\n\n- The `list` command comes after the output formatting.",
+            "evidenceIds": [
+              "c97",
+              "c98",
+              "c99",
+              "c100",
+              "c101",
+              "c102",
+              "c103",
+              "c104",
+              "c105",
+              "c106",
+              "c107",
+              "c108",
+              "c109",
+              "f10"
+            ]
+          }
+        ],
+        "screenshots": [
+          {
+            "id": "f7",
+            "caption": "load_habits returning an empty list for a missing file",
+            "sectionId": "n2"
+          },
+          {
+            "id": "f8",
+            "caption": "build_parser defining add, done and list subcommands",
+            "sectionId": "n3"
+          },
+          { "id": "f10", "caption": "main with add and done branches", "sectionId": "n5" }
+        ],
+        "skipped": ["c60", "c76", "c90", "c91", "c96"],
+        "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `argparse` subparsers define the `add`, `done` and `list` commands. `format_habit` builds one padded line per habit, and `list` prints it for each habit. The tracker combines a dataclass, ISO date strings, JSON storage, argparse, a tested streak and a console script.",
+        "questions": [
+          "What are the two failures `load_habits` must handle, and what does it do for each?",
+          "What do `dest=\"command\"` and `required=True` each do in the parser?",
+          "Where does the text that `habits -h` shows for each command come from?"
+        ],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s8",
+            "heading": "Wiring the add and done commands",
+            "body": "- A day is added only once, so running `done` twice on the same day changes nothing.\n- `main` with the `add` and `done` branches:\n\n```python\ndef main(argv=None) -> None:\n    args = build_parser().parse_args(argv)\n    path = Path(\"habits.json\")\n    habits = load_habits(path)\n    if args.command == \"add\":\n        if all(h.name != args.name for h in habits):\n            habits.append(Habit(args.name))\n    elif args.command == \"done\":\n        for h in habits:\n            if h.name == args.name and today_str() not in h.done:\n                h.done.append(today_str())\n    save_habits(path, habits)\n```",
+            "evidenceIds": ["c110"]
+          },
+          {
+            "action": "new",
+            "id": "n2",
+            "heading": "Counting a streak",
+            "body": "- The **streak** is the number of consecutive days ending today that the habit was done; if it was done yesterday but not yet today, the streak is still alive.\n- `streak(done, today)` takes the list of date strings and today's date and returns an integer.\n- The idea: turn the strings into a set of dates, then step back one day at a time from today.\n- The streak function:\n\n```python\nfrom datetime import date, timedelta\n\ndef streak(done: list[str], today: date) -> int:\n    days = {date.fromisoformat(d) for d in done}\n    day = today if today in days else today - timedelta(days=1)\n    count = 0\n    while day in days:\n        count += 1\n        day -= timedelta(days=1)\n    return count\n```\n\n- The loop counts while the day is in the set, stepping back one day with `timedelta(days=1)`.\n- If neither today nor yesterday is done, the streak is `0`.",
+            "evidenceIds": [
+              "c112",
+              "c113",
+              "c114",
+              "c115",
+              "c116",
+              "c117",
+              "c118",
+              "c119",
+              "c120",
+              "c121",
+              "c122",
+              "c123",
+              "c124",
+              "c125",
+              "f11"
+            ]
+          },
+          {
+            "action": "new",
+            "id": "n3",
+            "heading": "Streaks across midnight and time zones",
+            "body": "- Edge case: the clock passing **midnight**.\n- Two completions ten minutes apart can land on two different dates.\n- The streak counts calendar days, not hours, so a `date` is stored and not a `datetime`.\n- Time zones make it worse: the same moment is a different day in different places.\n- `date.today()` uses the computer's clock, so the day matches the place where the user is.\n- Traveling can skip or repeat a day, and this tool does not handle that.",
+            "evidenceIds": [
+              "c127",
+              "c128",
+              "c129",
+              "c130",
+              "c131",
+              "c132",
+              "c133",
+              "f12",
+              "c134",
+              "c135",
+              "c136",
+              "c137",
+              "c138",
+              "c139",
+              "c140"
+            ]
+          },
+          {
+            "action": "new",
+            "id": "n4",
+            "heading": "Formatting the list output",
+            "body": "- `list` prints one line per habit with the name, the streak and a check mark if it was done today.\n- `format_habit` builds one line:\n\n```python\ndef format_habit(habit: Habit, today: date) -> str:\n    count = streak(habit.done, today)\n    mark = \"x\" if today.isoformat() in habit.done else \" \"\n    return f\"[{mark}] {habit.name:<12} {count} day streak\"\n```\n\n- `{habit.name:<12}` pads the name to twelve characters so the columns line up.\n- In `main`, a `list` branch prints `format_habit` for each habit:\n\n```python\n    elif args.command == \"list\":\n        for h in habits:\n            print(format_habit(h, date.today()))\n```\n\n- `today` is passed in rather than calling `date.today()` inside the function.",
+            "evidenceIds": [
+              "c142",
+              "c143",
+              "c144",
+              "c145",
+              "c146",
+              "c147",
+              "c148",
+              "c149",
+              "f14",
+              "c150",
+              "c151",
+              "c152",
+              "c153",
+              "c154"
+            ]
+          },
+          {
+            "action": "new",
+            "id": "n5",
+            "heading": "Testing the streak with pytest",
+            "body": "- `streak` is tested with **pytest** because it is easy to get wrong.\n- Tests go in `test_habits.py`, and pytest runs functions whose names start with `test_`.\n- Each test is a plain function with an `assert`; a fixed `today` keeps tests independent of the clock.\n- Three tests cover a run, a missing today, and a gap:\n\n```python\nfrom datetime import date\nfrom habits import streak\n\nTODAY = date(2026, 3, 1)\n\ndef test_three_day_run():\n    assert streak([\"2026-02-27\", \"2026-02-28\", \"2026-03-01\"], TODAY) == 3\n\ndef test_missing_today_keeps_streak():\n    assert streak([\"2026-02-27\", \"2026-02-28\"], TODAY) == 2\n\ndef test_gap_resets_streak():\n    assert streak([\"2026-02-25\", \"2026-03-01\"], TODAY) == 1\n```",
+            "evidenceIds": ["c157", "c158", "c159", "c160", "c161", "c162", "c163"]
+          }
+        ],
+        "screenshots": [
+          {
+            "id": "f11",
+            "caption": "streak function counting back through a set of dates",
+            "sectionId": "n2"
+          },
+          {
+            "id": "f12",
+            "caption": "Timeline: two completions ten minutes apart across midnight, two dates",
+            "sectionId": "n3"
+          },
+          {
+            "id": "f14",
+            "caption": "format_habit building one line with name, mark and streak",
+            "sectionId": "n4"
+          }
+        ],
+        "skipped": ["c111", "c126", "c141", "c155", "c156"],
+        "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `argparse` subparsers define the `add`, `done` and `list` commands. `format_habit` builds one padded line per habit, and `list` prints it for each habit. The tracker combines a dataclass, ISO date strings, JSON storage, argparse, a tested streak and a console script.",
+        "questions": [
+          "Why does running `done` twice on the same day leave the streak unchanged?",
+          "Why does `streak` start from yesterday when today isn't in the set?"
+        ],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s12",
+            "heading": "Testing the streak with pytest",
+            "body": "- The three cases: a three-day run gives `3`, a missing today still gives `2`, and a gap resets the count to `1`.\n- Running `pytest` in the terminal reports `3 passed`; a failing test shows which `assert` broke.",
+            "evidenceIds": ["c164", "c165", "f15", "c166", "c167", "c168", "c169", "c170"]
+          },
+          {
+            "action": "new",
+            "id": "n2",
+            "heading": "Running the tool",
+            "body": "- `python habits.py add read` creates the habit `read`.\n- `python habits.py list` shows `read` with a streak of `0`.\n- `python habits.py done read` marks it done today, and `list` then shows `[x] read` with a one day streak.\n- A second habit, `stretch`, starts with a streak of `0`.\n- Running `done read` again changes nothing: the streak stays at one.\n- `habits.json` holds both habits, each with its `done` list of dates.\n- A file broken by hand gives the clear message naming the file.",
+            "evidenceIds": [
+              "c173",
+              "c174",
+              "c175",
+              "c176",
+              "c177",
+              "c178",
+              "c179",
+              "c180",
+              "c181",
+              "f16",
+              "c182",
+              "c183",
+              "c184",
+              "c185"
+            ]
+          },
+          {
+            "action": "new",
+            "id": "n3",
+            "heading": "Packaging with a console script",
+            "body": "- Typing `python habits.py` every time is clumsy; a **console script** installs a short command, `habits`.\n- A `pyproject.toml` file describes the project and its entry point.\n- The `pyproject.toml`:\n\n```toml\n[project]\nname = \"habits\"\nversion = \"0.1.0\"\n\n[project.scripts]\nhabits = \"habits:main\"\n```\n\n- The `[project.scripts]` table maps the command name to a function: `habits:main` means module `habits`, function `main`.\n- After `pip install -e .` in editable mode, `habits list` works directly in the terminal.\n- `main` takes an optional `argv`, so it can be called with a list of arguments.",
+            "evidenceIds": [
+              "c187",
+              "c188",
+              "c189",
+              "c190",
+              "c191",
+              "c192",
+              "c193",
+              "c194",
+              "c195",
+              "c196",
+              "c197",
+              "f17",
+              "c198",
+              "c199",
+              "c200",
+              "f18"
+            ]
+          },
+          {
+            "action": "new",
+            "id": "n4",
+            "heading": "Recap",
+            "body": "- A habit is modeled with a `Habit` dataclass.\n- Dates are stored as ISO strings because JSON has no date type.\n- Habits are saved and loaded as JSON through a temporary file, handling a missing or broken file.\n- `argparse` subcommands provide `add`, `done` and `list`.\n- The streak counts days in a row, using `date` and not `datetime`.\n- The streak is tested with `pytest`, and the tool is packaged with a console script.\n- Next steps: a command to delete a habit, or a weekly summary.",
+            "evidenceIds": [
+              "c203",
+              "c204",
+              "c205",
+              "c206",
+              "f19",
+              "c207",
+              "c208",
+              "c209",
+              "c210",
+              "c211",
+              "c212"
+            ]
+          }
+        ],
+        "screenshots": [
+          {
+            "id": "f15",
+            "caption": "Three pytest tests for the streak function",
+            "sectionId": "s12"
+          },
+          {
+            "id": "f16",
+            "caption": "Terminal listing read with a check mark and a one day streak",
+            "sectionId": "n2"
+          },
+          {
+            "id": "f17",
+            "caption": "pyproject.toml mapping the habits command to habits:main",
+            "sectionId": "n3"
+          },
+          {
+            "id": "f19",
+            "caption": "Recap slide listing the pieces of the habit tracker",
+            "sectionId": "n4"
+          }
+        ],
+        "skipped": ["c171", "c172", "c186", "c201", "c202", "c213", "c214", "c215"],
+        "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `argparse` subparsers define the `add`, `done` and `list` commands. `format_habit` builds one padded line per habit, and `list` prints it for each habit. The tracker combines a dataclass, ISO date strings, JSON storage, argparse, a tested streak and a console script.",
+        "questions": [],
+        "uncertainties": []
+      }
+    ]
+  },
+  "cleanup": {
+    "realtime": {
+      "sections": [
+        { "heading": "What the habit tracker does", "lines": ["s1.1-7"] },
+        { "heading": "A dataclass models one habit", "lines": ["s2.1-5"] },
+        { "heading": "Dates are stored as ISO strings", "lines": ["s3.1-5"] },
+        { "heading": "Saving habits as JSON", "lines": ["s4.1-6"] },
+        { "heading": "Loading habits and surviving a bad file", "lines": ["s5.1-6"] },
+        { "heading": "argparse subcommands and their help text", "lines": ["s6.1-6", "s7.1-3"] },
+        { "heading": "Wiring the add and done commands", "lines": ["s8.1-6"] },
+        { "heading": "Counting a streak", "lines": ["s9.1-6"] },
+        { "heading": "Streaks across midnight and time zones", "lines": ["s10.1-6"] },
+        { "heading": "Formatting the list output", "lines": ["s11.1-5"] },
+        { "heading": "Testing the streak with pytest", "lines": ["s12.1-6"] },
+        { "heading": "Running the tool", "lines": ["s13.1-7"] },
+        { "heading": "Packaging with a console script", "lines": ["s14.1-6"] },
+        { "heading": "What the project brings together", "lines": ["s15.1-7"] }
+      ],
+      "repeats": ["s7.2", "s15.1-2"],
+      "terms": [
+        {
+          "term": "`@dataclass`",
+          "definition": "A decorator that writes the class's `__init__` method."
+        },
+        {
+          "term": "`default_factory=list`",
+          "definition": "Gives each habit its own empty `done` list."
+        },
+        {
+          "term": "ISO date string",
+          "definition": "A date as `isoformat()` text such as `2026-12-02`; such strings sort in date order."
+        },
+        {
+          "term": "`asdict`",
+          "definition": "Turns each `Habit` into a dictionary before `json.dumps` writes it."
+        },
+        {
+          "term": "Subparsers",
+          "definition": "One `argparse` subcommand per action: `add`, `done` and `list`."
+        },
+        {
+          "term": "Streak",
+          "definition": "The number of consecutive days ending today that the habit was done; done yesterday but not yet today still counts."
+        },
+        {
+          "term": "`timedelta(days=1)`",
+          "definition": "Steps the date back one day at a time while counting."
+        },
+        {
+          "term": "pytest",
+          "definition": "Runs the functions whose names start with `test_`; each test is a plain function with an `assert`."
+        },
+        {
+          "term": "Console script",
+          "definition": "A short installed command, `habits`, mapped to a function in `pyproject.toml`."
+        }
+      ],
+      "tags": ["python", "command-line", "argparse", "dataclasses", "pytest"],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `argparse` subparsers define the `add`, `done` and `list` commands. `format_habit` builds one padded line per habit, and `list` prints it for each habit. The tracker combines a dataclass, ISO date strings, JSON storage, argparse, a tested streak and a console script.",
+      "questions": [
+        "Why does `done` use `default_factory=list` instead of a plain empty list as its default?",
+        "Why do ISO date strings help when counting streaks?",
+        "How does `asdict` help `save_habits`, and what does the saved file look like?",
+        "What are the two failures `load_habits` must handle, and what does it do for each?",
+        "What do `dest=\"command\"` and `required=True` each do in the parser?",
+        "Where does the text that `habits -h` shows for each command come from?",
+        "Why does running `done` twice on the same day leave the streak unchanged?",
+        "Why does `streak` start from yesterday when today isn't in the set?"
+      ]
+    },
+    "interval": {
+      "sections": [
+        { "heading": "What the habit tracker does", "lines": ["s1.1-7"] },
+        { "heading": "A dataclass models one habit", "lines": ["s2.1-5"] },
+        { "heading": "Dates are stored as ISO strings", "lines": ["s3.1-5"] },
+        { "heading": "Saving habits as JSON", "lines": ["s4.1-6"] },
+        { "heading": "Loading habits and surviving a bad file", "lines": ["s5.1-6"] },
+        { "heading": "argparse subcommands and their help text", "lines": ["s6.1-6", "s7.1-3"] },
+        { "heading": "Wiring the add and done commands", "lines": ["s8.1-6"] },
+        { "heading": "Counting a streak", "lines": ["s9.1-6"] },
+        { "heading": "Streaks across midnight and time zones", "lines": ["s10.1-6"] },
+        { "heading": "Formatting the list output", "lines": ["s11.1-5"] },
+        { "heading": "Testing the streak with pytest", "lines": ["s12.1-6"] },
+        { "heading": "Running the tool", "lines": ["s13.1-7"] },
+        { "heading": "Packaging with a console script", "lines": ["s14.1-6"] },
+        { "heading": "What the project brings together", "lines": ["s15.1-7"] }
+      ],
+      "repeats": ["s7.2", "s15.1-2"],
+      "terms": [
+        {
+          "term": "`@dataclass`",
+          "definition": "A decorator that writes the class's `__init__` method."
+        },
+        {
+          "term": "`default_factory=list`",
+          "definition": "Gives each habit its own empty `done` list."
+        },
+        {
+          "term": "ISO date string",
+          "definition": "A date as `isoformat()` text such as `2026-12-02`; such strings sort in date order."
+        },
+        {
+          "term": "`asdict`",
+          "definition": "Turns each `Habit` into a dictionary before `json.dumps` writes it."
+        },
+        {
+          "term": "Subparsers",
+          "definition": "One `argparse` subcommand per action: `add`, `done` and `list`."
+        },
+        {
+          "term": "Streak",
+          "definition": "The number of consecutive days ending today that the habit was done; done yesterday but not yet today still counts."
+        },
+        {
+          "term": "`timedelta(days=1)`",
+          "definition": "Steps the date back one day at a time while counting."
+        },
+        {
+          "term": "pytest",
+          "definition": "Runs the functions whose names start with `test_`; each test is a plain function with an `assert`."
+        },
+        {
+          "term": "Console script",
+          "definition": "A short installed command, `habits`, mapped to a function in `pyproject.toml`."
+        }
+      ],
+      "tags": ["python", "command-line", "argparse", "dataclasses", "pytest"],
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak. A `Habit` dataclass holds a name and a list of ISO date strings. `argparse` subparsers define the `add`, `done` and `list` commands. `format_habit` builds one padded line per habit, and `list` prints it for each habit. The tracker combines a dataclass, ISO date strings, JSON storage, argparse, a tested streak and a console script.",
+      "questions": [
+        "Why does `done` use `default_factory=list` instead of a plain empty list as its default?",
+        "Why do ISO date strings help when counting streaks?",
+        "How does `asdict` help `save_habits`, and what does the saved file look like?",
+        "What are the two failures `load_habits` must handle, and what does it do for each?",
+        "What do `dest=\"command\"` and `required=True` each do in the parser?",
+        "Where does the text that `habits -h` shows for each command come from?",
+        "Why does running `done` twice on the same day leave the streak unchanged?",
+        "Why does `streak` start from yesterday when today isn't in the set?"
+      ]
+    }
+  }
+}

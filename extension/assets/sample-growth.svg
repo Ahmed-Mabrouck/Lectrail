@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" fill="#16181d">
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="60" y="70" font-size="32" font-weight="600">The most looks a search needs</text>
+  <g font-size="22" fill="#555c68"><text x="60" y="140">Items</text><text x="330" y="140">Halving the list</text><text x="640" y="140">Reading in order</text></g>
+  <g stroke="#d8dce2" stroke-width="2"><path d="M60 160H900M60 270H900M60 380H900"/></g>
+  <g font-size="30"><text x="60" y="225">8</text><text x="60" y="335">1,000</text><text x="60" y="445">1,000,000</text>
+    <text x="640" y="225">8</text><text x="640" y="335">1,000</text><text x="640" y="445">1,000,000</text></g>
+  <g fill="#ffd43b"><rect x="330" y="190" width="40" height="50"/><rect x="330" y="300" width="100" height="50"/><rect x="330" y="410" width="200" height="50"/></g>
+  <g font-size="26" font-weight="600"><text x="342" y="224">4</text><text x="342" y="334">10</text><text x="342" y="444">20</text></g>
+</svg>

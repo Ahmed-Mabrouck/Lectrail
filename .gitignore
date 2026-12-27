@@ -1,0 +1,14 @@
+# Built by the scripts
+/dist/
+/artifacts/
+node_modules
+
+# Never in the repository: keys, and files that belong to one computer
+.env
+.env.*
+.DS_Store
+
+# Working notes
+/internal
+/CLAUDE.md
+/.claude/

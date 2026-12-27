@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Udemy's course player right after a page load: the course-content sidebar marks the current
+     lecture a moment late, so at first the page names only the course (heading and document
+     title). The course and lecture are invented. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Home Energy Audits | Udemy</title>
+    <style>
+      body { margin: 0; font: 14px sans-serif; }
+      header { height: 56px; }
+      .player { position: absolute; left: 0; top: 56px; width: 960px; height: 540px; background: #000; }
+      video { width: 100%; height: 100%; display: block; }
+      [data-purpose='sidebar'] { position: absolute; left: 960px; top: 56px; width: 280px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/course/home-energy-audits/" class="header--header-link--X0YLd">
+        <h1 class="ud-heading-md header--course-title--Hk2tX">Home Energy Audits</h1>
+      </a>
+    </header>
+    <div class="player"><video muted playsinline></video></div>
+    <div data-purpose="sidebar">
+      <h2>Course content</h2>
+      <div data-purpose="curriculum-section-container">
+        <div data-purpose="section-panel-0" class="section--section--BukKG">
+          <div data-purpose="section-heading">
+            <h3 class="ud-accordion-panel-heading">
+              <button type="button">
+                <span class="ud-accordion-panel-title">
+                  <span class="section--section-title--svpHP">Section 1: Getting started</span>
+                </span>
+              </button>
+            </h3>
+          </div>
+          <ul>
+            <li class="curriculum-item-link--curriculum-item--OVP5S" aria-current="false">
+              <div data-purpose="curriculum-item-0-0" class="item-link" role="link" tabindex="0">
+                <span data-purpose="item-title">1. Welcome to the course</span>
+              </div>
+            </li>
+            <li class="curriculum-item-link--curriculum-item--OVP5S" aria-current="false">
+              <div data-purpose="curriculum-item-0-1" class="item-link" role="link" tabindex="0">
+                <span data-purpose="item-title">2. The tools you need</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <script>
+      const canvas = Object.assign(document.createElement('canvas'), { width: 1280, height: 720 });
+      const ctx = canvas.getContext('2d');
+      setInterval(() => {
+        ctx.fillStyle = '#2d5b8a';
+        ctx.fillRect(0, 0, 1280, 720);
+      }, 100);
+      const video = document.querySelector('video');
+      video.srcObject = canvas.captureStream(10);
+      video.play();
+      // The sidebar catches up with the lecture a moment after the page has loaded.
+      setTimeout(() => {
+        const item = document.querySelector('[data-purpose="curriculum-item-0-0"]');
+        item.closest('li').setAttribute('aria-current', 'true');
+        item.classList.add('curriculum-item-link--is-current--2mKk4');
+      }, 1500);
+    </script>
+  </body>
+</html>

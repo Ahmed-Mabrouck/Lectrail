@@ -1,0 +1,6 @@
+# GitHub's language figures and diffs: libraries we copy, and files the scripts write
+extension/vendor/** linguist-vendored
+extension/_locales/** linguist-generated
+extension/guide.html linguist-generated
+extension/guide.ar.html linguist-generated
+package-lock.json linguist-generated

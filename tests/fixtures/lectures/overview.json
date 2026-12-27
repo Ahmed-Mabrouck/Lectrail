@@ -1,0 +1,420 @@
+{
+  "about": "A course introduction: about two minutes of an instructor talking to camera, with no slides. Its middle part (the case studies and the challenges) comes after the course outline and is easy to drop. Written for Lectrail's note-quality tests; the transcript and frames are invented. Each answer is the target a good model should return for that draft, not a recorded model response.",
+  "session": {
+    "id": "lecture-overview",
+    "course": "Home Energy Audits",
+    "courseId": "home-energy-audits",
+    "lesson": "Welcome to the course",
+    "lessonId": "52000001",
+    "platform": "udemy",
+    "order": 1,
+    "url": "https://www.udemy.com/course/home-energy-audits/learn/lecture/52000001#overview",
+    "duration": 130,
+    "subject": "",
+    "updated": "2026-11-30T12:00:00.000Z"
+  },
+  "settings": {
+    "language": "English",
+    "detail": "detailed",
+    "screenshotPolicy": "Keep code, diagrams, equations, worked examples, and informative slides. Ignore talking heads, repeated slides, loading screens, and controls.",
+    "extraInstructions": "Explain each idea clearly with the examples the lecture uses."
+  },
+  "cues": [
+    {
+      "id": "ov-c01",
+      "start": 0,
+      "end": 4,
+      "text": "Hello, and welcome to Home Energy Audits.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c02",
+      "start": 4,
+      "end": 9,
+      "text": "I'm really glad you've joined, and I can't wait to show you how much a house can tell you.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c03",
+      "start": 9,
+      "end": 14,
+      "text": "When I did my first audit I was amazed at how much heat was simply leaking out.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c04",
+      "start": 14,
+      "end": 19,
+      "text": "The good news is that none of this is hard, and you'll find problems on day one.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c05",
+      "start": 19,
+      "end": 25,
+      "text": "In this course we cover every step of a home energy audit, and I'll keep it up to date.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c06",
+      "start": 25,
+      "end": 30,
+      "text": "When the building regulations change, I'll add new lectures at no extra cost.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c07",
+      "start": 30,
+      "end": 36,
+      "text": "We start with the tools you need and a walk-through of a full audit.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c08",
+      "start": 36,
+      "end": 42,
+      "text": "Then we get into the key skills: reading a thermal camera and running a blower door test.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c09",
+      "start": 42,
+      "end": 47,
+      "text": "Most important of all is knowing where to look first.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c10",
+      "start": 47,
+      "end": 52,
+      "text": "You can check every wall and window, but you'll waste hours on places that barely matter.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c11",
+      "start": 52,
+      "end": 57,
+      "text": "A little planning before you start finds the big losses fast, and I'll show you how in a later lecture.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c12",
+      "start": 57,
+      "end": 62,
+      "text": "After that comes my favourite part, the heat loss calculator.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c13",
+      "start": 62,
+      "end": 67,
+      "text": "You enter each room's walls, windows and insulation, and it estimates the heat lost per hour.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c14",
+      "start": 67,
+      "end": 73,
+      "text": "Even better, you can change any input, say double glazing, and see the saving straight away.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c15",
+      "start": 73,
+      "end": 78,
+      "text": "It's the quickest way I know to decide which upgrade is worth paying for.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c16",
+      "start": 78,
+      "end": 84,
+      "text": "Next we move on to real case studies, because the big question with any method is, how does it work on my house?",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c17",
+      "start": 84,
+      "end": 89,
+      "text": "So I've audited three very different homes for this course.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c18",
+      "start": 89,
+      "end": 95,
+      "text": "A 1930s brick terrace, a timber-framed bungalow, and a top-floor flat in a concrete block.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c19",
+      "start": 95,
+      "end": 101,
+      "text": "For each one I built a full audit report, and we'll go through the findings together.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c20",
+      "start": 101,
+      "end": 106,
+      "text": "You'll see the thermal images, the airtightness numbers and the upgrade plan for each.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c21",
+      "start": 106,
+      "end": 112,
+      "text": "And then I'll set you challenges. Given a house plan and its energy bills, find the three upgrades with the best payback.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c22",
+      "start": 112,
+      "end": 118,
+      "text": "Without a method that kind of question can take days, but with the calculator you'll answer it in an afternoon.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c23",
+      "start": 118,
+      "end": 122,
+      "text": "I'm really looking forward to this.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c24",
+      "start": 122,
+      "end": 126,
+      "text": "If you have questions, the Q and A is open at any time.",
+      "source": "player captions"
+    },
+    {
+      "id": "ov-c25",
+      "start": 126,
+      "end": 130,
+      "text": "Let's get started.",
+      "source": "player captions"
+    }
+  ],
+  "frames": [
+    {
+      "id": "frame-ov-002",
+      "seconds": 2,
+      "kind": "talking head",
+      "shows": "The instructor standing in a kitchen, talking to camera."
+    },
+    {
+      "id": "frame-ov-064",
+      "seconds": 64,
+      "kind": "talking head",
+      "shows": "The instructor talking to camera from a closer angle, same kitchen."
+    }
+  ],
+  "answers": [
+    {
+      "sections": [
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "What the course covers",
+          "body": "- Every step of a **home energy audit**.\n- First the tools you need and a walk-through of a full audit.\n- Then the key skills: reading a **thermal camera** and running a **blower door test**.",
+          "evidenceIds": ["c5", "c7", "c8"]
+        },
+        {
+          "action": "new",
+          "id": "n2",
+          "heading": "Knowing where to look first",
+          "body": "Knowing where to look first matters more than any other skill.",
+          "evidenceIds": ["c9"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": ["c1", "c2", "c3", "c4", "c6"],
+      "summary": "Home Energy Audits teaches every step of a home energy audit: the tools, a walk-through of a full audit, and the key skills of reading a thermal camera and running a blower door test. The most important skill is knowing where to look first.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s2",
+          "heading": "Planning where to look first",
+          "body": "Checking every wall and window wastes hours on places that barely matter. A little planning before you start finds the big losses fast.",
+          "evidenceIds": ["c10", "c11"]
+        },
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "The heat loss calculator",
+          "body": "- Enter each room's **walls, windows and insulation**; the calculator estimates the **heat lost per hour**.\n- Change any input, such as adding double glazing, and see the saving straight away.\n- This makes it the quickest way to decide which upgrade is worth paying for.",
+          "evidenceIds": ["c12", "c13", "c14", "c15"]
+        },
+        {
+          "action": "new",
+          "id": "n2",
+          "heading": "Case studies: three audited homes",
+          "body": "A method has to work on real houses, so three very different homes were audited:\n\n- a **1930s brick terrace**,\n- a **timber-framed bungalow**,\n- a **top-floor flat** in a concrete block.",
+          "evidenceIds": ["c16", "c17", "c18"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": [],
+      "summary": "Home Energy Audits teaches every step of a home energy audit: the tools, a walk-through of a full audit, and the key skills of reading a thermal camera and running a blower door test. The most important skill is knowing where to look first, so planning finds the big heat losses fast. A heat loss calculator estimates each room's hourly heat loss and shows what an upgrade would save, and three audited homes serve as case studies.",
+      "questions": [
+        "How does the heat loss calculator help you decide whether an upgrade such as double glazing is worth paying for?"
+      ],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s4",
+          "heading": "Case studies: three audited homes",
+          "body": "Each home has a full audit report with its **thermal images**, **airtightness numbers** and **upgrade plan**, and the findings are worked through together.",
+          "evidenceIds": ["c19", "c20"]
+        },
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Payback challenges",
+          "body": "Given a house plan and its energy bills, find the **three upgrades with the best payback**. Without a method this can take days; with the heat loss calculator it takes an afternoon.",
+          "evidenceIds": ["c21", "c22"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": ["c23", "c24", "c25"],
+      "summary": "Home Energy Audits teaches every step of a home energy audit: the tools, a walk-through of a full audit, and the key skills of reading a thermal camera and running a blower door test. The most important skill is knowing where to look first, so planning finds the big heat losses fast. A heat loss calculator estimates each room's hourly heat loss and shows what an upgrade would save. Three audited homes, each with a full report, serve as case studies, and challenges ask you to find the upgrades with the best payback from a house plan and its energy bills.",
+      "questions": [
+        "Which two inputs do the payback challenges give you, and what do you have to work out from them?"
+      ],
+      "uncertainties": []
+    }
+  ],
+  "rewrite": {
+    "sections": [
+      { "heading": "What the course covers", "lines": ["s1.1-3"] },
+      { "heading": "Planning where to look first", "lines": ["s2.1-2"] },
+      { "heading": "The heat loss calculator", "lines": ["s3.1-3"] },
+      { "heading": "Case studies: three audited homes", "lines": ["s4.1-5"] },
+      { "heading": "Payback challenges", "lines": ["s5.1"] }
+    ],
+    "repeats": [],
+    "summary": "Home Energy Audits teaches every step of a home energy audit: the tools, a walk-through of a full audit, and the key skills of reading a thermal camera and running a blower door test. The most important skill is knowing where to look first, so planning finds the big heat losses fast. A heat loss calculator estimates each room's hourly heat loss and shows what an upgrade would save. Three audited homes, each with a full report, serve as case studies, and challenges ask you to find the upgrades with the best payback from a house plan and its energy bills.",
+    "questions": []
+  },
+  "interval": {
+    "answers": [
+      {
+        "sections": [
+          {
+            "action": "new",
+            "id": "n1",
+            "heading": "What the course covers",
+            "body": "- Every step of a **home energy audit**.\n- First the tools you need and a walk-through of a full audit.\n- Then the key skills: reading a **thermal camera** and running a **blower door test**.",
+            "evidenceIds": ["c5", "c7", "c8"]
+          },
+          {
+            "action": "new",
+            "id": "n2",
+            "heading": "Planning where to look first",
+            "body": "Knowing where to look first matters more than any other skill.\n\nChecking every wall and window wastes hours on places that barely matter. A little planning before you start finds the big losses fast.",
+            "evidenceIds": ["c9", "c10", "c11"]
+          },
+          {
+            "action": "new",
+            "id": "n3",
+            "heading": "The heat loss calculator",
+            "body": "- Enter each room's **walls, windows and insulation**; the calculator estimates the **heat lost per hour**.\n- Change any input, such as adding double glazing, and see the saving straight away.\n- This makes it the quickest way to decide which upgrade is worth paying for.",
+            "evidenceIds": ["c12", "c13", "c14", "c15"]
+          },
+          {
+            "action": "new",
+            "id": "n4",
+            "heading": "Case studies: three audited homes",
+            "body": "A method has to work on real houses, so three very different homes were audited:\n\n- a **1930s brick terrace**,\n- a **timber-framed bungalow**,\n- a **top-floor flat** in a concrete block.\n\nEach home has a full audit report with its **thermal images**, **airtightness numbers** and **upgrade plan**, and the findings are worked through together.",
+            "evidenceIds": ["c16", "c17", "c18", "c19", "c20"]
+          },
+          {
+            "action": "new",
+            "id": "n5",
+            "heading": "Payback challenges",
+            "body": "Given a house plan and its energy bills, find the **three upgrades with the best payback**. Without a method this can take days; with the heat loss calculator it takes an afternoon.",
+            "evidenceIds": ["c21", "c22"]
+          }
+        ],
+        "screenshots": [],
+        "skipped": ["c1", "c2", "c3", "c4", "c6", "c23", "c24", "c25"],
+        "summary": "Home Energy Audits teaches every step of a home energy audit: the tools, a walk-through of a full audit, and the key skills of reading a thermal camera and running a blower door test. The most important skill is knowing where to look first, so planning finds the big heat losses fast. A heat loss calculator estimates each room's hourly heat loss and shows what an upgrade would save. Three audited homes, each with a full report, serve as case studies, and challenges ask you to find the upgrades with the best payback from a house plan and its energy bills.",
+        "questions": [
+          "How does the heat loss calculator help you decide whether an upgrade such as double glazing is worth paying for?",
+          "Which two inputs do the payback challenges give you, and what do you have to work out from them?"
+        ],
+        "uncertainties": []
+      }
+    ]
+  },
+  "cleanup": {
+    "realtime": {
+      "sections": [
+        { "heading": "What the course covers", "lines": ["s1.1-3"] },
+        { "heading": "Planning where to look first", "lines": ["s2.1-2"] },
+        { "heading": "The heat loss calculator", "lines": ["s3.1-3"] },
+        { "heading": "Case studies: three audited homes", "lines": ["s4.1-5"] },
+        { "heading": "Payback challenges", "lines": ["s5.1"] }
+      ],
+      "repeats": [],
+      "terms": [
+        {
+          "term": "Heat loss calculator",
+          "definition": "Estimates each room's heat lost per hour from its walls, windows and insulation, and shows what a change saves."
+        },
+        {
+          "term": "Case studies",
+          "definition": "Three very different audited homes, each with a full report: thermal images, airtightness numbers and an upgrade plan."
+        },
+        {
+          "term": "Payback challenges",
+          "definition": "From a house plan and its energy bills, find the three upgrades with the best payback."
+        }
+      ],
+      "tags": ["home-energy-audit", "heat-loss", "course-overview"],
+      "summary": "Home Energy Audits teaches every step of a home energy audit: the tools, a walk-through of a full audit, and the key skills of reading a thermal camera and running a blower door test. The most important skill is knowing where to look first, so planning finds the big heat losses fast. A heat loss calculator estimates each room's hourly heat loss and shows what an upgrade would save. Three audited homes, each with a full report, serve as case studies, and challenges ask you to find the upgrades with the best payback from a house plan and its energy bills.",
+      "questions": [
+        "How does the heat loss calculator help you decide whether an upgrade such as double glazing is worth paying for?",
+        "Which two inputs do the payback challenges give you, and what do you have to work out from them?"
+      ]
+    },
+    "interval": {
+      "sections": [
+        { "heading": "What the course covers", "lines": ["s1.1-3"] },
+        { "heading": "Planning where to look first", "lines": ["s2.1-2"] },
+        { "heading": "The heat loss calculator", "lines": ["s3.1-3"] },
+        { "heading": "Case studies: three audited homes", "lines": ["s4.1-5"] },
+        { "heading": "Payback challenges", "lines": ["s5.1"] }
+      ],
+      "repeats": [],
+      "terms": [
+        {
+          "term": "Heat loss calculator",
+          "definition": "Estimates each room's heat lost per hour from its walls, windows and insulation, and shows what a change saves."
+        },
+        {
+          "term": "Case studies",
+          "definition": "Three very different audited homes, each with a full report: thermal images, airtightness numbers and an upgrade plan."
+        },
+        {
+          "term": "Payback challenges",
+          "definition": "From a house plan and its energy bills, find the three upgrades with the best payback."
+        }
+      ],
+      "tags": ["home-energy-audit", "heat-loss", "course-overview"],
+      "summary": "Home Energy Audits teaches every step of a home energy audit: the tools, a walk-through of a full audit, and the key skills of reading a thermal camera and running a blower door test. The most important skill is knowing where to look first, so planning finds the big heat losses fast. A heat loss calculator estimates each room's hourly heat loss and shows what an upgrade would save. Three audited homes, each with a full report, serve as case studies, and challenges ask you to find the upgrades with the best payback from a house plan and its energy bills.",
+      "questions": [
+        "How does the heat loss calculator help you decide whether an upgrade such as double glazing is worth paying for?",
+        "Which two inputs do the payback challenges give you, and what do you have to work out from them?"
+      ]
+    }
+  }
+}

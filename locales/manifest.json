@@ -1,0 +1,14 @@
+{
+  "extensionDescription": {
+    "en": "Turns course videos into linked notes in Obsidian, written with Claude or OpenAI. Mark the moment. Keep the note.",
+    "ar": "يحوّل فيديوهات الدورات إلى ملاحظات مترابطة في Obsidian، يكتبها Claude أو OpenAI. حدِّد اللحظة. احتفظ بالملاحظة."
+  },
+  "openLectrail": {
+    "en": "Open Lectrail for this lesson",
+    "ar": "فتح Lectrail لهذا الدرس"
+  },
+  "snipRegion": {
+    "en": "Snip a region of the lesson player",
+    "ar": "قص منطقة من مشغّل الدرس"
+  }
+}

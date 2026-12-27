@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <!-- Seam, 16 px. Drawn on the pixel grid, not scaled from extension/assets/mark.svg.
+       Flat colors; every straight edge on a whole pixel. The play, the crossing and the ink
+       line sit in rows 2-9, above the toolbar badge. `npm run icons` renders icon-16.png. -->
+  <defs>
+    <clipPath id="videoPane"><path d="M3.5,1H9V15H3.5A2.5,2.5 0 0 1 1,12.5V3.5A2.5,2.5 0 0 1 3.5,1Z"/></clipPath>
+  </defs>
+  <rect width="16" height="16" rx="3.5" fill="#828C9B"/>
+  <path d="M3.5,1H9V15H3.5A2.5,2.5 0 0 1 1,12.5V3.5A2.5,2.5 0 0 1 3.5,1Z" fill="#262B33"/>
+  <path d="M9,1H12.5A2.5,2.5 0 0 1 15,3.5V12.5A2.5,2.5 0 0 1 12.5,15H9Z" fill="#F4F2EC"/>
+  <g fill="#8E96A2">
+    <rect x="10" y="3" width="4" height="1"/>
+    <rect x="10" y="11" width="4" height="1"/>
+    <rect x="10" y="13" width="3" height="1"/>
+  </g>
+  <rect x="9" y="5" width="5" height="5" fill="#FFC928"/>
+  <path d="M3,2L12,7.5L3,13Z" fill="#FFFFFF" clip-path="url(#videoPane)"/>
+  <!-- Hinted: the tip past the seam is drawn as whole pixels (3 then 1) instead of the
+       anti-aliased triangle, so the ink reads as one crisp arrowhead running on as the line. -->
+  <g fill="#1B1F26">
+    <rect x="9" y="6" width="1" height="3"/>
+    <rect x="9" y="7" width="4" height="1"/>
+  </g>
+</svg>

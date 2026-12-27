@@ -1,0 +1,1384 @@
+{
+  "about": "A 20-minute coding lecture on building a command-line habit tracker in Python, with slides, code in an editor and a terminal. Written for Lectrail's Hybrid note-mode tests; the course, transcript and frames are invented. tests/support/make-seminar.mjs turns this script into tests/fixtures/lectures/seminar.json: each cue's `note` is the line a good model writes for it (\"\" continues the line before, null is filler), and a topic with `belongsTo` is a later clarification its stretch's rewrite moves into that topic's section.",
+  "session": {
+    "id": "lecture-seminar",
+    "course": "Practical Python Projects",
+    "courseId": "practical-python-projects",
+    "lesson": "Building a command-line habit tracker",
+    "lessonId": "52000007",
+    "platform": "udemy",
+    "order": 7,
+    "url": "https://www.udemy.com/course/practical-python-projects/learn/lecture/52000007#overview",
+    "subject": "Programming",
+    "updated": "2026-12-02T10:00:00.000Z"
+  },
+  "settings": {
+    "language": "English",
+    "detail": "detailed",
+    "screenshotPolicy": "Keep code, diagrams, equations, worked examples, and informative slides. Ignore talking heads, repeated slides, loading screens, and controls.",
+    "extraInstructions": "Preserve exact code, language and library versions when stated. Explain inputs, outputs, errors, edge cases and debugging steps. Never silently repair source code."
+  },
+  "topics": [
+    {
+      "heading": "What the habit tracker does",
+      "rewriteHeading": "What we build: a command-line habit tracker",
+      "summary": "The project is a terminal habit tracker with three commands, JSON storage and a tested streak.",
+      "question": null,
+      "belongsTo": null,
+      "cues": [
+        {
+          "text": "Hi everyone, and welcome back to the course.",
+          "seconds": 5,
+          "note": null
+        },
+        {
+          "text": "Let's get started with this lesson.",
+          "seconds": 5,
+          "note": null
+        },
+        {
+          "text": "We are going to build a habit tracker that runs in your terminal.",
+          "seconds": 5,
+          "note": "- The project is a **habit tracker** that runs in the terminal."
+        },
+        {
+          "text": "You add a habit, mark it done for the day, and list all your habits.",
+          "seconds": 6,
+          "note": "- Three commands: `add` a habit, mark it `done`, and `list` the habits."
+        },
+        {
+          "text": "Those three commands are everything the tool needs to do.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "We keep it small, so all the code lives in one file.",
+          "seconds": 5,
+          "note": "- All the code lives in one file, `habits.py`."
+        },
+        {
+          "text": "The data goes into a JSON file, so there is no database to set up.",
+          "seconds": 6,
+          "note": "- Habits are saved in a **JSON file**, so there is no database to set up."
+        },
+        {
+          "text": "We only use the standard library: json, argparse and datetime.",
+          "seconds": 5,
+          "note": "- Only the standard library is used: `json`, `argparse` and `datetime`."
+        },
+        {
+          "text": "Nothing to install, apart from pytest for the tests at the end.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "The feature that matters most is the streak.",
+          "seconds": 6,
+          "note": "- The **streak** is the number of days in a row the habit was done, and it is what keeps you motivated, so it is tested properly."
+        },
+        {
+          "text": "That is the number of days in a row you did the habit.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "It is what keeps you motivated, so we will test it properly.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "Our plan is the data model, dates, saving, loading, then the commands.",
+          "seconds": 6,
+          "note": "- The plan: data model, dates, saving, loading, commands, then the streak, tests and packaging."
+        },
+        {
+          "text": "After that come the streak, the tests and the packaging.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "By the end you will run it with a single word.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "Let's open the editor.",
+          "seconds": 6,
+          "note": null
+        }
+      ],
+      "frames": [
+        {
+          "after": 0,
+          "kind": "talking head",
+          "shows": "A person sits at a desk facing the camera, with a laptop and a plain wall behind them.",
+          "caption": null
+        },
+        {
+          "after": 3,
+          "kind": "slide",
+          "shows": "A slide titled Habit tracker with four bullets: add a habit, mark it done, list your habits, data stored in a JSON file.",
+          "caption": "Slide listing the three commands and the JSON file"
+        }
+      ]
+    },
+    {
+      "heading": "A dataclass models one habit",
+      "rewriteHeading": "The `Habit` dataclass",
+      "summary": "A `Habit` dataclass holds a name and a list of ISO date strings.",
+      "question": "Why does `done` use `default_factory=list` instead of a plain empty list as its default?",
+      "belongsTo": null,
+      "cues": [
+        {
+          "text": "Let's begin with the data model, a class called Habit.",
+          "seconds": 6,
+          "note": "- A habit is modeled by a `Habit` class with a `name` and a list of the days it was done."
+        },
+        {
+          "text": "A habit needs a name and a list of the days you did it.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "We could write an init method by hand, but a dataclass does it for us.",
+          "seconds": 6,
+          "note": "- The `@dataclass` decorator writes the `__init__` method for us."
+        },
+        {
+          "text": "So we import dataclass and field from the dataclasses module.",
+          "seconds": 6,
+          "note": "- Import `dataclass` and `field` from the `dataclasses` module, then define the class:"
+        },
+        {
+          "text": "Here it is: the name is a string, and done is a list of strings.",
+          "seconds": 6,
+          "note": "```python\nfrom dataclasses import dataclass, field\n\n@dataclass\nclass Habit:\n    name: str\n    done: list[str] = field(default_factory=list)\n```"
+        },
+        {
+          "text": "Notice that done uses default underscore factory.",
+          "seconds": 6,
+          "note": "- `done` uses `default_factory=list`, so each habit gets its own list."
+        },
+        {
+          "text": "A plain empty list as a default would be shared by every habit.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Python even refuses that, and raises an error.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "That's why we reach for field.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Why strings and not dates in the done list?",
+          "seconds": 6,
+          "note": "- The days are stored as strings, because JSON has no date type."
+        },
+        {
+          "text": "Because JSON has no date type, so we store the days as text.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "We convert to and from real dates when we need to.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "That keeps saving and loading very simple.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "That's our model.",
+          "seconds": 6,
+          "note": null
+        }
+      ],
+      "frames": [
+        {
+          "after": 0,
+          "kind": "code",
+          "shows": "An empty editor with habits.py open, a blank file with no code yet.",
+          "caption": null
+        },
+        {
+          "after": 4,
+          "kind": "code",
+          "shows": "Editor showing:\nfrom dataclasses import dataclass, field\n\n@dataclass\nclass Habit:\n    name: str\n    done: list[str] = field(default_factory=list)",
+          "caption": "Habit dataclass with a name and a done list"
+        }
+      ]
+    },
+    {
+      "heading": "Dates are stored as ISO strings",
+      "rewriteHeading": "Today's date and ISO strings",
+      "summary": "A `date` converts to and from ISO strings, which sort in date order.",
+      "question": "Why do ISO date strings help when counting streaks?",
+      "belongsTo": null,
+      "cues": [
+        {
+          "text": "We use the date class from the datetime module.",
+          "seconds": 5,
+          "note": "- `date.today()` from the `datetime` module returns today's date, with no time of day."
+        },
+        {
+          "text": "Calling date dot today gives you today's date.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "It has no time of day, just the year, month and day.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "To store a date in JSON, we turn it into a string.",
+          "seconds": 5,
+          "note": "- To store a date in JSON it becomes a string with `isoformat()`, like `2026-12-02`."
+        },
+        {
+          "text": "The isoformat method does exactly that.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "So today might print as 2026 dash 12 dash 02.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Going back, date dot fromisoformat parses that string.",
+          "seconds": 5,
+          "note": "- `date.fromisoformat()` parses such a string back into a `date`."
+        },
+        {
+          "text": "Those two methods are exact opposites.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Here is a small helper function.",
+          "seconds": 6,
+          "note": "- A small helper returns today's date as a string:"
+        },
+        {
+          "text": "It is one line: return date today, isoformat.",
+          "seconds": 5,
+          "note": "```python\nfrom datetime import date\n\ndef today_str() -> str:\n    return date.today().isoformat()\n```"
+        },
+        {
+          "text": "ISO strings also sort in date order.",
+          "seconds": 6,
+          "note": "- ISO strings sort in date order, so sorting the text sorts the days."
+        },
+        {
+          "text": "Sorting the text gives the same order as sorting the dates.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "That will help us when we count streaks.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "That's all we need from the datetime module.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Let's move on.",
+          "seconds": 6,
+          "note": null
+        }
+      ],
+      "frames": [
+        {
+          "after": 9,
+          "kind": "code",
+          "shows": "Editor showing:\nfrom datetime import date\n\ndef today_str() -> str:\n    return date.today().isoformat()",
+          "caption": "today_str helper returning today's date as ISO string"
+        }
+      ]
+    },
+    {
+      "heading": "Saving habits as JSON",
+      "rewriteHeading": "Saving habits as JSON",
+      "summary": "`save_habits` turns each habit into a dictionary and writes the list as JSON text.",
+      "question": "How does `asdict` help `save_habits`, and what does the saved file look like?",
+      "belongsTo": null,
+      "cues": [
+        {
+          "text": "The save_habits function writes the habits to disk as JSON, using json dumps.",
+          "seconds": 5,
+          "note": "- `save_habits` writes the habits to disk as JSON using `json.dumps`."
+        },
+        {
+          "text": "It takes a path and the list of habits.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "First we turn each habit into a dictionary.",
+          "seconds": 6,
+          "note": "- Each `Habit` is first turned into a dictionary with `asdict`."
+        },
+        {
+          "text": "The asdict function from dataclasses does that for us.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "Then json dumps makes the text, and we write it to the path.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Let me show the saving function.",
+          "seconds": 6,
+          "note": "- The saving function:"
+        },
+        {
+          "text": "It is only three lines.",
+          "seconds": 5,
+          "note": "```python\nimport json\nfrom dataclasses import asdict\nfrom pathlib import Path\n\ndef save_habits(path: Path, habits: list[Habit]) -> None:\n    data = [asdict(h) for h in habits]\n    path.write_text(json.dumps(data, indent=2))\n```"
+        },
+        {
+          "text": "The indent argument makes the file easy to read.",
+          "seconds": 6,
+          "note": "- `indent=2` makes the file easy to read."
+        },
+        {
+          "text": "You can open it in any editor and see your habits.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "A path object keeps the file handling short.",
+          "seconds": 5,
+          "note": "- A `pathlib.Path` keeps the file handling short: `write_text` opens, writes and closes the file."
+        },
+        {
+          "text": "Write text opens, writes and closes the file for us.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "So there is no with block to remember.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "The file ends up as a list of small objects.",
+          "seconds": 5,
+          "note": "- The file holds a list of objects, each with a `name` and a `done` list of date strings."
+        },
+        {
+          "text": "Each one has a name and a done list of date strings.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "That's the whole saving side.",
+          "seconds": 6,
+          "note": null
+        }
+      ],
+      "frames": [
+        {
+          "after": 6,
+          "kind": "code",
+          "shows": "Editor showing:\nimport json\nfrom dataclasses import asdict\nfrom pathlib import Path\n\ndef save_habits(path: Path, habits: list[Habit]) -> None:\n    data = [asdict(h) for h in habits]\n    path.write_text(json.dumps(data, indent=2))",
+          "caption": "save_habits converting habits with asdict and writing JSON text"
+        }
+      ]
+    },
+    {
+      "heading": "Loading habits and surviving a bad file",
+      "rewriteHeading": "Loading habits, with a missing or broken file",
+      "summary": "`load_habits` returns an empty list for a missing file and exits with a clear message for broken JSON.",
+      "question": "What are the two failures `load_habits` must handle, and what does it do for each?",
+      "belongsTo": null,
+      "cues": [
+        {
+          "text": "Now the reverse: load_habits reads the file back into habits.",
+          "seconds": 5,
+          "note": "- `load_habits` reads the JSON file back into a list of `Habit` objects."
+        },
+        {
+          "text": "It parses the text with json loads.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "Then it builds a Habit from each dictionary.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "But what if the file doesn't exist yet? On the first run it won't.",
+          "seconds": 6,
+          "note": "- On the first run the file doesn't exist, so `load_habits` returns an empty list instead of raising `FileNotFoundError`."
+        },
+        {
+          "text": "Without a check, Python raises a FileNotFoundError.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "So if the path doesn't exist, we return an empty list.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "There's a second problem, a file with broken JSON.",
+          "seconds": 6,
+          "note": "- Broken JSON makes `json.loads` raise `JSONDecodeError`, which is caught and replaced by a clear message naming the file."
+        },
+        {
+          "text": "Maybe you edited it by hand and left out a comma.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "Then json loads raises a JSONDecodeError.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "We catch it and raise a clear message instead.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "The message names the file, so you know what to fix.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "Here is the load_habits function.",
+          "seconds": 5,
+          "note": "- The `load_habits` function:"
+        },
+        {
+          "text": "A missing file gives an empty list, a broken file a clear error.",
+          "seconds": 6,
+          "note": "```python\ndef load_habits(path: Path) -> list[Habit]:\n    if not path.exists():\n        return []\n    try:\n        data = json.loads(path.read_text())\n    except json.JSONDecodeError as err:\n        raise SystemExit(f\"{path} is not valid JSON: {err}\")\n    return [Habit(**item) for item in data]\n```"
+        },
+        {
+          "text": "Habit with two stars unpacks each dictionary into the fields.",
+          "seconds": 5,
+          "note": "- `Habit(**item)` unpacks each dictionary into the fields."
+        },
+        {
+          "text": "SystemExit prints the clear message and stops cleanly.",
+          "seconds": 5,
+          "note": "- `SystemExit` prints the message and stops the program cleanly."
+        },
+        {
+          "text": "OK, that's loading done.",
+          "seconds": 6,
+          "note": null
+        }
+      ],
+      "frames": [
+        {
+          "after": 12,
+          "kind": "code",
+          "shows": "Editor showing:\ndef load_habits(path: Path) -> list[Habit]:\n    if not path.exists():\n        return []\n    try:\n        data = json.loads(path.read_text())\n    except json.JSONDecodeError as err:\n        raise SystemExit(f\"{path} is not valid JSON: {err}\")\n    return [Habit(**item) for item in data]",
+          "caption": "load_habits returning an empty list for a missing file"
+        }
+      ]
+    },
+    {
+      "heading": "argparse subcommands",
+      "rewriteHeading": "Commands with `argparse` subparsers",
+      "summary": "`argparse` subparsers define the `add`, `done` and `list` commands.",
+      "question": "What do `dest=\"command\"` and `required=True` each do in the parser?",
+      "belongsTo": null,
+      "cues": [
+        {
+          "text": "Now the command line, using argparse from the standard library.",
+          "seconds": 5,
+          "note": "- `argparse` from the standard library parses the command line; a parser with **subparsers** gives one subcommand per action."
+        },
+        {
+          "text": "We create a parser and then add subparsers.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Each subparser is one command, like add, done or list.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "The add and done commands take one argument, the habit name.",
+          "seconds": 5,
+          "note": "- `add` and `done` take a habit name; `list` takes no arguments."
+        },
+        {
+          "text": "The list command takes no arguments at all.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Let me show the parser function.",
+          "seconds": 6,
+          "note": "- The parser is built in one function:"
+        },
+        {
+          "text": "I call it build_parser, and it returns the parser.",
+          "seconds": 6,
+          "note": "```python\nimport argparse\n\ndef build_parser() -> argparse.ArgumentParser:\n    parser = argparse.ArgumentParser(prog=\"habits\")\n    sub = parser.add_subparsers(dest=\"command\", required=True)\n    sub.add_parser(\"add\").add_argument(\"name\")\n    sub.add_parser(\"done\").add_argument(\"name\")\n    sub.add_parser(\"list\")\n    return parser\n```"
+        },
+        {
+          "text": "The dest argument stores which command was typed.",
+          "seconds": 5,
+          "note": "- `dest=\"command\"` stores which command was typed, and `required=True` forces the user to pick one."
+        },
+        {
+          "text": "And required true means you must pick one.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Without it, running the tool with nothing would do nothing.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Argparse also gives us a help message for free.",
+          "seconds": 5,
+          "note": "- `argparse` also writes a help message for free: `-h` lists the commands."
+        },
+        {
+          "text": "Run the tool with dash h and you see the commands.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "It also reports an error if the name is missing.",
+          "seconds": 6,
+          "note": "- A missing name is reported as an error by `argparse`."
+        },
+        {
+          "text": "Great, parsing is done, so next we handle each command.",
+          "seconds": 6,
+          "note": null
+        }
+      ],
+      "frames": [
+        {
+          "after": 6,
+          "kind": "code",
+          "shows": "Editor showing:\nimport argparse\n\ndef build_parser() -> argparse.ArgumentParser:\n    parser = argparse.ArgumentParser(prog=\"habits\")\n    sub = parser.add_subparsers(dest=\"command\", required=True)\n    sub.add_parser(\"add\").add_argument(\"name\")\n    sub.add_parser(\"done\").add_argument(\"name\")\n    sub.add_parser(\"list\")\n    return parser",
+          "caption": "build_parser defining add, done and list subcommands"
+        }
+      ]
+    },
+    {
+      "heading": "Help text for each subcommand",
+      "rewriteHeading": "Help text for each subcommand",
+      "summary": "Each subparser can carry its own help text, so `-h` explains every command.",
+      "question": "Where does the text that `habits -h` shows for each command come from?",
+      "belongsTo": 5,
+      "cues": [
+        {
+          "text": "Before we move on, one more thing about the parser.",
+          "seconds": 5,
+          "note": null
+        },
+        {
+          "text": "Each subparser can have its own help text.",
+          "seconds": 5,
+          "note": "- Each subparser can take its own `help` text, which `-h` shows next to the command."
+        },
+        {
+          "text": "You pass help equals a short sentence to add parser.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "Remember, argparse writes a help message for free.",
+          "seconds": 5,
+          "note": "- `argparse` writes a help message for free.",
+          "restates": "- `argparse` also writes a help message for free: `-h` lists the commands."
+        },
+        {
+          "text": "With help text on each subparser, the list of commands explains itself.",
+          "seconds": 5,
+          "note": "- With `help` text on each subparser, the command list explains itself."
+        },
+        {
+          "text": "OK, now let's really move on.",
+          "seconds": 5,
+          "note": null
+        }
+      ],
+      "frames": [
+        {
+          "after": 0,
+          "kind": "talking head",
+          "shows": "A person at a desk leaning toward the camera, one hand raised as they speak.",
+          "caption": null
+        }
+      ]
+    },
+    {
+      "heading": "Wiring the add and done commands",
+      "rewriteHeading": "The `add` and `done` commands",
+      "summary": "`main` loads the habits, applies `add` or `done`, then saves; adding or marking twice changes nothing.",
+      "question": "Why does running `done` twice on the same day leave the streak unchanged?",
+      "belongsTo": null,
+      "cues": [
+        {
+          "text": "Now we connect each command to the real work.",
+          "seconds": 5,
+          "note": "- A `main` function loads the habits, runs the chosen command, then saves them."
+        },
+        {
+          "text": "Main loads the habits first.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Then it looks at which command was typed.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "At the end it saves, so changes are never lost.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "Add appends a new Habit, unless the name is already there.",
+          "seconds": 6,
+          "note": "- `add` appends a new `Habit` unless the name already exists."
+        },
+        {
+          "text": "If it exists we do nothing, and don't add a duplicate.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "For done, we find the habit by name.",
+          "seconds": 5,
+          "note": "- `done` finds the habit by name and appends today's date string to its `done` list."
+        },
+        {
+          "text": "Then we add today's date string to its done list.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "But we only add it once per day.",
+          "seconds": 6,
+          "note": "- A day is added only once, so running `done` twice on the same day changes nothing."
+        },
+        {
+          "text": "So running done twice on the same day changes nothing.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "Here is the main function with both commands.",
+          "seconds": 6,
+          "note": "- `main` with the `add` and `done` branches:"
+        },
+        {
+          "text": "Read through it, it's short.",
+          "seconds": 6,
+          "note": "```python\ndef main(argv=None) -> None:\n    args = build_parser().parse_args(argv)\n    path = Path(\"habits.json\")\n    habits = load_habits(path)\n    if args.command == \"add\":\n        if all(h.name != args.name for h in habits):\n            habits.append(Habit(args.name))\n    elif args.command == \"done\":\n        for h in habits:\n            if h.name == args.name and today_str() not in h.done:\n                h.done.append(today_str())\n    save_habits(path, habits)\n```"
+        },
+        {
+          "text": "The list command comes after we format the output.",
+          "seconds": 5,
+          "note": "- The `list` command comes after the output formatting."
+        },
+        {
+          "text": "For now, add and done print nothing.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Quiet tools are the best tools, right?",
+          "seconds": 6,
+          "note": null
+        }
+      ],
+      "frames": [
+        {
+          "after": 11,
+          "kind": "code",
+          "shows": "Editor showing:\ndef main(argv=None) -> None:\n    args = build_parser().parse_args(argv)\n    path = Path(\"habits.json\")\n    habits = load_habits(path)\n    if args.command == \"add\":\n        if all(h.name != args.name for h in habits):\n            habits.append(Habit(args.name))\n    elif args.command == \"done\":\n        for h in habits:\n            if h.name == args.name and today_str() not in h.done:\n                h.done.append(today_str())\n    save_habits(path, habits)",
+          "caption": "main with add and done branches"
+        }
+      ]
+    },
+    {
+      "heading": "Counting a streak",
+      "rewriteHeading": "Computing the current streak",
+      "summary": "`streak` turns the done strings into a set of dates and counts back one day at a time.",
+      "question": "Why does `streak` start from yesterday when today isn't in the set?",
+      "belongsTo": null,
+      "cues": [
+        {
+          "text": "Now the heart of the tool, the streak.",
+          "seconds": 5,
+          "note": "- The **streak** is the number of consecutive days ending today that the habit was done; if it was done yesterday but not yet today, the streak is still alive."
+        },
+        {
+          "text": "It counts the days in a row, ending today.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "If you did the habit yesterday but not yet today, the streak is still alive.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "You still have the rest of today to do it.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "Our function takes the list of dates and today's date, and returns an integer.",
+          "seconds": 6,
+          "note": "- `streak(done, today)` takes the list of date strings and today's date and returns an integer."
+        },
+        {
+          "text": "The idea is to turn the strings into a set of dates.",
+          "seconds": 6,
+          "note": "- The idea: turn the strings into a set of dates, then step back one day at a time from today."
+        },
+        {
+          "text": "Then we step back one day at a time, from today.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "A set makes checking a day fast.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Here is the streak function.",
+          "seconds": 6,
+          "note": "- The streak function:"
+        },
+        {
+          "text": "It starts at today, or yesterday if today is missing.",
+          "seconds": 5,
+          "note": "```python\nfrom datetime import date, timedelta\n\ndef streak(done: list[str], today: date) -> int:\n    days = {date.fromisoformat(d) for d in done}\n    day = today if today in days else today - timedelta(days=1)\n    count = 0\n    while day in days:\n        count += 1\n        day -= timedelta(days=1)\n    return count\n```"
+        },
+        {
+          "text": "It counts while the day is in the set, stepping back one day.",
+          "seconds": 6,
+          "note": "- The loop counts while the day is in the set, stepping back one day with `timedelta(days=1)`."
+        },
+        {
+          "text": "Timedelta lets us subtract a day.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "If neither today nor yesterday is there, the count is zero.",
+          "seconds": 5,
+          "note": "- If neither today nor yesterday is done, the streak is `0`."
+        },
+        {
+          "text": "No done days at all gives zero as well.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Neat, isn't it?",
+          "seconds": 6,
+          "note": null
+        }
+      ],
+      "frames": [
+        {
+          "after": 9,
+          "kind": "code",
+          "shows": "Editor showing:\nfrom datetime import date, timedelta\n\ndef streak(done: list[str], today: date) -> int:\n    days = {date.fromisoformat(d) for d in done}\n    day = today if today in days else today - timedelta(days=1)\n    count = 0\n    while day in days:\n        count += 1\n        day -= timedelta(days=1)\n    return count",
+          "caption": "streak function counting back through a set of dates"
+        }
+      ]
+    },
+    {
+      "heading": "Streaks across midnight and time zones",
+      "rewriteHeading": "Why the streak uses `date`, not `datetime`",
+      "summary": "The streak counts calendar days, so it stores a `date` and ignores the hour and time zones.",
+      "question": "Why can two completions ten minutes apart both extend a streak?",
+      "belongsTo": null,
+      "cues": [
+        {
+          "text": "Here is an edge case, and it is about midnight.",
+          "seconds": 5,
+          "note": "- Edge case: the clock passing **midnight**."
+        },
+        {
+          "text": "Suppose you do the habit at eleven fifty at night.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Ten minutes later it's the next day, and you do it again.",
+          "seconds": 6,
+          "note": "- Two completions ten minutes apart can land on two different dates."
+        },
+        {
+          "text": "Those are two different dates, so the streak grows.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "That is correct, because the streak counts days, not hours.",
+          "seconds": 6,
+          "note": "- The streak counts calendar days, not hours, so a `date` is stored and not a `datetime`."
+        },
+        {
+          "text": "This is why we store a date and not a datetime.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "A datetime would carry the hour, and we would need to strip it.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "Time zones make it worse.",
+          "seconds": 6,
+          "note": "- Time zones make it worse: the same moment is a different day in different places."
+        },
+        {
+          "text": "The same moment is a different day in different places.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Date today uses the clock of your computer.",
+          "seconds": 5,
+          "note": "- `date.today()` uses the computer's clock, so the day matches the place where the user is."
+        },
+        {
+          "text": "So the day matches the place where you are.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "If you travel, a day can be skipped or repeated.",
+          "seconds": 6,
+          "note": "- Traveling can skip or repeat a day, and this tool does not handle that."
+        },
+        {
+          "text": "We keep it simple and don't handle that here.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "Keeping it simple is a design choice.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Right, moving on.",
+          "seconds": 6,
+          "note": null
+        }
+      ],
+      "frames": [
+        {
+          "after": 0,
+          "kind": "diagram",
+          "shows": "A timeline with a vertical line labelled midnight. A dot at 23:50 is labelled 2026-12-01 and a dot at 00:00 is labelled 2026-12-02, with the note: two dates, streak grows.",
+          "caption": "Timeline: two completions ten minutes apart across midnight, two dates"
+        },
+        {
+          "after": 13,
+          "kind": "talking head",
+          "shows": "A person at a desk speaking to the camera with open hands, a bookshelf out of focus behind.",
+          "caption": null
+        }
+      ]
+    },
+    {
+      "heading": "Formatting the list output",
+      "rewriteHeading": "Formatting each habit's line in `list`",
+      "summary": "`format_habit` builds one padded line per habit, and `list` prints it for each habit.",
+      "question": "Why is `today` passed into `format_habit` instead of calling `date.today()` inside it?",
+      "belongsTo": null,
+      "cues": [
+        {
+          "text": "Now the list command and its output.",
+          "seconds": 5,
+          "note": "- `list` prints one line per habit with the name, the streak and a check mark if it was done today."
+        },
+        {
+          "text": "Each line shows the name, the streak, and a check mark.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "The check mark means you already did it today.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "We write a small function that formats one line.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "That keeps the formatting separate from the printing.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Here is the format_habit function.",
+          "seconds": 6,
+          "note": "- `format_habit` builds one line:"
+        },
+        {
+          "text": "It uses an f-string, with an x in brackets as the check mark.",
+          "seconds": 5,
+          "note": "```python\ndef format_habit(habit: Habit, today: date) -> str:\n    count = streak(habit.done, today)\n    mark = \"x\" if today.isoformat() in habit.done else \" \"\n    return f\"[{mark}] {habit.name:<12} {count} day streak\"\n```"
+        },
+        {
+          "text": "Colon less than twelve pads the name to twelve characters.",
+          "seconds": 6,
+          "note": "- `{habit.name:<12}` pads the name to twelve characters so the columns line up."
+        },
+        {
+          "text": "So the columns line up nicely.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Now we add the list branch to main.",
+          "seconds": 5,
+          "note": "- In `main`, a `list` branch prints `format_habit` for each habit:"
+        },
+        {
+          "text": "It's a short loop over the habits.",
+          "seconds": 6,
+          "note": "```python\n    elif args.command == \"list\":\n        for h in habits:\n            print(format_habit(h, date.today()))\n```"
+        },
+        {
+          "text": "Notice we pass today in, rather than calling date today inside the function.",
+          "seconds": 6,
+          "note": "- `today` is passed in rather than calling `date.today()` inside the function."
+        },
+        {
+          "text": "You will see why in the tests.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "That's the whole list command.",
+          "seconds": 6,
+          "note": null
+        },
+        {
+          "text": "Tests come first, then a demo.",
+          "seconds": 6,
+          "note": null
+        }
+      ],
+      "frames": [
+        {
+          "after": 6,
+          "kind": "code",
+          "shows": "Editor showing:\ndef format_habit(habit: Habit, today: date) -> str:\n    count = streak(habit.done, today)\n    mark = \"x\" if today.isoformat() in habit.done else \" \"\n    return f\"[{mark}] {habit.name:<12} {count} day streak\"",
+          "caption": "format_habit building one line with name, mark and streak"
+        }
+      ]
+    },
+    {
+      "heading": "Testing the streak with pytest",
+      "rewriteHeading": "Testing `streak` with pytest",
+      "summary": "Three pytest tests with a fixed date cover a run, a missing today and a gap.",
+      "question": "How does passing `today` in make the streak tests reliable?",
+      "belongsTo": null,
+      "cues": [
+        {
+          "text": "Streaks are easy to get wrong, so we test the function with pytest.",
+          "seconds": 5,
+          "note": "- `streak` is tested with **pytest** because it is easy to get wrong."
+        },
+        {
+          "text": "We create a file called test_habits.py.",
+          "seconds": 6,
+          "note": "- Tests go in `test_habits.py`, and pytest runs functions whose names start with `test_`."
+        },
+        {
+          "text": "Pytest finds any function whose name starts with test.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Each test is a plain function with an assert.",
+          "seconds": 5,
+          "note": "- Each test is a plain function with an `assert`; a fixed `today` keeps tests independent of the clock."
+        },
+        {
+          "text": "Because we pass today in, the tests don't depend on the clock.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "So we use a fixed date, the first of March.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Here are three tests, covering a run, a missing today, and a gap.",
+          "seconds": 5,
+          "note": "- Three tests cover a run, a missing today, and a gap:"
+        },
+        {
+          "text": "Let me type them out.",
+          "seconds": 6,
+          "note": "```python\nfrom datetime import date\nfrom habits import streak\n\nTODAY = date(2026, 3, 1)\n\ndef test_three_day_run():\n    assert streak([\"2026-02-27\", \"2026-02-28\", \"2026-03-01\"], TODAY) == 3\n\ndef test_missing_today_keeps_streak():\n    assert streak([\"2026-02-27\", \"2026-02-28\"], TODAY) == 2\n\ndef test_gap_resets_streak():\n    assert streak([\"2026-02-25\", \"2026-03-01\"], TODAY) == 1\n```"
+        },
+        {
+          "text": "A run of three days ending today gives three.",
+          "seconds": 6,
+          "note": "- The three cases: a three-day run gives `3`, a missing today still gives `2`, and a gap resets the count to `1`."
+        },
+        {
+          "text": "If today is missing but yesterday is there, we still get two.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "And a gap resets the count back to one.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "We run the tests with pytest in the terminal.",
+          "seconds": 6,
+          "note": "- Running `pytest` in the terminal reports `3 passed`; a failing test shows which `assert` broke."
+        },
+        {
+          "text": "Three dots, and the summary says three passed.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "If one fails, pytest shows which assert broke.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "That is cheap insurance for the core feature.",
+          "seconds": 6,
+          "note": null
+        }
+      ],
+      "frames": [
+        {
+          "after": 7,
+          "kind": "code",
+          "shows": "Editor showing test_habits.py:\nfrom datetime import date\nfrom habits import streak\n\nTODAY = date(2026, 3, 1)\n\ndef test_three_day_run():\n    assert streak([\"2026-02-27\", \"2026-02-28\", \"2026-03-01\"], TODAY) == 3\n\ndef test_missing_today_keeps_streak():\n    assert streak([\"2026-02-27\", \"2026-02-28\"], TODAY) == 2\n\ndef test_gap_resets_streak():\n    assert streak([\"2026-02-25\", \"2026-03-01\"], TODAY) == 1",
+          "caption": "Three pytest tests for the streak function"
+        }
+      ]
+    },
+    {
+      "heading": "Running the tool",
+      "rewriteHeading": "A demo run in the terminal",
+      "summary": "The commands `add`, `list` and `done` work end to end, and a broken file gives a clear message.",
+      "question": null,
+      "belongsTo": null,
+      "cues": [
+        {
+          "text": "Time for a demo, so let's go to the terminal.",
+          "seconds": 5,
+          "note": null
+        },
+        {
+          "text": "I add a habit with habits dot py add read.",
+          "seconds": 6,
+          "note": "- `python habits.py add read` creates the habit `read`."
+        },
+        {
+          "text": "Nothing is printed, which is what we expected.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Now list shows read with a streak of zero.",
+          "seconds": 5,
+          "note": "- `python habits.py list` shows `read` with a streak of `0`."
+        },
+        {
+          "text": "The check box is empty, since we haven't done it.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Now I mark it done with done read.",
+          "seconds": 6,
+          "note": "- `python habits.py done read` marks it done today, and `list` then shows `[x] read` with a one day streak."
+        },
+        {
+          "text": "List again, and now the box has an x and a one day streak.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "I add a second habit called stretch, and it starts with a streak of zero.",
+          "seconds": 6,
+          "note": "- A second habit, `stretch`, starts with a streak of `0`."
+        },
+        {
+          "text": "Now I run done on read again.",
+          "seconds": 6,
+          "note": "- Running `done read` again changes nothing: the streak stays at one."
+        },
+        {
+          "text": "The streak stays at one, so running done twice is harmless.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "Let me open the JSON file.",
+          "seconds": 6,
+          "note": "- `habits.json` holds both habits, each with its `done` list of dates."
+        },
+        {
+          "text": "There are both habits, and read has today's date.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "If I break the file by hand, we get the clear message.",
+          "seconds": 5,
+          "note": "- A file broken by hand gives the clear message naming the file."
+        },
+        {
+          "text": "The tool names the file and stops.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "That works as designed.",
+          "seconds": 6,
+          "note": null
+        }
+      ],
+      "frames": [
+        {
+          "after": 6,
+          "kind": "terminal",
+          "shows": "Terminal after running python habits.py list:\n[x] read         1 day streak\n[ ] stretch      0 day streak",
+          "caption": "Terminal listing read with a check mark and a one day streak"
+        }
+      ]
+    },
+    {
+      "heading": "Packaging with a console script",
+      "rewriteHeading": "A console script entry point",
+      "summary": "A `[project.scripts]` entry maps the `habits` command to `habits:main`.",
+      "question": "What does `habits = \"habits:main\"` mean in the scripts table?",
+      "belongsTo": null,
+      "cues": [
+        {
+          "text": "Typing python habits dot py every time is clumsy.",
+          "seconds": 5,
+          "note": "- Typing `python habits.py` every time is clumsy; a **console script** installs a short command, `habits`."
+        },
+        {
+          "text": "A console script gives us a short command called habits.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "For that we add a pyproject dot toml file.",
+          "seconds": 6,
+          "note": "- A `pyproject.toml` file describes the project and its entry point."
+        },
+        {
+          "text": "It names the project and says what to run.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "Here is the pyproject file.",
+          "seconds": 6,
+          "note": "- The `pyproject.toml`:"
+        },
+        {
+          "text": "It's short, with just a few lines.",
+          "seconds": 6,
+          "note": "```toml\n[project]\nname = \"habits\"\nversion = \"0.1.0\"\n\n[project.scripts]\nhabits = \"habits:main\"\n```"
+        },
+        {
+          "text": "The scripts table maps the command name to a function.",
+          "seconds": 5,
+          "note": "- The `[project.scripts]` table maps the command name to a function: `habits:main` means module `habits`, function `main`."
+        },
+        {
+          "text": "Before the colon is the module, after it the function.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "So habits colon main means call main in habits dot py.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Then pip install dash e dot installs it in editable mode.",
+          "seconds": 5,
+          "note": "- After `pip install -e .` in editable mode, `habits list` works directly in the terminal."
+        },
+        {
+          "text": "Editable means code changes show up straight away.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Now I can type habits list in the terminal, and it just works.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Main takes an optional argv, so we could call it with a list.",
+          "seconds": 5,
+          "note": "- `main` takes an optional `argv`, so it can be called with a list of arguments."
+        },
+        {
+          "text": "That default is what lets the entry point call it with nothing.",
+          "seconds": 6,
+          "note": ""
+        },
+        {
+          "text": "Ready to share.",
+          "seconds": 6,
+          "note": null
+        }
+      ],
+      "frames": [
+        {
+          "after": 5,
+          "kind": "code",
+          "shows": "Editor showing pyproject.toml:\n[project]\nname = \"habits\"\nversion = \"0.1.0\"\n\n[project.scripts]\nhabits = \"habits:main\"",
+          "caption": "pyproject.toml mapping the habits command to habits:main"
+        },
+        {
+          "after": 11,
+          "kind": "terminal",
+          "shows": "Terminal after running habits list, showing the same habit lines as before.",
+          "caption": null
+        }
+      ]
+    },
+    {
+      "heading": "Recap",
+      "rewriteHeading": "Recap: what the habit tracker is made of",
+      "summary": "The tracker combines a dataclass, ISO date strings, JSON storage, argparse, a tested streak and a console script.",
+      "question": null,
+      "belongsTo": null,
+      "cues": [
+        {
+          "text": "Let's recap what we built.",
+          "seconds": 5,
+          "note": null
+        },
+        {
+          "text": "We modeled a habit with a Habit dataclass.",
+          "seconds": 5,
+          "note": "- A habit is modeled with a `Habit` dataclass."
+        },
+        {
+          "text": "Dates are stored as ISO strings, because JSON has no date type.",
+          "seconds": 5,
+          "note": "- Dates are stored as ISO strings because JSON has no date type."
+        },
+        {
+          "text": "We saved and loaded JSON, and handled a missing or broken file.",
+          "seconds": 5,
+          "note": "- Habits are saved and loaded as JSON through a temporary file, handling a missing or broken file."
+        },
+        {
+          "text": "Saves go through a temporary file, so a crash can't leave half a file.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "Argparse subcommands gave us add, done and list.",
+          "seconds": 5,
+          "note": "- `argparse` subcommands provide `add`, `done` and `list`."
+        },
+        {
+          "text": "The streak counts days in a row, using dates and not datetimes.",
+          "seconds": 5,
+          "note": "- The streak counts days in a row, using `date` and not `datetime`."
+        },
+        {
+          "text": "We tested it with pytest and packaged it with a console script.",
+          "seconds": 5,
+          "note": "- The streak is tested with `pytest`, and the tool is packaged with a console script."
+        },
+        {
+          "text": "From here, you could add a command to delete a habit.",
+          "seconds": 5,
+          "note": "- Next steps: a command to delete a habit, or a weekly summary."
+        },
+        {
+          "text": "Or print a weekly summary.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "Both are good exercises to try yourself.",
+          "seconds": 5,
+          "note": ""
+        },
+        {
+          "text": "Thanks for following along.",
+          "seconds": 5,
+          "note": null
+        },
+        {
+          "text": "Keep building small things like this.",
+          "seconds": 5,
+          "note": null
+        },
+        {
+          "text": "See you in the next lesson.",
+          "seconds": 5,
+          "note": null
+        }
+      ],
+      "frames": [
+        {
+          "after": 1,
+          "kind": "slide",
+          "shows": "A recap slide with bullets: Habit dataclass, ISO date strings, JSON save and load, argparse subcommands, streak with pytest, console script.",
+          "caption": "Recap slide listing the pieces of the habit tracker"
+        },
+        {
+          "after": 11,
+          "kind": "talking head",
+          "shows": "A person at a desk smiling at the camera, waving slightly.",
+          "caption": null
+        }
+      ]
+    }
+  ]
+}

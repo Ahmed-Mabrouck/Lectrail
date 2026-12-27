@@ -1,0 +1,505 @@
+{
+  "about": "A 5-minute screen lecture on retrying failed background jobs. Written for Lectrail's note-quality tests; the lecture, transcript and frames are invented. Unlike the other fixtures, the answers are not the target quality: they deliberately make the mistakes seen in real runs so the golden note shows them until each is fixed: a bullet restated in other words, headings inside an add, one 22-bullet section whose heading no longer fits, 'The lecture says ...' phrasing and three images stacked at a section's end.",
+  "session": {
+    "id": "lecture-faults",
+    "course": "Background Jobs in Practice",
+    "courseId": "background-jobs-in-practice",
+    "lesson": "Retries and dead-letter queues",
+    "lessonId": "41000021",
+    "platform": "udemy",
+    "order": 21,
+    "url": "https://www.udemy.com/course/background-jobs-in-practice/learn/lecture/41000021#overview",
+    "duration": 315,
+    "subject": "Programming",
+    "updated": "2026-11-30T14:00:00.000Z"
+  },
+  "settings": {
+    "language": "English",
+    "detail": "detailed",
+    "screenshotPolicy": "Keep code, diagrams, equations, worked examples, and informative slides. Ignore talking heads, repeated slides, loading screens, and controls.",
+    "extraInstructions": "Explain each idea clearly with the examples the lecture uses."
+  },
+  "cues": [
+    {
+      "id": "faults-c01",
+      "start": 0,
+      "end": 15,
+      "text": "Today we look at what a worker should do when a job fails.",
+      "source": "player captions"
+    },
+    {
+      "id": "faults-c02",
+      "start": 15,
+      "end": 30,
+      "text": "Say it's sending a welcome email and the mail server times out.",
+      "source": "player captions"
+    },
+    {
+      "id": "faults-c03",
+      "start": 30,
+      "end": 45,
+      "text": "The simplest answer is to retry: put the same job back on the queue, and most queues let you set a maximum number of attempts.",
+      "source": "player captions"
+    },
+    {
+      "id": "faults-c04",
+      "start": 45,
+      "end": 60,
+      "text": "Don't retry straight away though. If the mail server is down, hitting it again a millisecond later just fails again, so you wait before each retry.",
+      "source": "player captions"
+    },
+    {
+      "id": "faults-c05",
+      "start": 60,
+      "end": 75,
+      "text": "That wait is called the delay, and a fixed delay of, say, thirty seconds is easy to reason about.",
+      "source": "player captions"
+    },
+    {
+      "id": "faults-c06",
+      "start": 75,
+      "end": 90,
+      "text": "But it has a problem when many jobs fail at once.",
+      "source": "player captions"
+    },
+    {
+      "id": "faults-c07",
+      "start": 90,
+      "end": 105,
+      "text": "If a thousand jobs all fail together and all wait thirty seconds, they all come back together and hit the server at the same moment. That's called a thundering herd.",
+      "source": "player captions"
+    },
+    {
+      "id": "faults-c08",
+      "start": 105,
+      "end": 120,
+      "text": "The fix is exponential backoff: the delay doubles each attempt, so thirty seconds, then sixty, then a hundred and twenty, then two hundred and forty.",
+      "source": "player captions"
+    },
+    {
+      "id": "faults-c09",
+      "start": 120,
+      "end": 135,
+      "text": "Here's the formula on screen: delay equals base times two to the power of attempt.",
+      "source": "player captions"
+    },
+    {
+      "id": "faults-c10",
+      "start": 135,
+      "end": 150,
+      "text": "On top of that you add jitter, a small random amount, so the retries from a thousand jobs spread out instead of landing together.",
+      "source": "player captions"
+    },
+    {
+      "id": "faults-c11",
+      "start": 150,
+      "end": 165,
+      "text": "Jitter can be full, where you pick anywhere between zero and the backoff delay, or partial, where you add a random few seconds to it.",
+      "source": "player captions"
+    },
+    {
+      "id": "faults-c12",
+      "start": 165,
+      "end": 180,
+      "text": "Full jitter spreads the load best.",
+      "source": "player captions"
+    },
+    {
+      "id": "faults-c13",
+      "start": 180,
+      "end": 195,
+      "text": "Now, not every failure deserves a retry. A timeout is worth retrying.",
+      "source": "player captions"
+    },
+    {
+      "id": "faults-c14",
+      "start": 195,
+      "end": 210,
+      "text": "A validation error, like a malformed email address, will fail every single time, so classify errors as transient or permanent and retry only the transient ones.",
+      "source": "player captions"
+    },
+    {
+      "id": "faults-c15",
+      "start": 210,
+      "end": 225,
+      "text": "Permanent ones go straight to a dead-letter queue, and this diagram shows where that sits.",
+      "source": "player captions"
+    },
+    {
+      "id": "faults-c16",
+      "start": 225,
+      "end": 240,
+      "text": "A dead-letter queue is a separate queue where jobs land after they run out of attempts or fail permanently.",
+      "source": "player captions"
+    },
+    {
+      "id": "faults-c17",
+      "start": 240,
+      "end": 255,
+      "text": "Someone looks at them later and decides what to do.",
+      "source": "player captions"
+    },
+    {
+      "id": "faults-c18",
+      "start": 255,
+      "end": 270,
+      "text": "The important thing is that a job in it keeps its payload and its error message, so you can fix the bug and replay it.",
+      "source": "player captions"
+    },
+    {
+      "id": "faults-c19",
+      "start": 270,
+      "end": 285,
+      "text": "One more thing: retries mean a job can run more than once, so the job must be idempotent.",
+      "source": "player captions"
+    },
+    {
+      "id": "faults-c20",
+      "start": 285,
+      "end": 300,
+      "text": "Sending the welcome email twice is bad, so store a flag when the email goes out.",
+      "source": "player captions"
+    },
+    {
+      "id": "faults-c21",
+      "start": 300,
+      "end": 315,
+      "text": "A simple way is an idempotency key, the job's id: check it before doing the work and record it after. That's it for retries.",
+      "source": "player captions"
+    }
+  ],
+  "frames": [
+    {
+      "id": "frame-faults-012",
+      "seconds": 12,
+      "kind": "slide",
+      "shows": "Slide 'When a job fails': a worker sends a welcome email to a mail server, the call times out, and the job goes back on the queue."
+    },
+    {
+      "id": "frame-faults-125",
+      "seconds": 125,
+      "kind": "slide",
+      "shows": "Slide 'Exponential backoff': the formula delay = base x 2^attempt beside a bar chart of delays 30, 60, 120 and 240 seconds."
+    },
+    {
+      "id": "frame-faults-215",
+      "seconds": 215,
+      "kind": "diagram",
+      "shows": "Diagram: a queue feeds a worker; a transient error arrows back to the queue, a permanent error arrows to a dead-letter queue."
+    }
+  ],
+  "answers": [
+    {
+      "sections": [
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Retrying a failed job",
+          "body": "- A worker's job can fail for reasons outside its control, for example a welcome email whose mail server times out.\n- The simplest response is to **retry**: put the same job back on the queue to run again.\n- Most queues let you cap the **maximum number of attempts**.",
+          "evidenceIds": ["c1", "c2", "c3", "f1"]
+        }
+      ],
+      "screenshots": [
+        { "id": "f1", "caption": "A failed job returns to the queue", "sectionId": "n1" }
+      ],
+      "skipped": [],
+      "summary": "Failed background jobs are retried.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s1",
+          "heading": "Retrying after a delay",
+          "body": "- Don't retry straight away: if the mail server is down, an immediate retry fails again, so wait before each retry.\n- The wait is the **delay**, and a fixed delay such as 30 seconds is easy to reason about.\n- A fixed delay breaks down when many jobs fail at once.\n- Wait before each retry, not straight away: an immediate retry fails again.",
+          "evidenceIds": ["c4", "c5", "c6"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": [],
+      "summary": "Failed background jobs are retried after a wait.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s1",
+          "heading": "Retries and fixed delays",
+          "body": "- If a thousand jobs fail together and share a 30-second delay, they all return together and hit the server at the same moment: a **thundering herd**.\n\n## Exponential backoff\n\n- The fix is **exponential backoff**: the delay doubles with each attempt, 30, 60, 120, then 240 seconds.\n- The lecture presents the formula `delay = base * 2^attempt`.",
+          "evidenceIds": ["c7", "c8", "c9", "f2"]
+        }
+      ],
+      "screenshots": [
+        { "id": "f2", "caption": "Backoff formula and growing delays", "sectionId": "s1" }
+      ],
+      "skipped": [],
+      "summary": "Failed background jobs are retried after a doubling wait.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s1",
+          "heading": "Jitter",
+          "body": "- **Jitter** is a small random amount added to the delay, so retries from many jobs spread out instead of landing together.\n- **Full jitter** picks a delay anywhere between zero and the backoff delay.\n- **Partial jitter** adds a few random seconds to the backoff delay.\n- Full jitter spreads the load best.\n- The lecture says jitter keeps a thousand retrying jobs from landing at the same moment.",
+          "evidenceIds": ["c10", "c11", "c12"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": [],
+      "summary": "Failed background jobs are retried after a doubling, randomised wait.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s1",
+          "heading": "Retries and fixed delays",
+          "body": "- A **timeout** is a transient error and worth retrying.\n\n## Retry only transient errors\n\n- A **validation error**, such as a malformed email address, fails every time, so retrying it is wasted work.\n- Classify each error as transient or permanent, and retry only the transient ones.\n- Permanent failures go straight to a **dead-letter queue**.",
+          "evidenceIds": ["c13", "c14", "c15", "f3"]
+        }
+      ],
+      "screenshots": [
+        { "id": "f3", "caption": "Queue, worker and dead-letter queue", "sectionId": "s1" }
+      ],
+      "skipped": [],
+      "summary": "Failed background jobs are retried after a growing, randomised wait, and jobs that can never succeed go to a dead-letter queue.",
+      "questions": ["Why is a validation error never retried?"],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "add",
+          "id": "s1",
+          "heading": "Dead-letter queue",
+          "body": "- A **dead-letter queue** is a separate queue for jobs that ran out of attempts or failed permanently.\n- Someone reviews it later and decides what to do with each job.\n- A job in it keeps its payload and error message, so you can fix the bug and replay it.",
+          "evidenceIds": ["c16", "c17", "c18"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": [],
+      "summary": "Failed background jobs are retried after a growing, randomised wait, and jobs that can never succeed go to a dead-letter queue.",
+      "questions": [],
+      "uncertainties": []
+    },
+    {
+      "sections": [
+        {
+          "action": "new",
+          "id": "n1",
+          "heading": "Idempotent jobs",
+          "body": "- A retry means a job can run more than once, so the job must be **idempotent**: sending the welcome email twice is a bug.\n- Store a flag when the email goes out.\n- An **idempotency key**, the job's id, is checked before the work and recorded after it.",
+          "evidenceIds": ["c19", "c20", "c21"]
+        }
+      ],
+      "screenshots": [],
+      "skipped": [],
+      "summary": "Failed background jobs are retried after a growing, randomised wait, and jobs that can never succeed go to a dead-letter queue. Jobs must be idempotent, because a retry can run them twice.",
+      "questions": ["What is an idempotency key and when is it checked?"],
+      "uncertainties": []
+    }
+  ],
+  "rewrite": {
+    "sections": [
+      { "heading": "Retrying failed jobs", "lines": ["s1.1-3"] },
+      { "heading": "Fixed delays and the thundering herd", "lines": ["s1.4-7"] },
+      { "heading": "Exponential backoff", "lines": ["s2.1-2"] },
+      { "heading": "Jitter", "lines": ["s3.1-5"] },
+      { "heading": "Retry only transient errors", "lines": ["s4.1-4"] },
+      { "heading": "Dead-letter queue", "lines": ["s5.1-3"] },
+      { "heading": "Idempotent jobs", "lines": ["s6.1-3"] }
+    ],
+    "repeats": [],
+    "summary": "Failed background jobs are retried after a growing, randomised wait, and jobs that can never succeed go to a dead-letter queue. Jobs must be idempotent, because a retry can run them twice.",
+    "questions": [
+      "Why does a fixed retry delay cause a thundering herd when many jobs fail at once?"
+    ]
+  },
+  "interval": {
+    "answers": [
+      {
+        "sections": [
+          {
+            "action": "new",
+            "id": "n1",
+            "heading": "Retries and fixed delays",
+            "body": "- A worker's job can fail for reasons outside its control, for example a welcome email whose mail server times out.\n- The simplest response is to **retry**: put the same job back on the queue to run again.\n- Most queues let you cap the **maximum number of attempts**.\n- Don't retry straight away: if the mail server is down, an immediate retry fails again, so wait before each retry.\n- The wait is the **delay**, and a fixed delay such as 30 seconds is easy to reason about.\n- A fixed delay breaks down when many jobs fail at once.\n- If a thousand jobs fail together and share a 30-second delay, they all return together and hit the server at the same moment: a **thundering herd**.",
+            "evidenceIds": ["c1", "c2", "c3", "f1", "c4", "c5", "c6", "c7"]
+          },
+          {
+            "action": "new",
+            "id": "n2",
+            "heading": "Exponential backoff",
+            "body": "- The fix is **exponential backoff**: the delay doubles with each attempt, 30, 60, 120, then 240 seconds.\n- The formula `delay = base * 2^attempt`.",
+            "evidenceIds": ["c8", "c9", "f2"]
+          },
+          {
+            "action": "new",
+            "id": "n3",
+            "heading": "Jitter",
+            "body": "- **Jitter** is a small random amount added to the delay, so retries from many jobs spread out instead of landing together.\n- **Full jitter** picks a delay anywhere between zero and the backoff delay.\n- **Partial jitter** adds a few random seconds to the backoff delay.\n- Full jitter spreads the load best.\n- Jitter keeps a thousand retrying jobs from landing at the same moment.",
+            "evidenceIds": ["c10", "c11", "c12"]
+          },
+          {
+            "action": "new",
+            "id": "n4",
+            "heading": "Retry only transient errors",
+            "body": "- A **timeout** is a transient error and worth retrying.\n- A **validation error**, such as a malformed email address, fails every time, so retrying it is wasted work.\n- Classify each error as transient or permanent, and retry only the transient ones.\n- Permanent failures go straight to a **dead-letter queue**.",
+            "evidenceIds": ["c13", "c14", "c15", "f3"]
+          },
+          {
+            "action": "new",
+            "id": "n5",
+            "heading": "Dead-letter queue",
+            "body": "- A **dead-letter queue** is a separate queue for jobs that ran out of attempts or failed permanently.\n- Someone reviews it later and decides what to do with each job.\n- A job in it keeps its payload and error message, so you can fix the bug and replay it.",
+            "evidenceIds": ["c16", "c17", "c18"]
+          },
+          {
+            "action": "new",
+            "id": "n6",
+            "heading": "Idempotent jobs",
+            "body": "- A retry means a job can run more than once, so the job must be **idempotent**: sending the welcome email twice is a bug.\n- Store a flag when the email goes out.",
+            "evidenceIds": ["c19", "c20"]
+          }
+        ],
+        "screenshots": [
+          { "id": "f1", "caption": "A failed job returns to the queue", "sectionId": "n1" },
+          { "id": "f2", "caption": "Backoff formula and growing delays", "sectionId": "n2" },
+          { "id": "f3", "caption": "Queue, worker and dead-letter queue", "sectionId": "n4" }
+        ],
+        "skipped": [],
+        "summary": "Failed background jobs are retried after a growing, randomised wait, and jobs that can never succeed go to a dead-letter queue. Jobs must be idempotent, because a retry can run them twice.",
+        "questions": [
+          "Why is a validation error never retried?",
+          "What is an idempotency key and when is it checked?"
+        ],
+        "uncertainties": []
+      },
+      {
+        "sections": [
+          {
+            "action": "add",
+            "id": "s6",
+            "heading": "Idempotent jobs",
+            "body": "- An **idempotency key**, the job's id, is checked before the work and recorded after it.",
+            "evidenceIds": ["c21"]
+          }
+        ],
+        "screenshots": [],
+        "skipped": [],
+        "summary": "Failed background jobs are retried after a growing, randomised wait, and jobs that can never succeed go to a dead-letter queue. Jobs must be idempotent, because a retry can run them twice.",
+        "questions": [],
+        "uncertainties": []
+      }
+    ]
+  },
+  "cleanup": {
+    "realtime": {
+      "sections": [
+        { "heading": "Retrying failed jobs", "lines": ["s1.1-3"] },
+        { "heading": "Fixed delays and the thundering herd", "lines": ["s1.4-7"] },
+        { "heading": "Exponential backoff", "lines": ["s2.1-2"] },
+        { "heading": "Jitter", "lines": ["s3.1-5"] },
+        { "heading": "Retry only transient errors", "lines": ["s4.1-4"] },
+        { "heading": "Dead-letter queue", "lines": ["s5.1-3"] },
+        { "heading": "Idempotent jobs", "lines": ["s6.1-3"] }
+      ],
+      "repeats": [],
+      "terms": [
+        {
+          "term": "Retry",
+          "definition": "Put a failed job back on the queue to run again, after a delay."
+        },
+        {
+          "term": "Thundering herd",
+          "definition": "Many jobs that failed together retrying at the same moment and hitting the server at once."
+        },
+        {
+          "term": "Exponential backoff",
+          "definition": "The delay doubles with each attempt: `delay = base * 2^attempt`."
+        },
+        {
+          "term": "Jitter",
+          "definition": "A small random amount added to the delay so retries spread out; full jitter spreads the load best."
+        },
+        { "term": "Transient error", "definition": "A failure worth retrying, such as a timeout." },
+        {
+          "term": "Dead-letter queue",
+          "definition": "A separate queue for jobs that ran out of attempts or failed permanently, kept with their payload and error."
+        },
+        {
+          "term": "Idempotent",
+          "definition": "Safe to run more than once, as a retried job must be."
+        },
+        {
+          "term": "Idempotency key",
+          "definition": "The job's id, checked before the work and recorded after it."
+        }
+      ],
+      "tags": ["background-jobs", "retries", "exponential-backoff", "idempotency"],
+      "summary": "Failed background jobs are retried after a growing, randomised wait, and jobs that can never succeed go to a dead-letter queue. Jobs must be idempotent, because a retry can run them twice.",
+      "questions": [
+        "Why is a validation error never retried?",
+        "What is an idempotency key and when is it checked?"
+      ]
+    },
+    "interval": {
+      "sections": [
+        { "heading": "Retrying failed jobs", "lines": ["s1.1-3"] },
+        { "heading": "Fixed delays and the thundering herd", "lines": ["s1.4-7"] },
+        { "heading": "Exponential backoff", "lines": ["s2.1-2"] },
+        { "heading": "Jitter", "lines": ["s3.1-5"] },
+        { "heading": "Retry only transient errors", "lines": ["s4.1-4"] },
+        { "heading": "Dead-letter queue", "lines": ["s5.1-3"] },
+        { "heading": "Idempotent jobs", "lines": ["s6.1-3"] }
+      ],
+      "repeats": [],
+      "terms": [
+        {
+          "term": "Retry",
+          "definition": "Put a failed job back on the queue to run again, after a delay."
+        },
+        {
+          "term": "Thundering herd",
+          "definition": "Many jobs that failed together retrying at the same moment and hitting the server at once."
+        },
+        {
+          "term": "Exponential backoff",
+          "definition": "The delay doubles with each attempt: `delay = base * 2^attempt`."
+        },
+        {
+          "term": "Jitter",
+          "definition": "A small random amount added to the delay so retries spread out; full jitter spreads the load best."
+        },
+        { "term": "Transient error", "definition": "A failure worth retrying, such as a timeout." },
+        {
+          "term": "Dead-letter queue",
+          "definition": "A separate queue for jobs that ran out of attempts or failed permanently, kept with their payload and error."
+        },
+        {
+          "term": "Idempotent",
+          "definition": "Safe to run more than once, as a retried job must be."
+        },
+        {
+          "term": "Idempotency key",
+          "definition": "The job's id, checked before the work and recorded after it."
+        }
+      ],
+      "tags": ["background-jobs", "retries", "exponential-backoff", "idempotency"],
+      "summary": "Failed background jobs are retried after a growing, randomised wait, and jobs that can never succeed go to a dead-letter queue. Jobs must be idempotent, because a retry can run them twice.",
+      "questions": [
+        "Why is a validation error never retried?",
+        "What is an idempotency key and when is it checked?"
+      ]
+    }
+  }
+}

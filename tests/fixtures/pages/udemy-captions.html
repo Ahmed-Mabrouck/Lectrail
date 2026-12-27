@@ -1,0 +1,172 @@
+<!doctype html>
+<!-- A Udemy-shaped lecture whose player has two caption tracks, English captions and French
+     subtitles, both off (no default), and draws the captions it shows into its own element as
+     Udemy's player does. The media is 40 s of silence made in the page, so it can play at 2× and
+     seek. The course and lecture are invented. -->
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <title>How heat pumps work | Udemy</title>
+    <style>
+      body { margin: 0; font: 14px sans-serif; }
+      header { height: 56px; }
+      video { display: block; width: 960px; height: 540px; background: #000; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/course/home-energy-audits/">
+        <h1 class="header--course-title--Hk2tX">Home Energy Audits</h1>
+      </a>
+    </header>
+    <h2 data-purpose="lecture-title">How heat pumps work</h2>
+    <video muted playsinline preload="auto">
+      <track kind="captions" srclang="en" label="English" />
+      <track kind="subtitles" srclang="fr" label="Français" />
+    </video>
+    <div data-purpose="captions-cue-text"></div>
+    <script type="text/vtt" id="captions-en">
+WEBVTT
+
+00:00.000 --> 00:01.200
+A heat pump moves heat instead of making it.
+
+00:01.250 --> 00:02.450
+The outdoor unit gathers warmth from the air.
+
+00:02.500 --> 00:03.700
+Refrigerant carries that warmth inside.
+
+00:03.750 --> 00:04.950
+The compressor raises its temperature.
+
+00:05.000 --> 00:05.300
+Short.
+
+00:06.250 --> 00:07.450
+Indoors, a coil releases the heat.
+
+00:07.500 --> 00:08.700
+In summer the cycle runs backwards.
+
+00:08.750 --> 00:09.950
+Efficiency is measured as a ratio.
+
+00:10.000 --> 00:11.200
+Three units of heat for one of power is common.
+
+00:11.250 --> 00:12.450
+Cold climates lower that ratio.
+
+00:12.500 --> 00:12.800
+Okay.
+
+00:13.750 --> 00:14.950
+Modern units still work well below freezing.
+
+00:15.000 --> 00:16.200
+Sizing matters more than brand.
+
+00:16.250 --> 00:17.450
+An oversized unit cycles on and off.
+
+00:17.500 --> 00:18.700
+Short cycling wastes energy.
+
+00:18.750 --> 00:19.050
+Wait.
+
+00:20.000 --> 00:21.200
+Ducts must be sealed before installing.
+
+00:21.250 --> 00:22.450
+Leaky ducts lose a third of the heat.
+
+00:22.500 --> 00:23.700
+Check the insulation first.
+
+00:23.750 --> 00:24.950
+Then measure the heat loss of each room.
+
+00:25.000 --> 00:25.300
+Right.
+
+00:26.250 --> 00:27.450
+A load calculation gives the size.
+
+00:27.500 --> 00:28.700
+Never size by floor area alone.
+
+00:28.750 --> 00:29.950
+Windows change the load a lot.
+
+00:30.000 --> 00:31.200
+So do air leaks.
+
+00:31.250 --> 00:31.550
+Yes.
+
+00:32.500 --> 00:33.700
+A blower door test finds the leaks.
+
+00:33.750 --> 00:34.950
+Seal the biggest ones first.
+
+00:35.000 --> 00:36.200
+Then recalculate the load.
+
+00:36.250 --> 00:37.450
+Now you can choose the unit.
+
+00:37.500 --> 00:37.800
+Done.
+
+00:38.750 --> 00:39.950
+That is the whole process.
+    </script>
+    <script type="text/vtt" id="captions-fr">
+WEBVTT
+
+00:00.000 --> 00:02.000
+Une pompe à chaleur déplace la chaleur.
+
+00:02.500 --> 00:04.500
+L’unité extérieure capte la chaleur de l’air.
+    </script>
+    <script>
+      const video = document.querySelector('video');
+      const [en, fr] = video.querySelectorAll('track');
+      const vtt = id =>
+        'data:text/vtt;charset=utf-8,' +
+        encodeURIComponent(document.getElementById(id).textContent.trim() + '\n');
+      en.src = vtt('captions-en');
+      fr.src = vtt('captions-fr');
+      // 40 s of silent 8 kHz 16-bit mono PCM.
+      const rate = 8000,
+        bytes = rate * 2 * 40,
+        wav = new DataView(new ArrayBuffer(44 + bytes));
+      const text = (at, value) =>
+        [...value].forEach((c, i) => wav.setUint8(at + i, c.charCodeAt(0)));
+      text(0, 'RIFF');
+      wav.setUint32(4, 36 + bytes, true);
+      text(8, 'WAVEfmt ');
+      wav.setUint32(16, 16, true);
+      wav.setUint16(20, 1, true);
+      wav.setUint16(22, 1, true);
+      wav.setUint32(24, rate, true);
+      wav.setUint32(28, rate * 2, true);
+      wav.setUint16(32, 2, true);
+      wav.setUint16(34, 16, true);
+      text(36, 'data');
+      wav.setUint32(40, bytes, true);
+      video.src = URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
+      // The player draws the cues of the track that is on into its own element.
+      const shown = document.querySelector('[data-purpose="captions-cue-text"]');
+      for (const track of video.textTracks)
+        track.addEventListener('cuechange', () => {
+          if (track.mode === 'disabled') return;
+          shown.textContent = [...(track.activeCues || [])].map(c => c.text).join(' ');
+        });
+    </script>
+  </body>
+</html>
