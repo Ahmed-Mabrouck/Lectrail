@@ -4,7 +4,7 @@ You need Chrome 120 or newer, on a computer. Obsidian is optional. Without it, n
 
 ## From the Chrome Web Store
 
-1. Open Lectrail's page in the Chrome Web Store and choose **Add to Chrome**.
+1. Open [Lectrail's page in the Chrome Web Store](https://chromewebstore.google.com/detail/lectrail/hdmjjfggpodialbgbphafhhdlbakplno) and choose **Add to Chrome**.
 2. Click the puzzle icon in Chrome's toolbar, then the pin beside Lectrail.
 3. Open a lecture on YouTube, Udemy, Coursera or LinkedIn Learning and click Lectrail's icon.
 

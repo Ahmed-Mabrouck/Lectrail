@@ -8,7 +8,7 @@ Notes are saved as Markdown in your Obsidian vault. You bring your own Claude or
 
 ![Lectrail docked beside a lecture on binary search. Each part of the note has its time, and the lecture's drawing stands under the point it explains](docs/images/en-2-beside-a-lesson.png)
 
-[Install](docs/INSTALL.md) · [Usage guide](docs/USAGE-GUIDE.md) · [دليل الاستخدام](docs/USAGE-GUIDE.ar.md) · [Questions](docs/FAQ.md) · [Privacy](docs/PRIVACY.md)
+**[Add to Chrome](https://chromewebstore.google.com/detail/lectrail/hdmjjfggpodialbgbphafhhdlbakplno)** · [Install](docs/INSTALL.md) · [Usage guide](docs/USAGE-GUIDE.md) · [دليل الاستخدام](docs/USAGE-GUIDE.ar.md) · [Questions](docs/FAQ.md) · [Privacy](docs/PRIVACY.md)
 
 ## Why
 
@@ -81,7 +81,7 @@ How far you are, and what the notes have cost.
 
 You need Chrome 120 or newer.
 
-1. Install Lectrail: [from the Chrome Web Store or from a download](docs/INSTALL.md).
+1. Install Lectrail [from the Chrome Web Store](https://chromewebstore.google.com/detail/lectrail/hdmjjfggpodialbgbphafhhdlbakplno), or [from a download](docs/INSTALL.md#from-a-download).
 2. Open a lecture on YouTube, Udemy, Coursera or LinkedIn Learning, and click Lectrail in the toolbar.
 3. Follow **Set up Lectrail**, or skip it.
 4. Choose **Start learning**.
